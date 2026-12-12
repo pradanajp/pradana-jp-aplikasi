@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kalkulator HPP Depot Air Isi Ulang — Pradana JP</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif}
+  body{background:#0b1220;color:#e8eef7;min-height:100vh;padding:20px 14px}
+  .wrap{max-width:520px;margin:0 auto}
+  .badge{display:inline-block;background:#facc15;color:#111;font-weight:700;font-size:12px;padding:4px 10px;border-radius:999px;margin-bottom:10px}
+  h1{font-size:26px;line-height:1.2;margin-bottom:6px}
+  .sub{color:#9fb3c8;font-size:14px;margin-bottom:20px}
+  .card{background:#131e33;border:1px solid #22345a;border-radius:16px;padding:18px;margin-bottom:14px}
+  label{display:block;font-size:13px;color:#9fb3c8;margin:12px 0 5px}
+  label:first-child{margin-top:0}
+  input{width:100%;padding:12px;border-radius:10px;border:1px solid #2b4066;background:#0b1220;color:#fff;font-size:16px}
+  input:focus{outline:2px solid #38bdf8}
+  button{width:100%;padding:15px;border:0;border-radius:12px;background:#facc15;color:#111;font-size:17px;font-weight:800;cursor:pointer;margin-top:16px}
+  button:active{transform:scale(.99)}
+  .hasil{display:none}
+  .row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed #22345a;font-size:15px}
+  .row:last-child{border-bottom:0}
+  .row b{color:#7dd3fc}
+  .big{font-size:22px;color:#facc15!important}
+  .note{font-size:12px;color:#7c8fa8;margin-top:14px;line-height:1.5}
+  .overlay{display:none;position:fixed;inset:0;background:rgba(3,7,17,.82);align-items:center;justify-content:center;padding:18px;z-index:50}
+  .modal{background:#131e33;border:1px solid #facc15;border-radius:18px;padding:24px;max-width:420px;width:100%;text-align:center}
+  .modal .lock{font-size:40px;margin-bottom:8px}
+  .modal h2{font-size:20px;margin-bottom:8px}
+  .modal p{color:#b7c6da;font-size:14px;line-height:1.55;margin-bottom:14px}
+  .modal input{text-align:center;letter-spacing:4px;font-size:20px;font-weight:700;text-transform:uppercase}
+  .err{display:none;color:#f87171;font-size:13px;margin-top:10px}
+  .cara{background:#0b1220;border:1px dashed #2b4066;border-radius:12px;padding:12px;font-size:13px;color:#9fb3c8;line-height:1.6;margin-top:14px;text-align:left}
+  footer{text-align:center;color:#5b6f89;font-size:12px;margin-top:22px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">APLIKASI GRATIS • PRADANA JP</span>
+  <h1>Kalkulator HPP Depot Air Isi Ulang</h1>
+  <p class="sub">Hitung modal per galon, harga jual yang aman, dan untung bersih harian depotmu. Isi angka aslimu, tekan tombolnya.</p>
+
+  <div class="card">
+    <label>Harga air baku per tangki (Rp)</label>
+    <input id="tangki" type="number" inputmode="numeric" value="150000">
+    <label>Isi tangki jadi berapa galon?</label>
+    <input id="galonPerTangki" type="number" inputmode="numeric" value="40">
+    <label>Biaya lain per galon: listrik, tutup, tisu, antar (Rp)</label>
+    <input id="biayaLain" type="number" inputmode="numeric" value="800">
+    <label>Harga jual per galon (Rp)</label>
+    <input id="hargaJual" type="number" inputmode="numeric" value="6000">
+    <label>Galon terjual per hari</label>
+    <input id="terjual" type="number" inputmode="numeric" value="60">
+    <label>Biaya tetap per hari: sewa, gaji, dll (Rp)</label>
+    <input id="tetap" type="number" inputmode="numeric" value="120000">
+    <button id="btnHitung">LIHAT HASILNYA →</button>
+  </div>
+
+  <div class="card hasil" id="hasil">
+    <div class="row"><span>Modal air per galon</span><b id="rModalAir">-</b></div>
+    <div class="row"><span>HPP total per galon</span><b id="rHpp">-</b></div>
+    <div class="row"><span>Untung kotor per galon</span><b id="rUntungGalon">-</b></div>
+    <div class="row"><span>Margin</span><b id="rMargin">-</b></div>
+    <div class="row"><span>Untung bersih per hari</span><b class="big" id="rHarian">-</b></div>
+    <div class="row"><span>Untung bersih per bulan (±30 hari)</span><b class="big" id="rBulanan">-</b></div>
+    <div class="row"><span>Minimal jual per hari biar impas</span><b id="rBep">-</b></div>
+    <p class="note">Angka ini perkiraan dari inputmu. Cek lagi biaya tersembunyi: galon bocor, pelanggan ngutang, dan perawatan mesin RO/UV.</p>
+  </div>
+
+  <footer>Aplikasi gratis dari channel Pradana JP • Seri Bisnis Harian</footer>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <div class="lock">🔒</div>
+    <h2>Hasilmu sudah dihitung!</h2>
+    <p>Masukkan <b>kode akses gratis</b> untuk membuka hasilnya.</p>
+    <input id="kode" placeholder="KODE AKSES" maxlength="12" autocomplete="off">
+    <button id="btnBuka">BUKA HASILNYA</button>
+    <div class="err" id="err">Kodenya belum tepat. Cek lagi di videonya ya.</div>
+    <div class="cara">
+      <b style="color:#facc15">Cara dapat kode GRATIS:</b><br>
+      1. Tonton video <b>Usaha Depot Air Isi Ulang</b> di channel Pradana JP sampai menjelang akhir.<br>
+      2. Kode akses muncul di layar pada menit yang acak — jangan di-skip!<br>
+      3. Masukkan kodenya di sini, hasilmu langsung terbuka.
+    </div>
+  </div>
+</div>
+
+<script>
+  // Kode akses episode ini disimpan sebagai hash SHA-256, jadi tidak terbaca dari view-source.
+  // Ganti tiap video: hash = SHA-256(kode baru, huruf besar).
+  const KODE_HASH = "6b44a955fb4c2ca1a2bc43930fbe171ae194204630c8fbb02410ee06c18d6bf9";
+  const rp = n => "Rp" + Math.round(n).toLocaleString("id-ID");
+  const val = id => parseFloat(document.getElementById(id).value) || 0;
+  let terbuka = sessionStorage.getItem("hpp_depot_terbuka") === "1";
+
+  function hitung(){
+    const modalAir = val("galonPerTangki") > 0 ? val("tangki") / val("galonPerTangki") : 0;
+    const hpp = modalAir + val("biayaLain");
+    const untungGalon = val("hargaJual") - hpp;
+    const margin = val("hargaJual") > 0 ? (untungGalon / val("hargaJual")) * 100 : 0;
+    const harian = untungGalon * val("terjual") - val("tetap");
+    const bep = untungGalon > 0 ? Math.ceil(val("tetap") / untungGalon) : 0;
+    document.getElementById("rModalAir").textContent = rp(modalAir);
+    document.getElementById("rHpp").textContent = rp(hpp);
+    document.getElementById("rUntungGalon").textContent = rp(untungGalon);
+    document.getElementById("rMargin").textContent = margin.toFixed(1) + "%";
+    document.getElementById("rHarian").textContent = rp(harian);
+    document.getElementById("rBulanan").textContent = rp(harian * 30);
+    document.getElementById("rBep").textContent = bep + " galon/hari";
+    const h = document.getElementById("hasil");
+    h.style.display = "block";
+    h.scrollIntoView({behavior:"smooth"});
+  }
+
+  document.getElementById("btnHitung").addEventListener("click", () => {
+    if (terbuka) { hitung(); return; }
+    document.getElementById("overlay").style.display = "flex";
+    document.getElementById("kode").focus();
+  });
+
+  async function cobaBuka(){
+    const isi = document.getElementById("kode").value.trim().toUpperCase();
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(isi));
+    const hash = [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+    if (hash === KODE_HASH) {
+      terbuka = true;
+      sessionStorage.setItem("hpp_depot_terbuka", "1");
+      document.getElementById("overlay").style.display = "none";
+      hitung();
+    } else {
+      document.getElementById("err").style.display = "block";
+    }
+  }
+  document.getElementById("btnBuka").addEventListener("click", cobaBuka);
+  document.getElementById("kode").addEventListener("keydown", e => { if (e.key === "Enter") cobaBuka(); });
+</script>
+</body>
+</html>
