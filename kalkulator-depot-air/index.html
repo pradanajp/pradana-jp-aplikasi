@@ -128,6 +128,7 @@
     if (hash === KODE_HASH) {
       terbuka = true;
       sessionStorage.setItem("hpp_depot_terbuka", "1");
+      if (window.__catat) window.__catat("kode-terpakai");
       document.getElementById("overlay").style.display = "none";
       hitung();
     } else {
@@ -136,6 +137,10 @@
   }
   document.getElementById("btnBuka").addEventListener("click", cobaBuka);
   document.getElementById("kode").addEventListener("keydown", e => { if (e.key === "Enter") cobaBuka(); });
+</script>
+<script>
+(function(){var u="https://script.google.com/macros/s/AKfycbzRABUgdLSVvYq3BQ3stZBOJD5Dw38Vl-zfBWFXMkKtI13us6uicIRh9M6VCSqd0Q/exec";function kirim(ev){try{var i=new Image();i.src=u+"?event="+ev+"&app=kalkulator-depot-air&ref="+encodeURIComponent(document.referrer||"-")+"&t="+Date.now();}catch(e){}}
+window.__catat=kirim;kirim("kunjungan");})();
 </script>
 </body>
 </html>
