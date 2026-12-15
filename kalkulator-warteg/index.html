@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kalkulator HPP Warteg per Piring — Pradana JP</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif}
+  body{background:#0b1220;color:#e8eef7;min-height:100vh;padding:20px 14px}
+  .wrap{max-width:520px;margin:0 auto}
+  .badge{display:inline-block;background:#facc15;color:#111;font-weight:700;font-size:12px;padding:4px 10px;border-radius:999px;margin-bottom:10px}
+  h1{font-size:26px;line-height:1.2;margin-bottom:6px}
+  .sub{color:#9fb3c8;font-size:14px;margin-bottom:20px;line-height:1.5}
+  .card{background:#131e33;border:1px solid #22345a;border-radius:16px;padding:18px;margin-bottom:14px}
+  label{display:block;font-size:13px;color:#9fb3c8;margin:12px 0 5px}
+  label:first-child{margin-top:0}
+  input{width:100%;padding:12px;border-radius:10px;border:1px solid #2b4066;background:#0b1220;color:#fff;font-size:16px}
+  input:focus{outline:2px solid #38bdf8}
+  button{width:100%;padding:15px;border:0;border-radius:12px;background:#facc15;color:#111;font-size:17px;font-weight:800;cursor:pointer;margin-top:16px}
+  button:active{transform:scale(.99)}
+  .hasil{display:none}
+  .row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed #22345a;font-size:15px}
+  .row:last-of-type{border-bottom:0}
+  .row b{color:#7dd3fc;text-align:right}
+  .big{font-size:20px;color:#facc15!important}
+  .note{font-size:12px;color:#7c8fa8;margin-top:14px;line-height:1.5}
+  .overlay{display:none;position:fixed;inset:0;background:rgba(3,7,17,.85);align-items:center;justify-content:center;padding:18px;z-index:50}
+  .modal{background:#131e33;border:1px solid #facc15;border-radius:18px;padding:24px;max-width:420px;width:100%;text-align:center}
+  .modal .lock{font-size:40px;margin-bottom:8px}
+  .modal h2{font-size:20px;margin-bottom:8px}
+  .modal p{color:#b7c6da;font-size:14px;line-height:1.55;margin-bottom:14px}
+  .modal input{text-align:center;letter-spacing:6px;font-size:22px;font-weight:700;text-transform:uppercase}
+  .err{display:none;color:#f87171;font-size:13px;margin-top:10px}
+  .cara{background:#0b1220;border:1px dashed #2b4066;border-radius:12px;padding:12px;font-size:13px;color:#9fb3c8;line-height:1.6;margin-top:14px;text-align:left}
+  footer{text-align:center;color:#5b6f89;font-size:12px;margin-top:22px;line-height:1.6}
+  footer a{color:#7dd3fc}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">APLIKASI GRATIS SELAMANYA • PRADANA JP</span>
+  <h1>Kalkulator HPP Warteg per Piring</h1>
+  <p class="sub">Khusus warteg dan warung makan: isi belanja bahan dan piring terjual aslimu, tekan tombolnya, ketahuan modal per piring (termasuk sisa lauk yang terbuang), harga jual aman, titik impas piring per hari, dan balik modalmu.</p>
+
+  <div class="card">
+    <label>Total belanja bahan sehari: beras, lauk, sayur, bumbu, gas (Rp)</label>
+    <input id="biayaBahan" type="number" inputmode="numeric" value="950000">
+    <label>Piring terjual sehari (piring)</label>
+    <input id="jumlahProduk" type="number" inputmode="numeric" value="100">
+    <label>Harga jual rata-rata per piring (Rp)</label>
+    <input id="hargaJual" type="number" inputmode="numeric" value="15000">
+    <label>Biaya tetap per bulan: sewa, gaji, internet, dll (Rp)</label>
+    <input id="tetapBulan" type="number" inputmode="numeric" value="7500000">
+    <label>Modal awal total (Rp) — untuk hitung balik modal</label>
+    <input id="modalAwal" type="number" inputmode="numeric" value="35000000">
+    <button id="btnHitung">LIHAT HASILNYA →</button>
+  </div>
+
+  <div class="card hasil" id="hasil">
+    <div class="row"><span>HPP (modal) per piring</span><b id="rHpp">-</b></div>
+    <div class="row"><span>Untung kotor per piring</span><b id="rUntungProduk">-</b></div>
+    <div class="row"><span>Margin dari harga jual</span><b id="rMargin">-</b></div>
+    <div class="row"><span>Harga jual aman (margin 35%)</span><b id="rHargaAman">-</b></div>
+    <div class="row"><span>Untung bersih per hari</span><b class="big" id="rHarian">-</b></div>
+    <div class="row"><span>Untung bersih per bulan (±30 hari)</span><b class="big" id="rBulanan">-</b></div>
+    <div class="row"><span>Minimal jual per hari biar impas</span><b id="rBep">-</b></div>
+    <div class="row"><span>Perkiraan balik modal</span><b id="rBalikModal">-</b></div>
+    <p class="note">Angka ini perkiraan dari inputmu. Cek lagi biaya tersembunyi: lauk sisa tidak terjual, beras dan cabai naik harga, dan pelanggan ngutang. Pisahkan uang bisnis dan uang pribadi sejak hari pertama.</p>
+  </div>
+
+  <footer>Aplikasi gratis selamanya dari channel Pradana JP • Seri Bisnis Harian<br>
+  <a href="../">← Semua aplikasi gratis Pradana JP</a></footer>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <div class="lock">🔒</div>
+    <h2>Hasilmu sudah dihitung!</h2>
+    <p>Masukkan <b>kode akses gratis 6 huruf</b> untuk membuka hasilnya. Sekali terbuka, terbuka selamanya di HP ini.</p>
+    <input id="kode" placeholder="6 HURUF" maxlength="6" autocomplete="off" autocapitalize="characters">
+    <button id="btnBuka">BUKA HASILNYA</button>
+    <div class="err" id="err">Kodenya belum tepat. Cek lagi catatan hurufmu dari videonya ya.</div>
+    <div class="cara">
+      <b style="color:#facc15">Cara dapat kode GRATIS:</b><br>
+      1. Tonton video <b>Bisnis Warteg: Tidak Gengsi, Tapi Antre Tiap Hari?</b> di channel Pradana JP.<br>
+      2. Enam huruf kodenya muncul satu-satu tersebar sepanjang video — catat tiap huruf saat muncul, jangan di-skip!<br>
+      3. Susun keenam hurufnya berurutan, masukkan di sini, hasilmu langsung terbuka.
+    </div>
+  </div>
+</div>
+
+<script>
+  // Kode akses episode ini hanya disimpan sebagai hash SHA-256.
+  const KODE_HASH = "2ce95f45c8877eb48629c0423c095b9e68521fc5adfd850426b0a3a634074c22";
+  const KUNCI_SIMPAN = "kalkulator_warteg_ep04_20261215_terbuka";
+  const ANALITIK = "https://script.google.com/macros/s/AKfycbzRABUgdLSVvYq3BQ3stZBOJD5Dw38Vl-zfBWFXMkKtI13us6uicIRh9M6VCSqd0Q/exec";
+  function ping(kejadian){
+    try{
+      var img = new Image();
+      img.src = ANALITIK + "?event=" + encodeURIComponent(kejadian)
+        + "&app=" + encodeURIComponent("kalkulator-warteg")
+        + "&ref=" + encodeURIComponent(document.referrer || "-");
+    }catch(e){}
+  }
+  ping("kunjungan");
+
+  const rp = n => "Rp" + Math.round(n).toLocaleString("id-ID");
+  const val = id => parseFloat(document.getElementById(id).value) || 0;
+  let terbuka = false;
+  try{ terbuka = localStorage.getItem(KUNCI_SIMPAN) === "1"; }catch(e){}
+
+  function hitung(){
+    const hppBahan = val("jumlahProduk") > 0 ? val("biayaBahan") / val("jumlahProduk") : 0;
+    const hpp = hppBahan;
+    const untungProduk = val("hargaJual") - hpp;
+    const margin = val("hargaJual") > 0 ? (untungProduk / val("hargaJual")) * 100 : 0;
+    const hargaAman = hpp / 0.65;
+    const tetapHari = val("tetapBulan") / 30;
+    const harian = untungProduk * val("jumlahProduk") - tetapHari;
+    const bulanan = harian * 30;
+    const bep = untungProduk > 0 ? Math.ceil(tetapHari / untungProduk) : 0;
+    document.getElementById("rHpp").textContent = rp(hpp);
+    document.getElementById("rUntungProduk").textContent = rp(untungProduk);
+    document.getElementById("rMargin").textContent = margin.toFixed(1).replace(".", ",") + "%";
+    document.getElementById("rHargaAman").textContent = rp(hargaAman);
+    document.getElementById("rHarian").textContent = rp(harian);
+    document.getElementById("rBulanan").textContent = rp(bulanan);
+    document.getElementById("rBep").textContent = bep > 0 ? bep + " piring/hari" : "—";
+    document.getElementById("rBalikModal").textContent =
+      (bulanan > 0 && val("modalAwal") > 0)
+        ? "±" + (val("modalAwal") / bulanan).toFixed(1).replace(".", ",") + " bulan"
+        : "belum balik (untung ≤ 0)";
+  }
+
+  function tampilHasil(){
+    hitung();
+    document.getElementById("hasil").style.display = "block";
+    document.getElementById("overlay").style.display = "none";
+    document.getElementById("hasil").scrollIntoView({behavior:"smooth"});
+  }
+
+  document.getElementById("btnHitung").addEventListener("click", function(){
+    if(terbuka){ tampilHasil(); }
+    else{
+      document.getElementById("overlay").style.display = "flex";
+      document.getElementById("kode").focus();
+    }
+  });
+
+  async function sha256(teks){
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(teks));
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+  }
+
+  async function cobaBuka(){
+    const kode = document.getElementById("kode").value.trim().toUpperCase();
+    const hash = await sha256(kode);
+    if(hash === KODE_HASH){
+      terbuka = true;
+      try{ localStorage.setItem(KUNCI_SIMPAN, "1"); }catch(e){}
+      ping("kode-terpakai");
+      tampilHasil();
+    }else{
+      document.getElementById("err").style.display = "block";
+    }
+  }
+  document.getElementById("btnBuka").addEventListener("click", cobaBuka);
+  document.getElementById("kode").addEventListener("keydown", function(e){
+    if(e.key === "Enter") cobaBuka();
+  });
+</script>
+</body>
+</html>
