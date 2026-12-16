@@ -68,6 +68,11 @@
   footer{text-align:center;color:#5b6f89;font-size:12px;margin-top:20px;line-height:1.6}
   .halaman{display:none}
   .halaman.aktif{display:block}
+  .modal .lock{font-size:40px;margin-bottom:8px;text-align:center}
+  .modal{text-align:left}
+  .modal input{text-align:center;letter-spacing:6px;font-size:22px;font-weight:700;text-transform:uppercase;margin-top:12px}
+  .err{display:none;color:#f87171;font-size:13px;margin-top:10px;text-align:center}
+  .cara{background:#0b1220;border:1px dashed #2b4066;border-radius:12px;padding:12px;font-size:13px;color:#9fb3c8;line-height:1.6;margin-top:14px}
 </style>
 </head>
 <body>
@@ -152,7 +157,7 @@
     </div>
   </div>
 
-  <footer>Aplikasi gratis dari channel Pradana JP • Seri Bisnis Harian<br>Data tersimpan di HP/perangkat ini (localStorage), tanpa internet tetap jalan.</footer>
+  <footer>Aplikasi gratis dari channel Pradana JP • Seri Bisnis Harian<br>Data tersimpan di HP/perangkat ini (localStorage), tanpa internet tetap jalan.<br><a href="../" style="color:#7dd3fc">← Semua aplikasi gratis Pradana JP</a></footer>
 </div>
 
 <!-- Modal kamera -->
@@ -164,6 +169,25 @@
     <div id="quaggaTarget" style="display:none"></div>
     <button class="btn btnMerah" id="btnTutupKamera">Tutup kamera</button>
     <p class="note">Catatan: kamera hanya bisa dibuka bila aplikasi diakses lewat <b>HTTPS</b> atau <b>localhost</b>. Kalau file ini dibuka langsung dari penyimpanan HP, kamera mungkin ditolak browser — pakai ketik barcode / scanner eksternal saja.</p>
+  </div>
+</div>
+
+
+<!-- Modal kode akses episode toko sembako -->
+<div class="overlay" id="overlayKode">
+  <div class="modal">
+    <div class="lock">🔒</div>
+    <h2 style="text-align:center">Satu langkah lagi!</h2>
+    <p>Masukkan <b>kode akses gratis 6 huruf</b> untuk membuka POS Kelontong ini. Sekali terbuka, terbuka selamanya di HP ini — produk tanpa batas, gratis selamanya.</p>
+    <input id="kodeAkses" placeholder="6 HURUF" maxlength="6" autocomplete="off" autocapitalize="characters">
+    <button class="btn" id="btnBukaKode">BUKA POS-NYA</button>
+    <div class="err" id="errKode">Kodenya belum tepat. Cek lagi catatan hurufmu dari videonya ya.</div>
+    <div class="cara">
+      <b style="color:#facc15">Cara dapat kode GRATIS:</b><br>
+      1. Tonton video <b>Usaha Toko Sembako: Sepi, Tapi Dibeli Tiap Hari?</b> di channel Pradana JP.<br>
+      2. Enam huruf kodenya muncul satu-satu tersebar sepanjang video — catat tiap huruf saat muncul, jangan di-skip!<br>
+      3. Susun keenam hurufnya berurutan, masukkan di sini, POS langsung terbuka.
+    </div>
   </div>
 </div>
 
@@ -542,9 +566,60 @@ renderKeranjang();
 renderListProduk();
 renderLaporan();
 </script>
+
 <script>
-(function(){var u="https://script.google.com/macros/s/AKfycbzRABUgdLSVvYq3BQ3stZBOJD5Dw38Vl-zfBWFXMkKtI13us6uicIRh9M6VCSqd0Q/exec";function kirim(ev){try{var i=new Image();i.src=u+"?event="+ev+"&app=pos-kelontong&ref="+encodeURIComponent(document.referrer||"-")+"&t="+Date.now();}catch(e){}}
-window.__catat=kirim;kirim("kunjungan");})();
+(function(){
+  // Kode akses episode ini hanya disimpan sebagai hash SHA-256.
+  var KODE_HASH = "06728020955c2c4fe5981e72685c70f5ece6a9e8682cba50b6ae6fbbd8306e71";
+  var KUNCI_SIMPAN = "pos_kelontong_ep05_20261216_terbuka";
+  var ANALITIK = "https://script.google.com/macros/s/AKfycbzRABUgdLSVvYq3BQ3stZBOJD5Dw38Vl-zfBWFXMkKtI13us6uicIRh9M6VCSqd0Q/exec";
+  function ping(kejadian){
+    try{
+      var img = new Image();
+      img.src = ANALITIK + "?event=" + encodeURIComponent(kejadian)
+        + "&app=" + encodeURIComponent("pos-kelontong")
+        + "&ref=" + encodeURIComponent(document.referrer || "-");
+    }catch(e){}
+  }
+  ping("kunjungan");
+  var terbuka = false;
+  try{ terbuka = localStorage.getItem(KUNCI_SIMPAN) === "1"; }catch(e){}
+  // Aplikasi bisa dibuka & diisi langsung; pop-up kode muncul saat pemakaian pertama
+  // (simpan transaksi / simpan produk).
+  document.addEventListener("click", function(e){
+    if (terbuka) return;
+    var t = e.target;
+    if (t && (t.id === "btnCheckout" || t.id === "btnSimpanProduk")){
+      e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+      document.getElementById("overlayKode").style.display = "flex";
+      setTimeout(function(){ document.getElementById("kodeAkses").focus(); }, 60);
+    }
+  }, true);
+  async function sha256(teks){
+    var buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(teks));
+    return Array.from(new Uint8Array(buf)).map(function(b){ return b.toString(16).padStart(2,"0"); }).join("");
+  }
+  async function cobaBuka(){
+    var kode = document.getElementById("kodeAkses").value.trim().toUpperCase();
+    var hash = await sha256(kode);
+    if (hash === KODE_HASH){
+      terbuka = true;
+      try{ localStorage.setItem(KUNCI_SIMPAN, "1"); }catch(e){}
+      ping("kode-terpakai");
+      document.getElementById("overlayKode").style.display = "none";
+      var t = document.getElementById("toast");
+      t.textContent = "✅ Terbuka selamanya — tekan lagi tombolnya ya";
+      t.classList.add("muncul");
+      setTimeout(function(){ t.classList.remove("muncul"); }, 3200);
+    } else {
+      document.getElementById("errKode").style.display = "block";
+    }
+  }
+  document.getElementById("btnBukaKode").addEventListener("click", cobaBuka);
+  document.getElementById("kodeAkses").addEventListener("keydown", function(e){
+    if (e.key === "Enter") cobaBuka();
+  });
+})();
 </script>
 </body>
 </html>
