@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>POS Warung Minimarket — Gratis Selamanya</title>
-<meta name="description" content="Aplikasi kasir warung ala minimarket, gratis selamanya tanpa kode akses. Kasir, stok, hutang pelanggan, laporan harian.">
+<title>POS Warung Minimarket by Pradana JP</title>
+<meta name="description" content="Aplikasi kasir warung ala minimarket by Pradana JP. Kasir scan barcode, stok, hutang pelanggan, laporan harian, cetak struk dan label.">
 <style>
 :root{--biru:#0b5fa5;--biru2:#083f6e;--kuning:#ffc61a;--kuning2:#ffdf6b;--bg:#eef4fa;--kartu:#fff;--teks:#12212f;--abu:#5b6b7a;--garis:#dbe6f0;--hijau:#159947;--merah:#d93a3a;--radius:16px;--bayang:0 4px 18px rgba(8,63,110,.10)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -187,7 +187,7 @@ footer{text-align:center;color:var(--abu);font-size:13px;padding:22px 14px 34px}
 <header>
   <div class="hwrap">
     <div class="logo">🏪</div>
-    <div class="htitle"><h1>POS Warung <span>Minimarket</span></h1><p>Kasir modern buat warungmu — gratis selamanya, tanpa kode akses</p></div>
+    <div class="htitle"><h1>POS Warung <span>Minimarket</span></h1><p>Kasir modern buat warungmu — <b>by Pradana JP</b></p></div>
     <div class="hright">Omzet hari ini<br><b id="omzetHeader">Rp0</b></div>
   </div>
   <nav id="nav">
@@ -207,7 +207,7 @@ footer{text-align:center;color:var(--abu);font-size:13px;padding:22px 14px 34px}
   <div class="kasir">
     <div class="panel">
       <button class="scanBesar" id="btnScan">📷 SCAN BARCODE<small>Barang di-scan, langsung masuk keranjang + harga muncul</small></button>
-      <button class="btnHpScanner" id="btnHpScanner">📱 HP Jadi Scanner<small style="display:block;font-weight:700;margin-top:3px">Kasir di laptop, kamera HP yang scan barcode</small></button>
+      <button class="btnHpScanner" id="btnHpScanner">📱 HP Jadi Scanner<small style="display:block;font-weight:700;margin-top:3px">Kasir di laptop, kamera HP yang scan barcode · by Pradana JP</small></button>
       <div class="panelPasangan" id="panelPasangan">
         <b>Scan QR ini pakai kamera HP</b>
         <div class="kodePasangan" id="kodePasangan">------</div>
@@ -355,10 +355,10 @@ footer{text-align:center;color:var(--abu);font-size:13px;padding:22px 14px 34px}
     </div>
     <div class="aksi"><button class="btn-kuning" id="btnSimpanToko">Simpan</button>
     <button class="btn-abu" id="btnReset">Reset Data Contoh</button></div>
-    <p style="color:var(--abu);line-height:1.6">Semua data tersimpan aman di HP/tablet ini (localStorage) dan aplikasi tetap jalan tanpa internet setelah dibuka sekali. Gratis selamanya — tidak ada kode akses, tidak ada biaya bulanan.</p>
+    <p style="color:var(--abu);line-height:1.6">Semua data tersimpan aman di HP/tablet ini (localStorage) dan aplikasi tetap jalan tanpa internet setelah dibuka sekali. POS Warung Minimarket by Pradana JP.</p>
   </div>
   <div class="panel" style="max-width:640px;margin-top:16px">
-    <h2 class="judul-seksi">🖨️ Printer Struk &amp; Label</h2>
+    <h2 class="judul-seksi">🖨️ Printer Struk &amp; Label <small style="font-weight:700;color:var(--abu)">by Pradana JP</small></h2>
     <p style="color:var(--abu);line-height:1.6;margin-top:-6px">Printer termal USB/Bluetooth bisa langsung mencetak struk dan label barcode dari aplikasi ini. Printer USB biasa / printer apa pun tetap bisa lewat dialog cetak browser (tombol Cetak di struk &amp; label).</p>
     <div class="statusPrinter" id="statusPrinter">Printer termal belum terhubung.</div>
     <div class="form" style="grid-template-columns:1fr">
@@ -379,7 +379,7 @@ footer{text-align:center;color:var(--abu);font-size:13px;padding:22px 14px 34px}
   </div>
 </section>
 </main>
-<footer>POS Warung Minimarket by Pradana JP — aplikasi gratis buat pemilik warung Indonesia 🇮🇩</footer>
+<footer>POS Warung Minimarket <b>by Pradana JP</b> — kasir modern buat pemilik warung Indonesia 🇮🇩</footer>
 
 <!-- MODAL BAYAR -->
 <div class="modal" id="modalBayar">
@@ -658,7 +658,7 @@ function tampilStruk(t){strukTerakhir=t;
   +'<div class="r"><span>Bayar ('+esc(t.metode)+(t.nama?" — "+esc(t.nama):"")+')</span><span>'+rp(t.uang)+"</span></div>";
  if(t.metode==="Tunai")s+='<div class="r"><span>Kembalian</span><span>'+rp(t.kembalian)+"</span></div>";
  if(t.metode==="Hutang")s+='<div class="r"><span>Status</span><span>BELUM LUNAS</span></div>';
- s+="<hr><div class='tengah'>"+esc(db.toko.ucapan)+"<br>*** Terima kasih ***</div>";
+ s+="<hr><div class='tengah'>"+esc(db.toko.ucapan)+"<br>*** Terima kasih ***<br><small>POS Warung Minimarket by Pradana JP</small></div>";
  $("strukIsi").innerHTML=s;
  $("modalStruk").classList.add("buka");
 }
@@ -903,7 +903,7 @@ function htmlLabel(p,u){
   +'<div class="namaL" style="font-size:'+u.nama+'mm">'+esc(p.nama)+"</div>"
   +'<div class="hargaL" style="font-size:'+u.harga+'mm">'+rp(p.harga)+"</div>"
   +svgCode128(kode,u.bar)
-  +'<div class="kodeL" style="font-size:'+u.kode+'mm">'+esc(kode)+"</div></div>";
+  +'<div class="kodeL" style="font-size:'+u.kode+'mm">'+esc(kode)+' · by Pradana JP</div></div>';
 }
 function buatPratinjauLabel(produkList,jml){
  const u=UKURAN_LABEL[$("ukuranLabel").value]||UKURAN_LABEL.sedang;
@@ -1221,7 +1221,7 @@ function byteStruk(t){
   .duaKolom("Bayar ("+t.metode+(t.nama?" - "+t.nama:"")+")",rp(t.uang),L);
  if(t.metode==="Tunai")e.duaKolom("Kembalian",rp(t.kembalian),L);
  if(t.metode==="Hutang")e.duaKolom("Status","BELUM LUNAS",L);
- e.garis(L).tengah().baris(db.toko.ucapan||"Terima kasih").baris("*** Terima kasih ***").kiri();
+ e.garis(L).tengah().baris(db.toko.ucapan||"Terima kasih").baris("*** Terima kasih ***").baris("POS Warung Minimarket by Pradana JP").kiri();
  if(!db.printer||db.printer.potong!==false)e.potong();else e.baris("\n\n");
  return e.bytes();
 }
