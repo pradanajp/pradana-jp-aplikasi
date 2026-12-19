@@ -116,6 +116,20 @@ td.kanan,th.kanan{text-align:right}
 footer{text-align:center;color:var(--abu);font-size:13px;padding:22px 14px 34px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:var(--biru2);color:#fff;font-weight:800;padding:14px 22px;border-radius:999px;z-index:80;transition:.3s;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:92vw;text-align:center}
 .toast.tampil{transform:translate(-50%,0)}
+.scanBesar{width:100%;border:0;border-radius:18px;padding:22px 16px;background:linear-gradient(120deg,#083f6e,#0b5fa5);color:#fff;font-size:clamp(21px,5vw,30px);font-weight:900;letter-spacing:.5px;box-shadow:0 7px 0 #062d4e;margin-bottom:12px}
+.scanBesar:active{transform:translateY(4px);box-shadow:0 3px 0 #062d4e}
+.scanBesar small{display:block;font-size:14px;font-weight:700;opacity:.9;margin-top:4px;letter-spacing:0}
+.btnGrid{width:100%;border:2px dashed var(--biru);background:#e7f2fb;color:var(--biru2);border-radius:14px;padding:15px;font-size:16px;font-weight:900;margin-bottom:12px}
+#areaGrid{display:none}
+#areaGrid.buka{display:block;animation:masuk .25s ease}
+.manualScan{display:flex;gap:9px;margin-bottom:14px}
+.manualScan input{flex:1;padding:14px;border:2px solid var(--garis);border-radius:12px;font-size:17px;min-width:0}
+.manualScan button{border:0;border-radius:12px;padding:0 20px;background:var(--kuning);font-weight:900}
+#videoScan{width:100%;border-radius:16px;background:#000;aspect-ratio:4/3;object-fit:cover}
+.garisScan{height:4px;background:var(--merah);border-radius:99px;margin:-38% 8% 30%;position:relative;box-shadow:0 0 14px var(--merah);animation:scanGerak 1.4s ease-in-out infinite alternate}
+@keyframes scanGerak{from{transform:translateY(-52px)}to{transform:translateY(52px)}}
+.hasilScan{background:#e2f5e9;border:2px solid var(--hijau);border-radius:13px;padding:13px 15px;font-weight:800;margin:10px 0;display:none}
+.pesanScan{color:var(--abu);line-height:1.55;font-weight:600}
 @media(max-width:900px){.kasir{grid-template-columns:1fr}.keranjang{position:static}.grid{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}.hright{display:none}}
 @media print{body>*{display:none!important}.modal{display:grid!important;position:static;background:none}.lembar{box-shadow:none;max-height:none}.aksi,.sukses,.lembar>h2{display:none!important}}
 </style>
@@ -142,13 +156,18 @@ footer{text-align:center;color:var(--abu);font-size:13px;padding:22px 14px 34px}
   <div class="peringatan" id="peringatanStok"></div>
   <div class="kasir">
     <div class="panel">
+      <button class="scanBesar" id="btnScan">📷 SCAN BARCODE<small>Barang di-scan, langsung masuk keranjang + harga muncul</small></button>
+      <div class="manualScan"><input id="barcodeManual" inputmode="numeric" placeholder="atau ketik nomor barcode…"><button id="btnBarcodeManual">Masukkan</button></div>
+      <button class="btnGrid" id="btnGrid" aria-expanded="false">🛍️ Lihat Produk / Tanpa Barcode</button>
+      <div id="areaGrid">
       <input class="cari" id="cari" type="search" placeholder="🔍 Cari produk… contoh: mie, kopi, sabun">
       <div class="kat" id="katBar"></div>
       <div class="grid" id="grid"></div>
+      </div>
     </div>
     <div class="panel keranjang">
       <h2>🛒 Keranjang</h2>
-      <div class="sub" id="keranjangSub">Ketuk produk untuk memasukkan</div>
+      <div class="sub" id="keranjangSub">Scan barcode, atau ketuk produk tanpa barcode</div>
       <div id="isiKeranjang"></div>
       <div class="baris"><span>Subtotal</span><b id="subtotal">Rp0</b></div>
       <div class="baris"><span>Diskon (%)</span><input id="diskon" type="number" min="0" max="100" value="0" inputmode="numeric"></div>
@@ -169,6 +188,7 @@ footer{text-align:center;color:var(--abu);font-size:13px;padding:22px 14px 34px}
       <div><label>Harga jual (Rp)</label><input id="pHarga" type="number" min="0" inputmode="numeric" placeholder="2000"></div>
       <div><label>Stok</label><input id="pStok" type="number" min="0" inputmode="numeric" placeholder="24"></div>
       <div><label>Kategori</label><select id="pKat"></select></div>
+      <div><label>Barcode (bila ada)</label><div style="display:flex;gap:7px"><input id="pBarcode" inputmode="numeric" placeholder="899xxxxxxxxxx" style="flex:1;min-width:0"><button type="button" class="mini biru" id="btnScanForm" style="margin-top:5px">📷 Scan</button></div></div>
       <div><label>Ikon (emoji)</label><input id="pIkon" maxlength="4" placeholder="🛍️"></div>
     </div>
     <div class="aksi" style="grid-template-columns:1fr 1fr">
@@ -178,7 +198,7 @@ footer{text-align:center;color:var(--abu);font-size:13px;padding:22px 14px 34px}
   </div>
   <div class="panel" style="overflow-x:auto">
     <h2 class="judul-seksi">📦 Daftar Produk</h2>
-    <table><thead><tr><th>Produk</th><th>Kategori</th><th class="kanan">Harga</th><th class="kanan">Stok</th><th class="kanan">Aksi</th></tr></thead>
+    <table><thead><tr><th>Produk</th><th>Barcode</th><th>Kategori</th><th class="kanan">Harga</th><th class="kanan">Stok</th><th class="kanan">Aksi</th></tr></thead>
     <tbody id="tabelProduk"></tbody></table>
   </div>
 </section>
@@ -273,6 +293,26 @@ footer{text-align:center;color:var(--abu);font-size:13px;padding:22px 14px 34px}
     </div>
   </div>
 </div>
+<div class="modal" id="modalScan"><div class="lembar">
+<h2>📷 Scan Barcode</h2>
+<p class="pesanScan" id="pesanScan">Arahkan kamera ke barcode barang. Barang dikenal langsung masuk keranjang, kamera tetap siap untuk barang berikutnya.</p>
+<video id="videoScan" playsinline muted></video><div class="garisScan" id="garisScan"></div>
+<div class="hasilScan" id="hasilScan"></div>
+<div class="manualScan"><input id="barcodeManual2" inputmode="numeric" placeholder="Kamera bermasalah? Ketik nomor barcode"><button id="btnBarcodeManual2">Masukkan</button></div>
+<div class="aksi" style="grid-template-columns:1fr"><button class="btn-kuning" id="btnTutupScan">Selesai Scan</button></div>
+</div></div>
+<div class="modal" id="modalBaru"><div class="lembar">
+<h2>🆕 Barang Baru</h2>
+<p class="pesanScan">Barcode ini belum dikenal. Isi nama dan harganya sekali saja, berikutnya tinggal scan.</p>
+<div class="form" style="grid-template-columns:1fr">
+<div><label>Barcode</label><input id="bBarcode" readonly></div>
+<div><label>Nama produk</label><input id="bNama" placeholder="Contoh: Kopi Sachet"></div>
+<div><label>Harga jual (Rp)</label><input id="bHarga" type="number" min="0" inputmode="numeric" placeholder="2000"></div>
+<div><label>Stok awal</label><input id="bStok" type="number" min="0" inputmode="numeric" value="24"></div>
+<div><label>Kategori</label><select id="bKat"></select></div>
+</div>
+<div class="aksi"><button class="btn-abu" id="btnBatalBaru">Batal</button><button class="btn-kuning" id="btnSimpanBaru">Simpan &amp; Masuk Keranjang</button></div>
+</div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -302,12 +342,14 @@ const CONTOH=[
 let db;
 function dataAwal(){return{
  toko:{nama:"Warung Berkah",alamat:"Jl. Melati No. 8",ucapan:"Terima kasih, ditunggu lagi ya!"},
- produk:CONTOH.map((c,i)=>({id:"p"+(i+1),nama:c[0],kat:c[1],harga:c[2],stok:c[3],ikon:c[4]})),
+ produk:CONTOH.map((c,i)=>({id:"p"+(i+1),nama:c[0],kat:c[1],harga:c[2],stok:c[3],ikon:c[4],barcode:""})),
  transaksi:[],hutang:[],nomor:0
 }}
 function muat(){try{db=JSON.parse(localStorage.getItem(KUNCI))||dataAwal()}catch(e){db=dataAwal()}}
 function simpan(){try{localStorage.setItem(KUNCI,JSON.stringify(db))}catch(e){}}
+const BARCODE_CONTOH={"Indomie Goreng":"8998866200057","Mie Sedaap Kuah":"8998866201108","Biskuit Roma Kelapa":"8996001300011","Wafer Tango Coklat":"8996001600012","Roti Sobek Coklat":"8997015100013","Kopi Kapal Api Sachet":"8991002100014","Teh Celup Sariwangi":"8999999500015","Aqua 600ml":"8996001600029","Teh Botol Sosro":"8996001300028","Susu Ultra Coklat":"8998009010016","Coca-Cola Kaleng":"8996001600036","Sabun Mandi Lifebuoy":"8999999500022","Sampo Sachet":"8999999500039","Deterjen Rinso Sachet":"8999999500046","Pasta Gigi Pepsodent":"8999999500053","Tisu Paseo 250s":"8997015100020","Korek Gas":"8997015100037"};
 muat();
+db.produk.forEach(p=>{if(!p.barcode&&BARCODE_CONTOH[p.nama])p.barcode=BARCODE_CONTOH[p.nama]});simpan();
 let keranjang={},katAktif="Semua",metode="Tunai",editId=null;
 const $=id=>document.getElementById(id);
 const rp=n=>"Rp"+Math.round(n).toLocaleString("id-ID");
@@ -370,11 +412,11 @@ function renderKeranjang(){
   return '<div class="item"><div class="info"><b>'+esc(p.ikon||"")+" "+esc(p.nama)+"</b><span>"+rp(p.harga)+" / pcs</span></div>"
    +'<div class="qty"><button data-kurang="'+id+'" aria-label="Kurangi">−</button><b>'+keranjang[id]+'</b><button class="plus" data-tambah="'+id+'" aria-label="Tambah">+</button></div>'
    +'<div class="jum">'+rp(p.harga*keranjang[id])+"</div></div>"}).join("")
-  :'<div class="kosong">🛒<br>Keranjang masih kosong.<br>Ketuk produk di sebelah kiri.</div>';
+  :'<div class="kosong">🛒<br>Keranjang masih kosong.<br>Scan barcode barangnya.</div>';
  const h=hitung();
  $("subtotal").textContent=rp(h.sub);
  $("total").textContent=rp(h.total);
- $("keranjangSub").textContent=h.item?h.item+" item dalam keranjang":"Ketuk produk untuk memasukkan";
+ $("keranjangSub").textContent=h.item?h.item+" item dalam keranjang":"Scan barcode, atau ketuk produk tanpa barcode";
  $("btnBayar").disabled=!h.item;
 }
 $("isiKeranjang").addEventListener("click",e=>{
@@ -474,21 +516,21 @@ function renderPilihanKat(){
  $("pKat").innerHTML=Object.keys(KATEGORI).map(k=>'<option value="'+esc(k)+'">'+KATEGORI[k].ikon+" "+esc(k)+"</option>").join("");
 }
 function renderProduk(){
- $("tabelProduk").innerHTML=db.produk.map(p=>"<tr><td><b>"+esc(p.ikon||"🛍️")+" "+esc(p.nama)+"</b></td><td>"+esc(p.kat)
+ $("tabelProduk").innerHTML=db.produk.map(p=>"<tr><td><b>"+esc(p.ikon||"🛍️")+" "+esc(p.nama)+"</b></td><td>"+esc(p.barcode||"—")+"</td><td>"+esc(p.kat)
   +'</td><td class="kanan">'+rp(p.harga)+'</td><td class="kanan"'+(p.stok<=5?' style="color:var(--merah);font-weight:800"':"")+">"+p.stok
   +'</td><td class="kanan"><button class="mini biru" data-edit="'+p.id+'">Edit</button> <button class="mini merah" data-hapus="'+p.id+'">Hapus</button></td></tr>').join("")
-  ||'<tr><td colspan="5" class="kosong">Belum ada produk.</td></tr>';
+  ||'<tr><td colspan="6" class="kosong">Belum ada produk.</td></tr>';
 }
 $("tabelProduk").addEventListener("click",e=>{
  const ed=e.target.closest("[data-edit]"),hp=e.target.closest("[data-hapus]");
  if(ed){const p=db.produk.find(x=>x.id===ed.dataset.edit);if(!p)return;
-   editId=p.id;$("pNama").value=p.nama;$("pHarga").value=p.harga;$("pStok").value=p.stok;$("pKat").value=p.kat;$("pIkon").value=p.ikon||"";
+   editId=p.id;$("pNama").value=p.nama;$("pHarga").value=p.harga;$("pStok").value=p.stok;$("pKat").value=p.kat;$("pIkon").value=p.ikon||"";$("pBarcode").value=p.barcode||"";
    $("formJudul").textContent="✏️ Edit Produk: "+p.nama;$("btnBatalEdit").style.display="block";
    window.scrollTo({top:0,behavior:"smooth"});}
  if(hp){const p=db.produk.find(x=>x.id===hp.dataset.hapus);
    if(p&&confirm("Hapus produk \""+p.nama+"\"?")){db.produk=db.produk.filter(x=>x.id!==p.id);delete keranjang[p.id];simpan();renderSemua();toast("Produk dihapus")}}
 });
-function resetFormProduk(){editId=null;$("pNama").value="";$("pHarga").value="";$("pStok").value="";$("pIkon").value="";
+function resetFormProduk(){editId=null;$("pNama").value="";$("pHarga").value="";$("pStok").value="";$("pIkon").value="";$("pBarcode").value="";
  $("formJudul").textContent="➕ Tambah Produk";$("btnBatalEdit").style.display="none"}
 $("btnBatalEdit").addEventListener("click",resetFormProduk);
 $("btnSimpanProduk").addEventListener("click",()=>{
@@ -498,8 +540,8 @@ $("btnSimpanProduk").addEventListener("click",()=>{
  if(!(stok>=0)){toast("Stok tidak boleh minus");return}
  const ikon=$("pIkon").value.trim()||KATEGORI[$("pKat").value].ikon;
  if(editId){const p=db.produk.find(x=>x.id===editId);
-   Object.assign(p,{nama,harga,stok,kat:$("pKat").value,ikon});toast("Produk diperbarui ✔");}
- else{db.produk.push({id:"p"+Date.now(),nama,harga,stok,kat:$("pKat").value,ikon});toast("Produk ditambahkan ✔");}
+   Object.assign(p,{nama,harga,stok,kat:$("pKat").value,ikon,barcode:$("pBarcode").value.trim()});toast("Produk diperbarui ✔");}
+ else{db.produk.push({id:"p"+Date.now(),nama,harga,stok,kat:$("pKat").value,ikon,barcode:$("pBarcode").value.trim()});toast("Produk ditambahkan ✔");}
  simpan();resetFormProduk();renderSemua();
 });
 
@@ -558,6 +600,90 @@ $("btnReset").addEventListener("click",()=>{
  if(confirm("Reset semua data ke contoh awal? Transaksi & hutang akan terhapus.")){
   db=dataAwal();keranjang={};simpan();resetFormProduk();renderSemua();toast("Data contoh dipulihkan");
  }
+});
+
+
+/* Scan barcode */
+let streamScan=null,scanAktif=false,scanUntukForm=false,terakhirScan={kode:"",waktu:0},zxingReader=null;
+function beep(){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const ctx=beep.ctx||(beep.ctx=new C());const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=1560;g.gain.setValueAtTime(.18,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.16);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.17)}catch(e){}
+ if(navigator.vibrate)navigator.vibrate(90);}
+function masukBarcode(kode){
+ kode=String(kode||"").trim();if(!kode)return;
+ const kini=Date.now();
+ if(kode===terakhirScan.kode&&kini-terakhirScan.waktu<1600)return;
+ terakhirScan={kode,waktu:kini};
+ if(scanUntukForm){$("pBarcode").value=kode;tutupScan();toast("Barcode terisi: "+kode);return}
+ const p=db.produk.find(x=>String(x.barcode||"")===kode);
+ if(!p){beep();$("bBarcode").value=kode;$("bNama").value="";$("bHarga").value="";$("bStok").value=24;
+   $("bKat").innerHTML=Object.keys(KATEGORI).map(k=>'<option value="'+esc(k)+'">'+KATEGORI[k].ikon+" "+esc(k)+"</option>").join("");
+   $("modalBaru").classList.add("buka");setTimeout(()=>$("bNama").focus(),250);return}
+ const ada=keranjang[p.id]||0;
+ if(ada>=p.stok){toast("Stok "+p.nama+" tinggal "+p.stok);return}
+ keranjang[p.id]=ada+1;beep();renderKeranjang();renderGrid();
+ const h=$("hasilScan");h.style.display="block";h.textContent="✔ "+p.nama+" — "+rp(p.harga)+" masuk keranjang (qty "+keranjang[p.id]+"). Scan barang berikutnya…";
+ toast("✔ "+p.nama+" "+rp(p.harga));
+}
+async function bukaScan(untukForm){
+ scanUntukForm=!!untukForm;scanAktif=true;
+ $("modalScan").classList.add("buka");
+ $("hasilScan").style.display="none";
+ $("pesanScan").textContent="Arahkan kamera ke barcode barang. Barang dikenal langsung masuk keranjang, kamera tetap siap untuk barang berikutnya.";
+ const video=$("videoScan");
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+   $("pesanScan").textContent="Kamera tidak tersedia di perangkat/browser ini. Ketik nomor barcode di bawah, tetap langsung masuk keranjang.";return}
+ try{
+  streamScan=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"}},audio:false});
+  video.srcObject=streamScan;await video.play();
+ }catch(e){
+  $("pesanScan").textContent="Izin kamera ditolak atau kamera tidak bisa dibuka. Izinkan kamera di pengaturan browser, atau ketik nomor barcode di bawah.";return}
+ if("BarcodeDetector" in window){
+  try{
+   const det=new BarcodeDetector({formats:["ean_13","ean_8","upc_a","upc_e","code_128","code_39","qr_code"]});
+   const putar=async()=>{if(!scanAktif)return;
+     try{const hasil=await det.detect(video);if(hasil&&hasil[0])masukBarcode(hasil[0].rawValue)}catch(e){}
+     if(scanAktif)setTimeout(putar,220)};
+   putar();return;
+  }catch(e){}
+ }
+ /* Fallback ZXing dari CDN */
+ try{
+  if(!window.ZXing)await new Promise((ok,gagal)=>{const sc=document.createElement("script");
+    sc.src="https://unpkg.com/@zxing/library@0.21.3/umd/index.min.js";sc.onload=ok;sc.onerror=gagal;document.head.appendChild(sc)});
+  zxingReader=new ZXing.BrowserMultiFormatReader();
+  zxingReader.decodeFromVideoElement(video,(hasil)=>{if(hasil&&scanAktif)masukBarcode(hasil.getText())});
+ }catch(e){
+  $("pesanScan").textContent="Pembaca barcode otomatis tidak bisa dimuat (perlu internet sekali). Ketik nomor barcode di bawah, tetap langsung masuk keranjang.";
+ }
+}
+function tutupScan(){
+ scanAktif=false;$("modalScan").classList.remove("buka");
+ if(zxingReader){try{zxingReader.reset()}catch(e){}zxingReader=null}
+ if(streamScan){streamScan.getTracks().forEach(t=>t.stop());streamScan=null}
+ $("videoScan").srcObject=null;
+}
+$("btnGrid").addEventListener("click",()=>{
+ const a=$("areaGrid"),buka=a.classList.toggle("buka");
+ $("btnGrid").setAttribute("aria-expanded",buka);
+ $("btnGrid").textContent=buka?"✖ Tutup Daftar Produk":"🛍️ Lihat Produk / Tanpa Barcode";
+});
+$("btnScan").addEventListener("click",()=>bukaScan(false));
+$("btnScanForm").addEventListener("click",()=>bukaScan(true));
+$("btnTutupScan").addEventListener("click",tutupScan);
+$("btnBarcodeManual").addEventListener("click",()=>{masukBarcode($("barcodeManual").value);$("barcodeManual").value=""});
+$("barcodeManual").addEventListener("keydown",e=>{if(e.key==="Enter")$("btnBarcodeManual").click()});
+$("btnBarcodeManual2").addEventListener("click",()=>{masukBarcode($("barcodeManual2").value);$("barcodeManual2").value=""});
+$("barcodeManual2").addEventListener("keydown",e=>{if(e.key==="Enter")$("btnBarcodeManual2").click()});
+$("btnBatalBaru").addEventListener("click",()=>$("modalBaru").classList.remove("buka"));
+$("btnSimpanBaru").addEventListener("click",()=>{
+ const nama=$("bNama").value.trim(),harga=Number($("bHarga").value),stok=Number($("bStok").value);
+ if(!nama){toast("Nama produk belum diisi");return}
+ if(!(harga>0)){toast("Harga harus lebih dari 0");return}
+ if(!(stok>0)){toast("Stok awal minimal 1");return}
+ const p={id:"p"+Date.now(),nama,harga,stok,kat:$("bKat").value,ikon:KATEGORI[$("bKat").value].ikon,barcode:$("bBarcode").value.trim()};
+ db.produk.push(p);simpan();keranjang[p.id]=1;beep();
+ $("modalBaru").classList.remove("buka");renderSemua();
+ const h=$("hasilScan");h.style.display="block";h.textContent="✔ "+p.nama+" — "+rp(p.harga)+" tersimpan & masuk keranjang. Scan berikutnya…";
+ toast("✔ "+p.nama+" "+rp(p.harga));
 });
 
 function renderSemua(){renderKat();renderGrid();renderKeranjang();renderProduk();renderHutang();renderLaporan();renderToko()}
