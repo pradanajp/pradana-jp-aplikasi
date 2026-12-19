@@ -199,6 +199,26 @@ body.belum-aktivasi #layarAktivasi{display:flex}
 #btnAktivasi:active{transform:translateY(2px);box-shadow:none}
 #pesanAktivasi{min-height:22px;font-weight:700;font-size:14px;margin:12px 0 0}
 .kartuAktivasi .kecil{font-size:12.5px}
+
+/* Scan nama barang (OCR kemasan) */
+.barisNama{display:flex;gap:7px}.barisNama input{flex:1;min-width:0}
+.btnScanNama{margin-top:5px;border:0;border-radius:11px;padding:0 14px;background:linear-gradient(120deg,#083f6e,#0b5fa5);color:#fff;font-weight:900;font-size:14px;white-space:nowrap}
+.btnScanNama:active{transform:scale(.96)}
+.petunjukOcr{font-size:12.5px;color:var(--abu);font-weight:600;line-height:1.5;margin-top:6px}
+.chipNama{display:none;flex-wrap:wrap;gap:7px;margin-top:9px}
+.chipNama.buka{display:flex}
+.chipNama .labChip{width:100%;font-size:12.5px;font-weight:800;color:var(--abu)}
+.chipNama button{border:2px solid var(--biru);background:#e7f2fb;color:var(--biru2);border-radius:999px;padding:8px 14px;font-weight:800;font-size:14px}
+.chipNama button.terpilih{background:var(--kuning);border-color:var(--kuning);color:#3a2c00}
+#videoOcr{width:100%;border-radius:16px;background:#000;aspect-ratio:4/3;object-fit:cover}
+.bingkaiOcr{position:relative}
+.panduanOcr{position:absolute;inset:16% 7%;border:3px dashed var(--kuning);border-radius:16px;pointer-events:none;display:grid;place-items:start center}
+.panduanOcr span{background:rgba(6,45,78,.82);color:#fff;font-weight:800;font-size:13.5px;border-radius:999px;padding:6px 14px;margin-top:-15px;text-align:center}
+#statusOcr{font-weight:800;line-height:1.55;background:#fff4d6;color:#7a5b00;border-radius:12px;padding:12px 14px;margin:12px 0}
+#statusOcr.ok{background:#e2f5e9;color:#146c3c}
+#statusOcr.gagal{background:#fde7e7;color:var(--merah)}
+#pratinjauOcr{width:100%;border-radius:16px;display:none;max-height:46vh;object-fit:contain;background:#062d4e}
+.btnOcr:disabled{opacity:.45}
 </style>
 </head>
 <body>
@@ -283,7 +303,7 @@ body.belum-aktivasi #layarAktivasi{display:flex}
   <div class="panel" style="margin-bottom:16px">
     <h2 class="judul-seksi" id="formJudul">➕ Tambah Produk</h2>
     <div class="form">
-      <div><label>Nama produk</label><input id="pNama" placeholder="Contoh: Kopi Sachet"></div>
+      <div><label>Nama produk</label><div class="barisNama"><input id="pNama" placeholder="Contoh: Kopi Sachet"><button type="button" class="btnScanNama" id="btnScanNamaProduk">📷 Scan Nama Barang</button></div><div class="chipNama" id="chipNamaProduk"></div><div class="petunjukOcr">Nama di kemasan di-scan kamera, otomatis terisi di sini. Hasilnya tetap bisa diedit — cek dulu sebelum simpan.</div></div>
       <div><label>Harga jual (Rp)</label><input id="pHarga" type="number" min="0" inputmode="numeric" placeholder="2000"></div>
       <div><label>Stok</label><input id="pStok" type="number" min="0" inputmode="numeric" placeholder="24"></div>
       <div><label>Kategori</label><select id="pKat"></select></div>
@@ -479,12 +499,27 @@ body.belum-aktivasi #layarAktivasi{display:flex}
 <p class="pesanScan">Barcode ini belum dikenal. Isi nama dan harganya sekali saja, berikutnya tinggal scan.</p>
 <div class="form" style="grid-template-columns:1fr">
 <div><label>Barcode</label><input id="bBarcode" readonly></div>
-<div><label>Nama produk</label><input id="bNama" placeholder="Contoh: Kopi Sachet"></div>
+<div><label>Nama produk</label><div class="barisNama"><input id="bNama" placeholder="Contoh: Kopi Sachet"><button type="button" class="btnScanNama" id="btnScanNamaBaru">📷 Scan Nama Barang</button></div><div class="chipNama" id="chipNamaBaru"></div><div class="petunjukOcr">Arahkan kamera ke nama di kemasan, otomatis terisi. Cek dulu sebelum simpan.</div></div>
 <div><label>Harga jual (Rp)</label><input id="bHarga" type="number" min="0" inputmode="numeric" placeholder="2000"></div>
 <div><label>Stok awal</label><input id="bStok" type="number" min="0" inputmode="numeric" value="24"></div>
 <div><label>Kategori</label><select id="bKat"></select></div>
 </div>
 <div class="aksi"><button class="btn-abu" id="btnBatalBaru">Batal</button><button class="btn-kuning" id="btnSimpanBaru">Simpan &amp; Masuk Keranjang</button></div>
+</div></div>
+<div class="modal" id="modalOcr"><div class="lembar">
+<h2>📷 Scan Nama Barang</h2>
+<p class="pesanScan">Arahkan kamera ke <b>nama barang di kemasan</b>, isi bingkai kuning dengan tulisannya, cahaya cukup dan jangan goyang. Lalu ketuk Ambil Foto.</p>
+<div class="bingkaiOcr"><video id="videoOcr" playsinline muted></video><div class="panduanOcr"><span>nama barang di dalam bingkai ini</span></div></div>
+<img id="pratinjauOcr" alt="Foto kemasan">
+<div id="statusOcr">Menyiapkan kamera…</div>
+<input type="file" id="fileOcr" accept="image/*" style="display:none">
+<div class="aksi">
+<button class="btn-kuning btnOcr" id="btnAmbilFotoOcr">📸 Ambil Foto</button>
+<button class="btn-biru btnOcr" id="btnGaleriOcr">🖼️ Pilih dari Galeri</button>
+<button class="btn-abu btnOcr" id="btnUlangOcr" style="display:none">🔄 Foto Ulang</button>
+<button class="btn-abu" id="btnTutupOcr">Batal</button>
+</div>
+<p class="petunjukOcr">Pembaca tulisan berjalan di perangkat ini. Di sebagian HP perlu internet sekali untuk mengunduh mesin pembacanya; sesudah itu jauh lebih cepat. Akurasi tergantung cahaya dan fokus — nama hasil scan selalu bisa diedit sebelum disimpan.</p>
 </div></div>
 <div id="modeScanner">
   <h2>📱 HP Scanner Warung</h2>
@@ -720,8 +755,12 @@ function fokusScannerFisik(){
 }
 
 /* Produk */
+function opsiKategori(bolehKosong){
+ return (bolehKosong?'<option value="">— Pilih kategori —</option>':"")
+  +Object.keys(KATEGORI).map(k=>'<option value="'+esc(k)+'">'+KATEGORI[k].ikon+" "+esc(k)+"</option>").join("");
+}
 function renderPilihanKat(){
- $("pKat").innerHTML=Object.keys(KATEGORI).map(k=>'<option value="'+esc(k)+'">'+KATEGORI[k].ikon+" "+esc(k)+"</option>").join("");
+ $("pKat").innerHTML=opsiKategori(true);
 }
 function renderProduk(){
  $("tabelProduk").innerHTML=db.produk.map(p=>"<tr><td><b>"+esc(p.ikon||"🛍️")+" "+esc(p.nama)+"</b></td><td>"+esc(p.barcode||"—")+"</td><td>"+esc(p.kat)
@@ -738,7 +777,7 @@ $("tabelProduk").addEventListener("click",e=>{
  if(hp){const p=db.produk.find(x=>x.id===hp.dataset.hapus);
    if(p&&confirm("Hapus produk \""+p.nama+"\"?")){db.produk=db.produk.filter(x=>x.id!==p.id);delete keranjang[p.id];simpan();renderSemua();toast("Produk dihapus")}}
 });
-function resetFormProduk(){editId=null;$("pNama").value="";$("pHarga").value="";$("pStok").value="";$("pIkon").value="";$("pBarcode").value="";
+function resetFormProduk(){editId=null;$("pNama").value="";$("pHarga").value="";$("pStok").value="";$("pIkon").value="";$("pBarcode").value="";$("pKat").value="";sembunyikanChip("chipNamaProduk");
  $("formJudul").textContent="➕ Tambah Produk";$("btnBatalEdit").style.display="none"}
 $("btnBatalEdit").addEventListener("click",resetFormProduk);
 $("btnSimpanProduk").addEventListener("click",()=>{
@@ -746,6 +785,7 @@ $("btnSimpanProduk").addEventListener("click",()=>{
  if(!nama){toast("Nama produk belum diisi");return}
  if(!(harga>0)){toast("Harga harus lebih dari 0");return}
  if(!(stok>=0)){toast("Stok tidak boleh minus");return}
+ if(!$("pKat").value){toast("Pilih kategori dulu ya");$("pKat").focus();return}
  const ikon=$("pIkon").value.trim()||KATEGORI[$("pKat").value].ikon;
  if(editId){const p=db.produk.find(x=>x.id===editId);
    Object.assign(p,{nama,harga,stok,kat:$("pKat").value,ikon,barcode:$("pBarcode").value.trim()});toast("Produk diperbarui ✔");}
@@ -823,7 +863,7 @@ function masukBarcode(kode){
  if(scanUntukForm){$("pBarcode").value=kode;tutupScan();toast("Barcode terisi: "+kode);return{ok:true,teks:"Barcode terisi: "+kode}}
  const p=db.produk.find(x=>String(x.barcode||"")===kode);
  if(!p){beep();$("bBarcode").value=kode;$("bNama").value="";$("bHarga").value="";$("bStok").value=24;
-   $("bKat").innerHTML=Object.keys(KATEGORI).map(k=>'<option value="'+esc(k)+'">'+KATEGORI[k].ikon+" "+esc(k)+"</option>").join("");
+   $("bKat").innerHTML=opsiKategori(true);$("bKat").value="";sembunyikanChip("chipNamaBaru");
    $("modalBaru").classList.add("buka");setTimeout(()=>$("bNama").focus(),250);return{ok:false,baru:true,teks:"Barang baru "+kode+" — isi nama & harga di laptop"}}
  const ada=keranjang[p.id]||0;
  if(ada>=p.stok){toast("Stok "+p.nama+" tinggal "+p.stok);return{ok:false,teks:"Stok "+p.nama+" tinggal "+p.stok}}
@@ -888,11 +928,257 @@ $("btnSimpanBaru").addEventListener("click",()=>{
  if(!nama){toast("Nama produk belum diisi");return}
  if(!(harga>0)){toast("Harga harus lebih dari 0");return}
  if(!(stok>0)){toast("Stok awal minimal 1");return}
+ if(!$("bKat").value){toast("Pilih kategori dulu ya");$("bKat").focus();return}
  const p={id:"p"+Date.now(),nama,harga,stok,kat:$("bKat").value,ikon:KATEGORI[$("bKat").value].ikon,barcode:$("bBarcode").value.trim()};
  db.produk.push(p);simpan();keranjang[p.id]=1;beep();
  $("modalBaru").classList.remove("buka");renderSemua();
  const h=$("hasilScan");h.style.display="block";h.textContent="✔ "+p.nama+" — "+rp(p.harga)+" tersimpan & masuk keranjang. Scan berikutnya…";
  toast("✔ "+p.nama+" "+rp(p.harga));
+});
+
+
+/* ===== Scan Nama Barang (OCR kemasan) ===== */
+/* OCR_NAMA_MULAI — logika murni, diuji terpisah */
+const KATA_BUANG_OCR=["netto","berat bersih","isi bersih","exp","expired","kadaluarsa","kadaluwarsa","bpom","pirt","p-irt","halal","diproduksi","didistribusikan","komposisi","kandungan","nilai gizi","informasi nilai gizi","takaran saji","simpan di","tanggal produksi","kode produksi","baik digunakan","layanan konsumen","www","http","sni","mui","dinkes","alamat","telepon","telp","customer care","izin edar","no reg","terdaftar","simbol","daur ulang","jangan","peringatan","saran penyajian","cara membuat","cara penggunaan","petunjuk","% akg","energi total","lemak total","protein","karbohidrat","natrium","gula total"];
+const SINGKATAN_TETAP=["ABC","SGM","UHT","LPG","SOSRO","BPOM","SNI","MUI","XL","XXL","3IN1","2IN1"];
+function titleCaseNama(teks){
+ return String(teks||"").toLowerCase().split(/\s+/).filter(Boolean).map(kata=>{
+  const bersih=kata.replace(/[^a-z0-9&+\-\/]/g,"");
+  if(!bersih)return "";
+  if(SINGKATAN_TETAP.includes(bersih.toUpperCase()))return bersih.toUpperCase();
+  if(/^\d+(ml|l|g|kg|mg|pcs|sachet|butir)?$/.test(bersih))return bersih;
+  if(/^\d/.test(bersih))return bersih;
+  return bersih.split("-").map(b=>b?b[0].toUpperCase()+b.slice(1):b).join("-");
+ }).filter(Boolean).join(" ");
+}
+function bersihBarisOcr(raw){
+ let t=String(raw||"").replace(/[|~^_=<>\[\]{}()\\]/g," ").replace(/[!?;:"“”‘’]/g," ");
+ t=t.replace(/\s+/g," ").trim().replace(/^[-–—.,/]+|[-–—.,/]+$/g,"").trim();
+ return t;
+}
+function barisLayakNama(baris){
+ const t=bersihBarisOcr(baris),rendah=t.toLowerCase();
+ const huruf=(t.match(/[a-zA-Z]/g)||[]).length;
+ if(huruf<3)return false;
+ if(/^[\d\s.,\/-]+$/.test(t))return false;                 /* angka murni / barcode */
+ if(/^\d+\s*(ml|l|g|gr|gram|kg|mg|pcs|sachet|butir|lembar)$/i.test(t))return false; /* ukuran saja */
+ if(/^(pt|cv|ud|tbk)\b/i.test(t))return false;            /* nama perusahaan */
+ if(KATA_BUANG_OCR.some(k=>rendah.includes(k)))return false;
+ const kata=t.split(/\s+/);
+ if(kata.length>7)return false;
+ const vokal=(rendah.match(/[aiueo]/g)||[]).length;
+ if(vokal===0&&huruf>4)return false;                       /* acak tanpa vokal */
+ if(huruf/Math.max(t.length,1)<0.45)return false;          /* kebanyakan simbol/angka */
+ return true;
+}
+const KATA_PRODUK_OCR=["mie","mi ","kopi","teh","susu","aqua","mineral","biskuit","wafer","roti","sabun","sampo","shampoo","deterjen","pasta gigi","tisu","beras","gula","minyak","telur","tepung","kecap","sambal","saus","snack","keripik","coklat","cokelat","permen","soda","jus","sirup","goreng","kuah","instan","sachet","botol","kaleng","rasa","varian","original","spesial","premium","kelapa","ayam","sapi","pedas","manis","asin"];
+function skorBarisNama(item,indeks,tinggiMaks){
+ const t=bersihBarisOcr(item.teks),rendah=t.toLowerCase(),kata=t.split(/\s+/);
+ let skor=0;
+ if(tinggiMaks>0&&item.tinggi)skor+=(item.tinggi/tinggiMaks)*42;  /* tulisan besar = nama */
+ skor+=Math.max(0,16-indeks*3);                                    /* baris awal */
+ if(kata.length>=1&&kata.length<=4)skor+=12;
+ if(kata.length===5||kata.length===6)skor+=4;
+ if(t===t.toUpperCase()&&/[A-Z]/.test(t))skor+=8;                  /* huruf besar semua */
+ if(KATA_PRODUK_OCR.some(k=>rendah.includes(k)))skor+=10;
+ if(/\d+\s*(ml|l|g|kg)\b/i.test(t))skor+=3;                        /* ada ukuran */
+ if(item.conf!=null)skor+=Math.max(0,(item.conf-50)/10);
+ if(/^(mi|mie)\s+instan$/i.test(t))skor-=14;                       /* deskriptor generik */
+ if(/^(air\s+)?mineral$/i.test(t))skor-=6;
+ return skor;
+}
+function kandidatNamaOcr(barisMentah){
+ const items=(barisMentah||[]).map((b,i)=>typeof b==="string"
+   ?{teks:b,tinggi:0,indeks:i}
+   :{teks:b.teks||b.text||"",tinggi:b.tinggi||0,conf:b.conf,indeks:i})
+  .filter(it=>barisLayakNama(it.teks));
+ if(!items.length)return[];
+ const tinggiMaks=Math.max(...items.map(it=>it.tinggi||0),0);
+ items.forEach(it=>it.skor=skorBarisNama(it,it.indeks,tinggiMaks));
+ const urut=[...items].sort((a,b)=>b.skor-a.skor);
+ const hasil=[],sudah=new Set();
+ const tambah=(nama)=>{const n=titleCaseNama(bersihBarisOcr(nama));
+  if(n&&!sudah.has(n.toLowerCase())){sudah.add(n.toLowerCase());hasil.push(n)}};
+ /* Gabungan dua baris berurutan teratas: merek + varian, mis. "Indomie" + "Goreng" */
+ const atas=urut[0];
+ const tetangga=items.find(it=>it!==atas&&Math.abs(it.indeks-atas.indeks)===1&&it.skor>=atas.skor*0.45);
+ if(tetangga){
+  const [a,b]=atas.indeks<tetangga.indeks?[atas,tetangga]:[tetangga,atas];
+  const gabung=bersihBarisOcr(a.teks)+" "+bersihBarisOcr(b.teks);
+  if(gabung.split(/\s+/).length<=6)tambah(gabung);
+ }
+ urut.forEach(it=>tambah(it.teks));
+ return hasil.slice(0,5);
+}
+function tebakKategori(nama){
+ const t=" "+String(nama||"").toLowerCase()+" ";
+ const cocok=(daftar)=>daftar.some(k=>t.includes(k));
+ if(cocok(["rokok","kretek","korek","pulsa","token listrik","voucher"]))return"Rokok & Lainnya";
+ if(cocok(["sabun","sampo","shampoo","deterjen","detergen","pasta gigi","sikat gigi","tisu","tissue","pembalut","popok","pembersih","pewangi","pel lantai","cuci piring","sunlight","rinso","lifebuoy","pepsodent","paseo","gas lpg","lpg"]))return"Rumah Tangga";
+ if(cocok(["beras","gula pasir","minyak goreng","telur","tepung","garam","kecap","sambal","saus","bumbu","mentega","margarin","santan","mie telur"]))return"Sembako";
+ if(cocok(["kopi","teh ","teh celup","susu","aqua","air mineral","mineral","soda","coca","sprite","fanta","jus","sirup","minuman","energen","milo","dancow","ultra","sosro","botol","kaleng","galon"]))return"Minuman";
+ if(cocok(["mie","indomie","sedaap","biskuit","wafer","roti","snack","keripik","coklat","cokelat","permen","goreng","kuah","roma","tango","chitato","oreo","kacang","abon","sarden","kornet"]))return"Makanan";
+ return"";
+}
+/* OCR_NAMA_SELESAI */
+
+let targetOcr=null,streamOcr=null,ocrSibuk=false,workerOcr=null;
+function sembunyikanChip(id){const c=$(id);if(c){c.className="chipNama";c.innerHTML=""}}
+function tampilkanChip(target,kandidat){
+ const c=$(target.chip);if(!c)return;
+ c.className="chipNama buka";
+ c.innerHTML='<span class="labChip">Hasil scan — ketuk untuk memilih, atau edit langsung di kolom nama:</span>'
+  +kandidat.map((k,i)=>'<button type="button" data-chip="'+esc(k)+'"'+(i===0?' class="terpilih"':"")+">"+esc(k)+"</button>").join("");
+ c.querySelectorAll("[data-chip]").forEach(btn=>btn.addEventListener("click",()=>{
+  pakaiNamaOcr(target,btn.dataset.chip);
+  c.querySelectorAll("button").forEach(b=>b.classList.toggle("terpilih",b===btn));
+ }));
+}
+function pakaiNamaOcr(target,nama){
+ $(target.input).value=nama;
+ const kat=$(target.kat);
+ if(kat&&!kat.value){const tebak=tebakKategori(nama);if(tebak)kat.value=tebak}
+}
+function statusOcr(teks,kelas){
+ const el=$("statusOcr");el.textContent=teks;el.className=kelas||"";
+}
+function aturTombolOcr(sibuk){
+ ocrSibuk=sibuk;
+ ["btnAmbilFotoOcr","btnGaleriOcr","btnUlangOcr"].forEach(id=>{$(id).disabled=sibuk});
+}
+async function bukaScanNama(target){
+ targetOcr=target;
+ $("modalOcr").classList.add("buka");
+ $("pratinjauOcr").style.display="none";
+ $("videoOcr").style.display="block";
+ $("btnUlangOcr").style.display="none";
+ $("btnAmbilFotoOcr").style.display="";
+ aturTombolOcr(false);
+ statusOcr("Menyiapkan kamera belakang…");
+ const video=$("videoOcr");
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+  statusOcr("Kamera tidak tersedia di browser ini. Pakai tombol Pilih dari Galeri, atau ketik nama barangnya manual.","gagal");
+  $("btnAmbilFotoOcr").style.display="none";return;
+ }
+ try{
+  streamOcr=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:1920},height:{ideal:1440}},audio:false});
+  video.srcObject=streamOcr;await video.play();
+  statusOcr("Kamera siap. Isi bingkai kuning dengan nama barang, lalu ketuk Ambil Foto.");
+ }catch(e){
+  statusOcr("Izin kamera ditolak atau kamera tidak bisa dibuka. Izinkan kamera di pengaturan browser, atau pakai Pilih dari Galeri.","gagal");
+  $("btnAmbilFotoOcr").style.display="none";
+ }
+}
+function hentikanKameraOcr(){
+ if(streamOcr){streamOcr.getTracks().forEach(t=>t.stop());streamOcr=null}
+ $("videoOcr").srcObject=null;
+}
+function tutupScanNama(){
+ hentikanKameraOcr();
+ $("modalOcr").classList.remove("buka");
+}
+function kanvasDariSumber(sumber,lebarAsli,tinggiAsli){
+ const maks=1800,skala=Math.min(1,maks/Math.max(lebarAsli,tinggiAsli));
+ const kanvas=document.createElement("canvas");
+ kanvas.width=Math.max(1,Math.round(lebarAsli*skala));
+ kanvas.height=Math.max(1,Math.round(tinggiAsli*skala));
+ kanvas.getContext("2d").drawImage(sumber,0,0,kanvas.width,kanvas.height);
+ return kanvas;
+}
+async function ocrTextDetector(kanvas){
+ const det=new TextDetector();
+ const hasil=await det.detect(kanvas);
+ return (hasil||[]).map(h=>({teks:h.rawValue||"",
+  tinggi:h.boundingBox?h.boundingBox.height:0,
+  y:h.boundingBox?h.boundingBox.y:0}))
+  .sort((a,b)=>(a.y-b.y));
+}
+async function ocrTesseract(kanvas){
+ if(!window.Tesseract){
+  statusOcr("Mengunduh mesin pembaca tulisan… perlu internet sekali ini saja, tunggu sebentar ya.");
+  await new Promise((ok,gagal)=>{
+   const sc=document.createElement("script");
+   sc.src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
+   sc.onload=ok;sc.onerror=gagal;document.head.appendChild(sc);
+  });
+ }
+ if(!workerOcr){
+  statusOcr("Menyiapkan pembaca tulisan Bahasa Indonesia + Inggris…");
+  workerOcr=await Tesseract.createWorker("ind+eng",1,{
+   logger:m=>{if(m&&m.status==="recognizing text")
+    statusOcr("Membaca tulisan di kemasan… "+Math.round((m.progress||0)*100)+"%");}
+  });
+ }
+ const {data}=await workerOcr.recognize(kanvas);
+ const baris=(data&&data.lines&&data.lines.length)?data.lines
+  :String((data&&data.text)||"").split(/\n/).map(t=>({text:t}));
+ return baris.map(l=>({teks:l.text||"",
+  tinggi:l.bbox?(l.bbox.y1-l.bbox.y0):0,
+  y:l.bbox?l.bbox.y0:0,conf:l.confidence}))
+  .sort((a,b)=>a.y-b.y);
+}
+async function prosesFotoOcr(kanvas){
+ aturTombolOcr(true);
+ hentikanKameraOcr();
+ const img=$("pratinjauOcr");
+ img.src=kanvas.toDataURL("image/jpeg",0.85);
+ img.style.display="block";$("videoOcr").style.display="none";
+ $("btnAmbilFotoOcr").style.display="none";
+ $("btnUlangOcr").style.display="";
+ try{
+  statusOcr("Membaca tulisan di kemasan…");
+  let baris=null;
+  if("TextDetector" in window){
+   try{baris=await ocrTextDetector(kanvas)}catch(e){baris=null}
+   if(baris&&!kandidatNamaOcr(baris).length)baris=null; /* kosong -> coba mesin lain */
+  }
+  if(!baris)baris=await ocrTesseract(kanvas);
+  const kandidat=kandidatNamaOcr(baris);
+  if(!kandidat.length){
+   statusOcr("Tulisan nama barang belum terbaca. Coba foto ulang lebih dekat, cahaya lebih terang, dan nama barang memenuhi bingkai. Atau ketik manual saja.","gagal");
+   aturTombolOcr(false);return;
+  }
+  const target=targetOcr;
+  pakaiNamaOcr(target,kandidat[0]);
+  tampilkanChip(target,kandidat);
+  tutupScanNama();
+  toast("📷 Nama terisi: "+kandidat[0]+" — cek dulu sebelum simpan");
+  const lanjut=$(target.lanjut);if(lanjut)setTimeout(()=>lanjut.focus(),250);
+ }catch(e){
+  statusOcr("Pembaca tulisan tidak bisa dimuat. Biasanya karena belum ada internet untuk unduhan pertamanya. Sambungkan internet lalu coba lagi, atau ketik nama barangnya manual.","gagal");
+  aturTombolOcr(false);
+ }
+}
+$("btnScanNamaProduk").addEventListener("click",()=>bukaScanNama({input:"pNama",kat:"pKat",chip:"chipNamaProduk",lanjut:"pHarga"}));
+$("btnScanNamaBaru").addEventListener("click",()=>bukaScanNama({input:"bNama",kat:"bKat",chip:"chipNamaBaru",lanjut:"bHarga"}));
+$("btnTutupOcr").addEventListener("click",tutupScanNama);
+$("btnUlangOcr").addEventListener("click",()=>{if(targetOcr)bukaScanNama(targetOcr)});
+$("btnAmbilFotoOcr").addEventListener("click",()=>{
+ if(ocrSibuk)return;
+ const video=$("videoOcr");
+ if(!video.videoWidth){statusOcr("Kamera belum siap, tunggu sebentar lalu coba lagi.","gagal");return}
+ prosesFotoOcr(kanvasDariSumber(video,video.videoWidth,video.videoHeight));
+});
+$("btnGaleriOcr").addEventListener("click",()=>$("fileOcr").click());
+$("fileOcr").addEventListener("change",async e=>{
+ const berkas=e.target.files&&e.target.files[0];
+ e.target.value="";
+ if(!berkas||ocrSibuk)return;
+ try{
+  let sumber,lebar,tinggi;
+  if(window.createImageBitmap){
+   sumber=await createImageBitmap(berkas);lebar=sumber.width;tinggi=sumber.height;
+  }else{
+   sumber=await new Promise((ok,gagal)=>{
+    const im=new Image();im.onload=()=>ok(im);im.onerror=gagal;
+    im.src=URL.createObjectURL(berkas);
+   });
+   lebar=sumber.naturalWidth;tinggi=sumber.naturalHeight;
+  }
+  prosesFotoOcr(kanvasDariSumber(sumber,lebar,tinggi));
+ }catch(err){
+  statusOcr("Foto dari galeri tidak bisa dibuka. Coba foto lain, atau ambil foto langsung pakai kamera.","gagal");
+ }
 });
 
 
