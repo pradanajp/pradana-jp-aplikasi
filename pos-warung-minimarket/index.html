@@ -130,6 +130,31 @@ footer{text-align:center;color:var(--abu);font-size:13px;padding:22px 14px 34px}
 @keyframes scanGerak{from{transform:translateY(-52px)}to{transform:translateY(52px)}}
 .hasilScan{background:#e2f5e9;border:2px solid var(--hijau);border-radius:13px;padding:13px 15px;font-weight:800;margin:10px 0;display:none}
 .pesanScan{color:var(--abu);line-height:1.55;font-weight:600}
+
+/* Cetak Barcode */
+.labelForm{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:11px}
+.labelForm label{font-size:13px;font-weight:700;color:var(--abu);display:block}
+.labelForm input,.labelForm select{width:100%;margin-top:5px;padding:12px;border:2px solid var(--garis);border-radius:11px;font-size:15.5px;color:var(--teks);background:#fff}
+.daftarLabel{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;max-height:330px;overflow:auto;padding:2px}
+.pilihLabel{display:flex;align-items:center;gap:9px;border:2px solid var(--garis);border-radius:12px;padding:10px 12px;cursor:pointer;background:#fff}
+.pilihLabel input{width:20px;height:20px;accent-color:var(--biru)}
+.pilihLabel b{display:block;font-size:14px;line-height:1.25}
+.pilihLabel span{font-size:12.5px;color:var(--abu)}
+.pilihLabel .hrg{margin-left:auto;font-weight:800;color:var(--biru);white-space:nowrap}
+#pratinjauLabel{display:flex;flex-wrap:wrap;gap:3mm;justify-content:center;background:#dfe9f2;border-radius:14px;padding:16px;min-height:120px}
+.labelStiker{background:#fff;border:1px dashed #9db4c6;border-radius:2mm;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1.2mm 2mm;overflow:hidden;page-break-inside:avoid;break-inside:avoid}
+.labelStiker .tokoL{font-size:2.6mm;font-weight:800;color:var(--biru2);letter-spacing:.4px;line-height:1.1}
+.labelStiker .namaL{font-weight:800;line-height:1.15;color:#111}
+.labelStiker .hargaL{font-weight:900;color:#111;line-height:1.05}
+.labelStiker svg{width:100%;display:block;flex:0 0 auto;margin-top:.6mm}
+.labelStiker .kodeL{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:1.5px;color:#111;line-height:1.2;margin-top:.7mm;flex:0 0 auto}
+#areaCetak{display:none}
+@media print{
+ @page{size:A4;margin:8mm}
+ body.cetak-label{background:#fff}body.cetak-label>*{display:none!important}
+ body.cetak-label #areaCetak{display:flex!important;flex-wrap:wrap;gap:3mm;align-content:flex-start}
+ body.cetak-label .labelStiker{border:1px dashed #bbb}
+}
 @media(max-width:900px){.kasir{grid-template-columns:1fr}.keranjang{position:static}.grid{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}.hright{display:none}}
 @media print{body>*{display:none!important}.modal{display:grid!important;position:static;background:none}.lembar{box-shadow:none;max-height:none}.aksi,.sukses,.lembar>h2{display:none!important}}
 </style>
@@ -144,6 +169,7 @@ footer{text-align:center;color:var(--abu);font-size:13px;padding:22px 14px 34px}
   <nav id="nav">
     <button data-tab="kasir" class="aktif">🧾 Kasir</button>
     <button data-tab="produk">📦 Produk &amp; Stok</button>
+    <button data-tab="label">🏷️ Cetak Barcode</button>
     <button data-tab="hutang">📒 Hutang</button>
     <button data-tab="laporan">📊 Laporan</button>
     <button data-tab="toko">⚙️ Toko</button>
@@ -200,6 +226,50 @@ footer{text-align:center;color:var(--abu);font-size:13px;padding:22px 14px 34px}
     <h2 class="judul-seksi">📦 Daftar Produk</h2>
     <table><thead><tr><th>Produk</th><th>Barcode</th><th>Kategori</th><th class="kanan">Harga</th><th class="kanan">Stok</th><th class="kanan">Aksi</th></tr></thead>
     <tbody id="tabelProduk"></tbody></table>
+  </div>
+</section>
+
+<!-- CETAK BARCODE -->
+<section class="tab" id="tab-label">
+  <div class="panel" style="margin-bottom:16px">
+    <h2 class="judul-seksi">🏷️ Cetak Barcode Buat Ditempel</h2>
+    <p style="color:var(--abu);line-height:1.6;margin-top:-6px">Buat barang curah / repack yang bungkusnya tidak ada barcode: pilih produknya, atur jumlah label, lalu cetak di kertas stiker label A4 dan tempel. Nanti di kasir tinggal scan, harga langsung muncul. Produk yang belum punya barcode otomatis dibuatkan kode internal dan tersimpan.</p>
+    <div class="labelForm" style="margin-bottom:12px">
+      <div><label>Cari produk</label><input id="cariLabel" type="search" placeholder="Ketik nama produk…"></div>
+      <div><label>Jumlah label per produk</label><input id="jmlLabel" type="number" min="1" max="200" value="12" inputmode="numeric"></div>
+      <div><label>Ukuran label</label><select id="ukuranLabel">
+        <option value="kecil">Kecil 40 × 25 mm</option>
+        <option value="sedang" selected>Sedang 50 × 30 mm</option>
+        <option value="besar">Besar 70 × 40 mm</option>
+      </select></div>
+      <div><label>Label per baris</label><select id="perBarisLabel">
+        <option value="0" selected>Otomatis</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
+      </select></div>
+    </div>
+    <div class="daftarLabel" id="daftarLabel"></div>
+    <div class="aksi">
+      <button class="btn-biru" id="btnPratinjauLabel">👀 Pratinjau Label</button>
+      <button class="btn-kuning" id="btnCetakLabel">🖨️ Cetak Label</button>
+    </div>
+  </div>
+  <div class="panel" style="margin-bottom:16px">
+    <h2 class="judul-seksi">👀 Pratinjau</h2>
+    <div id="pratinjauLabel"><div class="kosong">Pilih produk di atas, lalu ketuk Pratinjau Label.</div></div>
+    <p id="infoLabel" style="color:var(--abu);font-weight:700"></p>
+  </div>
+  <div class="panel">
+    <h2 class="judul-seksi">🆕 Barang Curah / Repack Baru</h2>
+    <p style="color:var(--abu);line-height:1.6;margin-top:-6px">Contoh: gula repack 500g, kerupuk bungkus sendiri, kopi bubuk timbang. Isi nama + harga, barcode internal dibuat otomatis, produk tersimpan, label langsung siap cetak.</p>
+    <div class="labelForm">
+      <div><label>Nama barang</label><input id="curahNama" placeholder="Contoh: Gula Repack 500g"></div>
+      <div><label>Harga jual (Rp)</label><input id="curahHarga" type="number" min="0" inputmode="numeric" placeholder="9000"></div>
+      <div><label>Stok awal</label><input id="curahStok" type="number" min="0" inputmode="numeric" value="20"></div>
+      <div><label>Kategori</label><select id="curahKat"></select></div>
+      <div><label>Jumlah label</label><input id="curahJml" type="number" min="1" max="200" value="20" inputmode="numeric"></div>
+    </div>
+    <div class="aksi" style="grid-template-columns:1fr">
+      <button class="btn-kuning" id="btnCurah">✔ Buat Barcode + Pratinjau Labelnya</button>
+    </div>
   </div>
 </section>
 
@@ -313,6 +383,7 @@ footer{text-align:center;color:var(--abu);font-size:13px;padding:22px 14px 34px}
 </div>
 <div class="aksi"><button class="btn-abu" id="btnBatalBaru">Batal</button><button class="btn-kuning" id="btnSimpanBaru">Simpan &amp; Masuk Keranjang</button></div>
 </div></div>
+<div id="areaCetak"></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -686,7 +757,116 @@ $("btnSimpanBaru").addEventListener("click",()=>{
  toast("✔ "+p.nama+" "+rp(p.harga));
 });
 
-function renderSemua(){renderKat();renderGrid();renderKeranjang();renderProduk();renderHutang();renderLaporan();renderToko()}
+
+/* ===== Cetak Barcode (Code128 digambar sendiri, offline) ===== */
+const POLA128=["212222","222122","222221","121223","121322","131222","122213","122312","132212","221213","221312","231212","112232","122132","122231","113222","123122","123221","223211","221132","221231","213212","223112","312131","311222","321122","321221","312212","322112","322211","212123","212321","232121","111323","131123","131321","112313","132113","132311","211313","231113","231311","112133","112331","132131","113123","113321","133121","313121","211331","231131","213113","213311","213131","311123","311321","331121","312113","312311","332111","314111","221411","431111","111224","111422","121124","121421","141122","141221","112214","112412","122114","122411","142112","142211","241211","221114","413111","241112","134111","111242","121142","121241","114212","124112","124211","411212","421112","421211","212141","214121","412121","111143","111341","131141","114113","114311","411113","411311","113141","114131","311141","411131","211412","211214","211232","2331112"];
+function svgCode128(kode,tinggiMM){
+ const teks=String(kode).replace(/[^\x20-\x7E]/g,"");
+ let nilai=[104]; /* Start B */
+ for(const ch of teks)nilai.push(ch.charCodeAt(0)-32);
+ let cek=nilai[0];for(let i=1;i<nilai.length;i++)cek+=nilai[i]*i;
+ nilai.push(cek%103,106); /* checksum + Stop */
+ let x=0,rect="";
+ for(const v of nilai){const pola=POLA128[v];
+  for(let i=0;i<pola.length;i++){const w=Number(pola[i]);
+   if(i%2===0)rect+='<rect x="'+x+'" y="0" width="'+w+'" height="40"/>';
+   x+=w;}}
+ const total=x+20;
+ return '<svg viewBox="-10 0 '+total+' 40" preserveAspectRatio="none" style="height:'+tinggiMM+'mm" role="img" aria-label="Barcode '+esc(teks)+'"><g fill="#000">'+rect+"</g></svg>";
+}
+function buatBarcodeInternal(){
+ let kode;
+ do{kode="WRG"+String(Date.now()).slice(-7)+String(Math.floor(Math.random()*90)+10)}
+ while(db.produk.some(p=>String(p.barcode||"")===kode));
+ return kode;
+}
+function pastikanBarcode(p){
+ if(!p.barcode){p.barcode=buatBarcodeInternal();simpan()}
+ return p.barcode;
+}
+const UKURAN_LABEL={kecil:{w:40,h:25,nama:3.1,harga:4.6,bar:8,kode:2.4},
+ sedang:{w:50,h:30,nama:3.6,harga:5.6,bar:10,kode:2.8},
+ besar:{w:70,h:40,nama:4.6,harga:7.4,bar:14,kode:3.4}};
+let labelTerpilih=new Set();
+function renderDaftarLabel(){
+ const q=($("cariLabel").value||"").trim().toLowerCase();
+ const daftar=db.produk.filter(p=>p.nama.toLowerCase().includes(q));
+ $("daftarLabel").innerHTML=daftar.length?daftar.map(p=>
+  '<label class="pilihLabel"><input type="checkbox" data-label="'+p.id+'"'+(labelTerpilih.has(p.id)?" checked":"")+">"
+  +"<span><b>"+esc(p.ikon||"🛍️")+" "+esc(p.nama)+"</b><span>"+(p.barcode?esc(p.barcode):"belum ada barcode — dibuatkan otomatis")+"</span></span>"
+  +'<span class="hrg">'+rp(p.harga)+"</span></label>").join("")
+  :'<div class="kosong" style="grid-column:1/-1">Produk tidak ditemukan.</div>';
+}
+$("daftarLabel").addEventListener("change",e=>{
+ const c=e.target.closest("input[data-label]");if(!c)return;
+ if(c.checked)labelTerpilih.add(c.dataset.label);else labelTerpilih.delete(c.dataset.label);
+});
+$("cariLabel").addEventListener("input",renderDaftarLabel);
+function htmlLabel(p,u){
+ const kode=pastikanBarcode(p);
+ return '<div class="labelStiker" style="width:'+u.w+'mm;height:'+u.h+'mm">'
+  +'<div class="tokoL">'+esc(db.toko.nama)+"</div>"
+  +'<div class="namaL" style="font-size:'+u.nama+'mm">'+esc(p.nama)+"</div>"
+  +'<div class="hargaL" style="font-size:'+u.harga+'mm">'+rp(p.harga)+"</div>"
+  +svgCode128(kode,u.bar)
+  +'<div class="kodeL" style="font-size:'+u.kode+'mm">'+esc(kode)+"</div></div>";
+}
+function buatPratinjauLabel(produkList,jml){
+ const u=UKURAN_LABEL[$("ukuranLabel").value]||UKURAN_LABEL.sedang;
+ const perBaris=Number($("perBarisLabel").value)||0;
+ let html="";
+ produkList.forEach(p=>{for(let i=0;i<jml;i++)html+=htmlLabel(p,u)});
+ const wadah=$("pratinjauLabel");
+ wadah.innerHTML=html||'<div class="kosong">Pilih minimal satu produk dulu.</div>';
+ if(perBaris>0){wadah.style.display="grid";wadah.style.gridTemplateColumns="repeat("+perBaris+",auto)";wadah.style.justifyContent="center"}
+ else{wadah.style.display="flex";wadah.style.gridTemplateColumns="";wadah.style.justifyContent="center"}
+ $("infoLabel").textContent=produkList.length
+  ?(produkList.length*jml)+" label siap cetak ("+produkList.length+" produk × "+jml+"), ukuran "+u.w+"×"+u.h+" mm. Cetak di kertas stiker label A4, lalu tempel di bungkus barang."
+  :"";
+ return produkList.length*jml;
+}
+$("btnPratinjauLabel").addEventListener("click",()=>{
+ const list=db.produk.filter(p=>labelTerpilih.has(p.id));
+ const jml=Math.min(200,Math.max(1,Number($("jmlLabel").value)||1));
+ if(!list.length){toast("Pilih minimal satu produk dulu");return}
+ buatPratinjauLabel(list,jml);renderDaftarLabel();renderProduk();
+ toast("Pratinjau label siap ✔");
+});
+$("btnCetakLabel").addEventListener("click",()=>{
+ const list=db.produk.filter(p=>labelTerpilih.has(p.id));
+ const jml=Math.min(200,Math.max(1,Number($("jmlLabel").value)||1));
+ if(!list.length){toast("Pilih minimal satu produk dulu");return}
+ buatPratinjauLabel(list,jml);
+ const area=$("areaCetak");
+ area.innerHTML=$("pratinjauLabel").innerHTML;
+ const perBaris=Number($("perBarisLabel").value)||0;
+ if(perBaris>0){area.style.display="grid";area.style.gridTemplateColumns="repeat("+perBaris+",auto)"}
+ else{area.style.display="flex";area.style.gridTemplateColumns=""}
+ document.body.classList.add("cetak-label");
+ const bersih=()=>{document.body.classList.remove("cetak-label");window.removeEventListener("afterprint",bersih)};
+ window.addEventListener("afterprint",bersih);
+ setTimeout(()=>window.print(),60);
+});
+$("btnCurah").addEventListener("click",()=>{
+ const nama=$("curahNama").value.trim(),harga=Number($("curahHarga").value),stok=Number($("curahStok").value);
+ const jml=Math.min(200,Math.max(1,Number($("curahJml").value)||1));
+ if(!nama){toast("Nama barang belum diisi");return}
+ if(!(harga>0)){toast("Harga harus lebih dari 0");return}
+ if(!(stok>=0)){toast("Stok tidak boleh minus");return}
+ const kat=$("curahKat").value;
+ const p={id:"p"+Date.now(),nama,harga,stok,kat,ikon:KATEGORI[kat].ikon,barcode:buatBarcodeInternal()};
+ db.produk.push(p);simpan();
+ labelTerpilih=new Set([p.id]);$("jmlLabel").value=jml;
+ buatPratinjauLabel([p],jml);renderSemua();
+ $("pratinjauLabel").scrollIntoView({behavior:"smooth",block:"center"});
+ toast("✔ "+p.nama+" barcode "+p.barcode+" — label siap cetak");
+});
+function renderLabel(){
+ $("curahKat").innerHTML=Object.keys(KATEGORI).map(k=>'<option value="'+esc(k)+'">'+KATEGORI[k].ikon+" "+esc(k)+"</option>").join("");
+ renderDaftarLabel();
+}
+
+function renderSemua(){renderKat();renderGrid();renderKeranjang();renderProduk();renderHutang();renderLaporan();renderToko();renderLabel()}
 renderPilihanKat();renderSemua();
 </script>
 <script>
