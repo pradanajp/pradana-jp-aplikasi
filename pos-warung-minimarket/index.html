@@ -1680,5 +1680,131 @@ document.addEventListener("DOMContentLoaded",function(){
 });
 })();
 </script>
+<script>window.POS_CLOUD_API="https://pos-minimarket-api.pradanajob.workers.dev";</script>
+<script>
+/* Patch opsional aktivasi cloud untuk POS Minimarket by Pradana JP.
+ *
+ * Cara pasang (di SALINAN index.html, jangan langsung di versi live sebelum uji):
+ *   <script>window.POS_CLOUD_API = "https://pos-minimarket-cloud.<subdomain>.workers.dev";<\/script>
+ *   <script src="aktivasi-cloud.js"><\/script>
+ * taruh sebelum </body>, sesudah script aktivasi bawaan.
+ *
+ * Perilaku:
+ * - Klik "Aktifkan" dicek dulu ke API cloud (email + kode + id perangkat).
+ * - API bilang berhasil  -> aktivasi tersimpan seperti biasa, aplikasi terbuka.
+ * - API bilang kode salah / perangkat penuh, TAPI pembeli lama mungkin masih
+ *   memakai kode offline lama -> diteruskan ke pemeriksaan offline bawaan
+ *   (LEGACY_FALLBACK). Matikan fallback ini setelah semua pembeli lama
+ *   dimigrasi ke kode cloud, supaya kode yang dicabut benar-benar mati.
+ * - Server tidak terjangkau (offline / error 5xx) -> pemeriksaan offline bawaan,
+ *   kasir tetap bisa jalan tanpa internet.
+ */
+(function () {
+  "use strict";
+  var API = (window.POS_CLOUD_API || "").replace(/\/$/, "");
+  var LEGACY_FALLBACK = window.POS_CLOUD_LEGACY_FALLBACK !== false; // default: nyala
+  var KUNCI_AKTIVASI = "pos_minimarket_aktivasi_v1"; // sama dengan versi live
+  var KUNCI_PERANGKAT = "pos_minimarket_perangkat_id";
+
+  function idPerangkat() {
+    var id = null;
+    try { id = localStorage.getItem(KUNCI_PERANGKAT); } catch (e) {}
+    if (!id) {
+      id = (crypto.randomUUID ? crypto.randomUUID()
+        : "dev-" + Date.now() + "-" + Math.random().toString(36).slice(2, 12));
+      try { localStorage.setItem(KUNCI_PERANGKAT, id); } catch (e) {}
+    }
+    return id;
+  }
+
+  function normalEmail(e) { return (e || "").trim().toLowerCase(); }
+  function normalKode(k) { return (k || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); }
+
+  async function cekCloud(email, kode) {
+    var ctrl = new AbortController();
+    var timer = setTimeout(function () { ctrl.abort(); }, 6000);
+    try {
+      var res = await fetch(API + "/aktivasi", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: normalEmail(email),
+          kode: kode,
+          perangkat_id: idPerangkat(),
+          nama_perangkat: navigator.userAgent.slice(0, 120),
+        }),
+        signal: ctrl.signal,
+      });
+      var data = await res.json().catch(function () { return {}; });
+      return { status: res.status, data: data };
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  // Diekspos untuk pemakaian manual / pengujian.
+  window.POSCloudAktivasi = { cek: cekCloud, idPerangkat: idPerangkat };
+
+  if (!API) return; // belum dikonfigurasi: perilaku lama tidak berubah
+
+  document.addEventListener("DOMContentLoaded", function () {
+    // Aktivasi cloud yang sudah tersimpan: cek offline bawaan tidak mengenal
+    // kode cloud, jadi buka kembali gerbangnya di sini (jalan sesudah periksa()
+    // bawaan karena script patch dipasang sesudah script aktivasi).
+    try {
+      var simpan = JSON.parse(localStorage.getItem(KUNCI_AKTIVASI));
+      var scanner = !!new URLSearchParams(location.search).get("scanner");
+      if (!scanner && simpan && simpan.sumber === "cloud" && simpan.email) {
+        document.body.classList.remove("belum-aktivasi");
+        var infoAwal = document.getElementById("infoAktivasi");
+        if (infoAwal) infoAwal.textContent =
+          "Perangkat ini teraktivasi untuk email " + simpan.email + ".";
+      }
+    } catch (e) {}
+    var btn = document.getElementById("btnAktivasi");
+    if (!btn) return;
+    btn.addEventListener("click", async function (ev) {
+      if (btn.dataset.cloudLewat === "1") {
+        // Klik ulang dari fallback: biarkan handler offline bawaan yang bekerja.
+        delete btn.dataset.cloudLewat;
+        return;
+      }
+      var email = document.getElementById("inputEmail").value;
+      var kode = document.getElementById("inputKode").value;
+      var pesan = document.getElementById("pesanAktivasi");
+      // Tahan handler bawaan sampai hasil cloud jelas.
+      ev.preventDefault();
+      ev.stopImmediatePropagation();
+      pesan.style.color = "var(--abu)";
+      pesan.textContent = "Memeriksa kode ke server…";
+      try {
+        var hasil = await cekCloud(email, kode);
+        if (hasil.status === 200 && hasil.data.ok) {
+          try {
+            localStorage.setItem(KUNCI_AKTIVASI, JSON.stringify({
+              email: normalEmail(email), kode: normalKode(kode),
+              waktu: new Date().toISOString(), sumber: "cloud",
+            }));
+          } catch (e) {}
+          document.body.classList.remove("belum-aktivasi");
+          var info = document.getElementById("infoAktivasi");
+          if (info) info.textContent = "Perangkat ini teraktivasi untuk email " + normalEmail(email) + ".";
+          pesan.textContent = "";
+          return;
+        }
+        if (hasil.status >= 500) throw new Error("server");
+        // 401/409: kode cloud tidak cocok. Pembeli lama? Coba jalur offline bawaan.
+        if (LEGACY_FALLBACK) { btn.dataset.cloudLewat = "1"; btn.click(); return; }
+        pesan.style.color = "var(--merah)";
+        pesan.textContent = "❌ " + (hasil.data.pesan || "Aktivasi gagal.");
+      } catch (e) {
+        // Offline / server tidak terjangkau: jalur offline bawaan.
+        btn.dataset.cloudLewat = "1";
+        btn.click();
+      }
+    }, true); // capture: jalan sebelum handler bawaan
+  });
+})();
+</script>
 </body>
 </html>
