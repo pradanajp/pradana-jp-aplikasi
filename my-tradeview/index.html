@@ -274,6 +274,18 @@
   .profit-live .pl-total{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
   .profit-live .pl-total b{font-weight:900}
   .profit-live .pl-sumber{font-size:10.5px;color:var(--muted2);margin-top:2px}
+  /* Sinyal lama yang masih running, ringkas di kotak profit (2026-12-24) */
+  .profit-live .pl-running{
+    margin-top:8px;padding-top:8px;border-top:1px dashed rgba(240,185,11,.35);
+    font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;line-height:1.55;
+  }
+  .profit-live .pl-running:empty{display:none}
+  .profit-live .pl-running .plr-judul{
+    display:block;font-size:11px;font-weight:800;letter-spacing:.8px;
+    text-transform:uppercase;color:var(--amber);
+  }
+  .profit-live .pl-running b{font-weight:900}
+  .profit-live .pl-running .plr-pair{font-weight:800;color:var(--text)}
 
   /* ---------- Right panel / tabs ---------- */
   .panel{grid-area:panel;display:flex;flex-direction:column;overflow:hidden;max-height:calc(100vh - 150px);position:sticky;top:78px}
@@ -384,6 +396,39 @@
   }
   .reason-box h3{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--cyan);margin-bottom:6px}
   .reason-box p{font-size:13.5px;color:#c9d6f2;white-space:pre-wrap}
+
+  /* ---------- Sinyal masih running (tab My Jurnal, 2026-12-24) ---------- */
+  .running-box{
+    border:1.5px solid rgba(240,185,11,.5);border-radius:var(--radius);
+    background:linear-gradient(180deg,rgba(240,185,11,.07),transparent);
+    padding:12px 14px;margin-bottom:16px;
+  }
+  .running-box h3{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--amber);margin-bottom:4px}
+  .running-box .running-note{font-size:12px;color:var(--muted);line-height:1.5;margin-bottom:10px}
+  .running-box .running-kosong{font-size:13px;color:var(--muted2);text-align:center;padding:6px 0 2px}
+  .running-card{
+    background:rgba(255,255,255,.03);border:1px solid var(--border-soft);
+    border-radius:11px;padding:10px 12px;margin-bottom:9px;
+  }
+  .running-card:last-child{margin-bottom:2px}
+  .running-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .running-head .r-pair{font-size:16px;font-weight:900;letter-spacing:.3px}
+  .running-head .r-arah{font-size:15px;font-weight:900;letter-spacing:.5px}
+  .running-head .r-tanggal{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .running-head .badge{margin-left:auto}
+  .running-levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:6px;margin:9px 0}
+  .running-levels .level{padding:7px 4px}
+  .running-levels .l-val{font-size:13.5px}
+  .running-profit{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .running-profit .r-lbl{font-size:11.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--muted)}
+  .running-profit .r-val{font-size:21px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.15}
+  .running-status{font-size:12px;color:var(--muted);margin-top:2px;font-variant-numeric:tabular-nums}
+  .running-total{
+    display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;
+    border-top:1px dashed rgba(240,185,11,.4);padding-top:9px;margin-top:4px;
+    font-size:13px;color:var(--muted);
+  }
+  .running-total .r-val{font-size:18px;font-weight:900;font-variant-numeric:tabular-nums}
 
   .section-title{font-size:13px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);margin:4px 0 10px}
   /* ---------- Hide / view data history ---------- */
@@ -748,6 +793,7 @@
         <span class="pl-angka zero" id="pl_angka">—</span>
         <div class="pl-sub" id="pl_sub"></div>
         <div class="pl-total" id="pl_total"></div>
+        <div class="pl-running" id="pl_running"></div>
         <div class="pl-sumber" id="pl_sumber"></div>
       </div>
       <div id="tv_chart">
@@ -1684,6 +1730,10 @@ function renderJurnal(){
     }
   }
 
+  /* Sinyal lama yang masih running (semua pair): entry/TP/SL + profit
+     live khusus tiap sinyal, ikut total profit berjalan hari ini. */
+  if(!state.dataError) html += runningSectionHtml();
+
   /* history */
   const jurnal = (p.jurnal || []).slice().sort(function(a,b){
     return String(b.tanggal || "").localeCompare(String(a.tanggal || ""));
@@ -2211,6 +2261,164 @@ function hentiFeedHarga(){
   renderProfitLive();
 }
 
+/* ---------------- sinyal masih running (Pradana 2026-12-24) ----------------
+   Posisi terbuka dari sinyal hari sebelumnya (jurnal status "terbuka",
+   belum TP/SL/kedaluwarsa) tetap hidup: profit live-nya ikut terhitung
+   di total profit berjalan hari ini dan ditampilkan keterangannya
+   (entry/TP/SL + live count khusus sinyal itu) di tab My Jurnal dan
+   ringkas di kotak profit di atas chart.
+   Anti dobel hitung: entri jurnal bertanggal sama dengan sinyal pair
+   itu hari ini TIDAK masuk daftar running, karena posisi hari ini
+   sudah dihitung posisiLive() dari sinyalnya. */
+function kunciRunning(p, j){
+  return p.pair + "|" + (j.tanggal || "") + "|" + j.entry + "|" + String(j.arah || "").toUpperCase();
+}
+/* Profit live satu posisi running terhadap harga live, dicap di TP/SL
+   posisi itu sendiri (jarak TP/SL dari entry-nya, bukan tp_sl_poin
+   pair hari ini, karena strategi lama bisa beda jarak). */
+function hitungProfitRunning(arah, entry, tp, sl, point, harga){
+  if(!isNum(entry) || !isNum(point) || point <= 0 || !isNum(harga)) return null;
+  let profit = (arah === "BUY" ? harga - entry : entry - harga) / point;
+  let jenis = "terbuka";
+  const tpPoin = isNum(tp) ? Math.abs(tp - entry) / point : null;
+  const slPoin = isNum(sl) ? Math.abs(sl - entry) / point : null;
+  if(tpPoin !== null && profit >= tpPoin){ profit = tpPoin; jenis = "tp"; }
+  else if(slPoin !== null && profit <= -slPoin){ profit = -slPoin; jenis = "sl"; }
+  return { jenis:jenis, profit:profit, harga:harga };
+}
+function posisiRunning(p, j){
+  const arah = String(j.arah || "").toUpperCase().trim();
+  const h = hargaLive[p.pair];
+  if(!h) return { jenis:"menunggu_harga", profit:null, arah:arah, harga:null };
+  const hasil = hitungProfitRunning(arah, j.entry, j.tp, j.sl, p.point, h.harga);
+  if(!hasil) return { jenis:"menunggu_harga", profit:null, arah:arah, harga:null };
+  hasil.arah = arah;
+  return hasil;
+}
+/* Semua posisi running lama dari semua pair, terbaru dulu. */
+function daftarRunning(){
+  const out = [];
+  (state.pairs || []).forEach(function(p){
+    const tglSinyal = p.sinyal ? p.sinyal.tanggal : null;
+    (p.jurnal || []).forEach(function(j){
+      const st = String(j.status || "").toLowerCase().trim();
+      if(st !== "terbuka" && st !== "open") return;
+      const arah = String(j.arah || "").toUpperCase().trim();
+      if(arah !== "BUY" && arah !== "SELL") return;
+      if(!isNum(j.entry) || !isNum(p.point) || p.point <= 0) return;
+      if(tglSinyal && j.tanggal === tglSinyal) return; /* posisi hari ini, dihitung posisiLive */
+      out.push({ p:p, j:j, hasil:posisiRunning(p, j) });
+    });
+  });
+  out.sort(function(a, b){
+    return String(b.j.tanggal || "").localeCompare(String(a.j.tanggal || ""))
+      || a.p.pair.localeCompare(b.p.pair);
+  });
+  return out;
+}
+function totalRunning(daftar){
+  let total = 0, ada = false, belumHarga = false;
+  (daftar || []).forEach(function(r){
+    if(isNum(r.hasil.profit)){ total += r.hasil.profit; ada = true; }
+    else belumHarga = true;
+  });
+  return { total:total, ada:ada, belumHarga:belumHarga };
+}
+function labelUmurSinyal(tanggal){
+  const d = parseTanggal(tanggal);
+  const hariIni = parseTanggal(hariIniWIB());
+  if(!d || !hariIni) return "";
+  const selisih = Math.round((hariIni - d) / 86400000);
+  if(selisih === 0) return "hari ini";
+  if(selisih === 1) return "kemarin";
+  if(selisih > 1) return selisih + " hari lalu";
+  return "";
+}
+function statusRunningTeks(hasil){
+  if(hasil.jenis === "menunggu_harga") return "Menghubungkan harga live…";
+  if(hasil.jenis === "tp") return "TP tercapai (perkiraan dari harga live) — menunggu jurnal resmi menutupnya";
+  if(hasil.jenis === "sl") return "SL tercapai (perkiraan dari harga live) — menunggu jurnal resmi menutupnya";
+  return "Posisi terbuka — floating belum tertutup";
+}
+/* Seksi "Sinyal Masih Running" di tab My Jurnal (semua pair). Nilai
+   live di dalamnya diperbarui per tick oleh perbaruiRunningLive()
+   tanpa me-render ulang tab (scroll/toggle tidak terganggu). */
+function runningSectionHtml(){
+  const daftar = daftarRunning();
+  let html = '<div class="running-box"><h3>Sinyal Masih Running · Semua Pair'
+    + (daftar.length ? ' (' + daftar.length + ')' : '') + '</h3>';
+  if(!daftar.length){
+    html += '<div class="running-kosong">Tidak ada sinyal lama yang masih running. '
+      + 'Posisi yang belum TP/SL/kedaluwarsa akan tampil di sini.</div></div>';
+    return html;
+  }
+  html += '<div class="running-note">Posisi dari sinyal sebelumnya yang belum '
+    + 'TP/SL/kedaluwarsa. Profit live tiap sinyal di bawah bergerak mengikuti '
+    + 'harga live dan ikut terhitung di total profit berjalan hari ini.</div>';
+  daftar.forEach(function(r){
+    const p = r.p, j = r.j, hasil = r.hasil;
+    const ai = arahInfo(j.arah);
+    const kunci = esc(kunciRunning(p, j));
+    const umur = labelUmurSinyal(j.tanggal);
+    html += '<div class="running-card">'
+      + '<div class="running-head"><span class="r-pair">' + esc(p.pair) + '</span>'
+      + '<span class="r-arah" style="color:var(--' + (ai.key === "buy" ? "green" : "red") + ')">' + ai.label + '</span>'
+      + '<span class="r-tanggal">Sinyal ' + fmtTanggal(j.tanggal) + (umur ? ' · ' + umur : '') + '</span>'
+      + '<span class="badge open">RUNNING</span></div>'
+      + '<div class="running-levels">'
+      + '<div class="level entry"><div class="l-lbl">ENTRY</div><div class="l-val">' + fmtHarga(j.entry, p.desimal) + '</div></div>'
+      + '<div class="level tp"><div class="l-lbl">TP</div><div class="l-val">' + fmtHarga(j.tp, p.desimal) + '</div></div>'
+      + '<div class="level sl"><div class="l-lbl">SL</div><div class="l-val">' + fmtHarga(j.sl, p.desimal) + '</div></div>'
+      + '<div class="level"><div class="l-lbl">HARGA LIVE</div><div class="l-val" data-running-harga="' + kunci + '">'
+      + (isNum(hasil.harga) ? fmtHarga(hasil.harga, p.desimal) : '—') + '</div></div>'
+      + '</div>'
+      + '<div class="running-profit"><span class="r-lbl">Profit live sinyal ini</span>'
+      + '<span class="r-val ' + poinClass(hasil.profit) + '" data-running-profit="' + kunci + '">'
+      + (isNum(hasil.profit) ? esc(fmtPoint(hasil.profit, p)) : '—') + '</span></div>'
+      + '<div class="running-status" data-running-status="' + kunci + '">' + esc(statusRunningTeks(hasil)) + '</div>'
+      + '</div>';
+  });
+  const tot = totalRunning(daftar);
+  html += '<div class="running-total"><span>Total profit live sinyal running:</span>'
+    + '<span class="r-val ' + poinClass(tot.ada ? tot.total : null) + '" data-running-total="1">'
+    + (tot.ada ? esc(fmtPoin(tot.total)) + ' point' : '—') + '</span>'
+    + '<span data-running-total-note="1">' + (tot.belumHarga ? '(sebagian menunggu harga live)' : '') + '</span></div>';
+  html += '</div>';
+  return html;
+}
+/* Perbarui angka live seksi running di tab My Jurnal per tick harga,
+   hanya menyentuh span-nya (tab tidak di-render ulang). */
+function perbaruiRunningLive(){
+  if(!aksesTerbuka || !state.data) return;
+  const elProfit = document.querySelectorAll("[data-running-profit]");
+  if(!elProfit.length && !document.querySelector("[data-running-total]")) return;
+  const daftar = daftarRunning();
+  const perKunci = {};
+  daftar.forEach(function(r){ perKunci[kunciRunning(r.p, r.j)] = r; });
+  Array.prototype.forEach.call(elProfit, function(el){
+    const r = perKunci[el.getAttribute("data-running-profit")];
+    if(!r) return;
+    el.textContent = isNum(r.hasil.profit) ? fmtPoint(r.hasil.profit, r.p) : "—";
+    el.className = "r-val " + poinClass(r.hasil.profit);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-running-harga]"), function(el){
+    const r = perKunci[el.getAttribute("data-running-harga")];
+    if(r) el.textContent = isNum(r.hasil.harga) ? fmtHarga(r.hasil.harga, r.p.desimal) : "—";
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-running-status]"), function(el){
+    const r = perKunci[el.getAttribute("data-running-status")];
+    if(r) el.textContent = statusRunningTeks(r.hasil);
+  });
+  const tot = totalRunning(daftar);
+  Array.prototype.forEach.call(document.querySelectorAll("[data-running-total]"), function(el){
+    el.textContent = tot.ada ? fmtPoin(tot.total) + " point" : "—";
+    el.className = "r-val " + poinClass(tot.ada ? tot.total : null);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-running-total-note]"), function(el){
+    el.textContent = tot.belumHarga ? "(sebagian menunggu harga live)" : "";
+  });
+}
+
 /* Floating profit satu pair dari sinyal hari ini.
    jenis: no_trade | menunggu_entry | terbuka | tp | sl | menunggu_harga */
 function posisiLive(p){
@@ -2262,6 +2470,9 @@ function posisiLive(p){
   return { jenis:jenis, profit:profit, arah:arah, harga:h.harga };
 }
 function renderProfitLive(){
+  /* Angka live seksi running di tab My Jurnal ikut bergerak per tick,
+     walau kotak profit di atas chart sedang tersembunyi. */
+  perbaruiRunningLive();
   const box = document.getElementById("profit_live");
   if(!box) return;
   const p = state.selected;
@@ -2312,20 +2523,59 @@ function renderProfitLive(){
   document.getElementById("pl_sub").textContent =
     status + (detail.length ? " · " + detail.join(" · ") : "");
 
-  let total = 0, adaTotal = false, belumHarga = false;
+  /* Total hari ini = sinyal hari ini semua pair + sinyal lama yang
+     masih running (belum TP/SL/kedaluwarsa), supaya posisi yang masih
+     hidup tidak hilang dari hitungan (Pradana 2026-12-24). */
+  let totalHariIni = 0, adaTotal = false, belumHarga = false;
   state.pairs.forEach(function(x){
     const q = posisiLive(x);
     if(!q) return;
-    if(isNum(q.profit)){ total += q.profit; adaTotal = true; }
+    if(isNum(q.profit)){ totalHariIni += q.profit; adaTotal = true; }
     else belumHarga = true;
   });
+  const daftarRun = daftarRunning();
+  const totRun = totalRunning(daftarRun);
+  if(totRun.ada) adaTotal = true;
+  if(totRun.belumHarga) belumHarga = true;
+  const total = totalHariIni + (totRun.ada ? totRun.total : 0);
   const elTotal = document.getElementById("pl_total");
   if(adaTotal){
     elTotal.innerHTML = "Total semua pair hari ini: <b class=\"" + poinClass(total) + "\">"
       + esc(fmtPoin(total)) + " point</b>"
-      + (belumHarga ? " (sebagian pair menunggu harga)" : "");
+      + (daftarRun.length
+        ? " (sinyal hari ini <b class=\"" + poinClass(totalHariIni) + "\">" + esc(fmtPoin(totalHariIni))
+          + "</b> + running lama <b class=\"" + poinClass(totRun.ada ? totRun.total : null) + "\">"
+          + (totRun.ada ? esc(fmtPoin(totRun.total)) : "—") + "</b>)"
+        : "")
+      + (belumHarga ? " (sebagian menunggu harga live)" : "");
   } else {
     elTotal.textContent = "";
+  }
+
+  /* Ringkasan sinyal masih running di kotak profit: pair, arah, tanggal
+     sinyal, entry, TP/SL, dan profit live khusus sinyal itu. */
+  const elRun = document.getElementById("pl_running");
+  if(elRun){
+    if(!daftarRun.length){
+      elRun.innerHTML = "";
+    } else {
+      elRun.innerHTML = '<span class="plr-judul">Sinyal masih running (' + daftarRun.length
+        + ') — ikut terhitung di total</span>'
+        + daftarRun.map(function(r){
+            const ai = arahInfo(r.j.arah);
+            const profitTeks = isNum(r.hasil.profit)
+              ? '<b class="' + poinClass(r.hasil.profit) + '">' + esc(fmtPoin(r.hasil.profit)) + ' point</b>'
+              : 'menunggu harga live…';
+            const capTeks = r.hasil.jenis === "tp" ? ' (TP tercapai)'
+              : r.hasil.jenis === "sl" ? ' (SL tercapai)' : '';
+            return '<div><span class="plr-pair">' + esc(r.p.pair) + ' ' + ai.label + '</span>'
+              + ' · sinyal ' + fmtTanggal(r.j.tanggal)
+              + ' · Entry ' + fmtHarga(r.j.entry, r.p.desimal)
+              + ' · TP ' + fmtHarga(r.j.tp, r.p.desimal)
+              + ' / SL ' + fmtHarga(r.j.sl, r.p.desimal)
+              + ' · ' + profitTeks + capTeks + '</div>';
+          }).join("");
+    }
   }
 
   const h = hargaLive[p.pair];
