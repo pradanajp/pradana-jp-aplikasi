@@ -1,5 +1,5 @@
 {
-  "generated_at_wib": "2026-12-23 11:06 WIB",
+  "generated_at_wib": "2026-12-23 15:54 WIB",
   "strategi_aktif": {
     "versi": "v1",
     "nama": "EMA20/50 + probabilitas historis kondisi mirip",
@@ -23,6 +23,13 @@
       "strategi": "Status pair: XAUUSD + USDJPY aktif, BTCUSD + USDCAD pengujian, 5 pair Soon",
       "alasan": "Keputusan Pradana sesudah evaluasi pair non-emas, target lebih kecil, dan entry New York. XAUUSD tetap entry pagi pending 500 poin TP/SL 5.000. USDJPY pindah entry New York di harga open bar 10:00 ET TP/SL 500, sinyal terbit ±20:30 WIB. BTCUSD tetap entry pagi, label dalam pengujian. USDCAD kandidat uji entry New York, label dalam pengujian. EURUSD, GBPUSD, AUDUSD, USDCHF, NZDUSD tampil sebagai Soon (belum aktif, strategi sedang dicari, tidak bisa diklik sinyalnya); strategi untuk pair itu dicari di evaluasi mingguan/bulanan dan pair hanya aktif bila terbukti profit bersih konsisten.",
       "bukti": "Backtest walk-forward 2016-2026: XAUUSD +885.000 point (winrate 58,6%); EURUSD -26.500, GBPUSD -18.500, AUDUSD -17.500, USDCAD -18.500, USDCHF -500, NZDUSD -17.000, USDJPY -6.000 entry pagi lama, BTCUSD +5.000. Target TP/SL diperkecil 30-100 point: 0 dari 288 konfigurasi profit bersih konsisten sesudah spread. Uji entry New York data jam-jaman ±730 hari bersih sesudah spread TP/SL 500: USDJPY +25.265 (winrate 56,2%, 549 trade) lawan -915 pagi; USDCAD +2.540 (52,8%, 323 trade, hanya +7,9/trade) lawan -4.460 pagi; XAUUSD pagi +426.950 lawan New York +297.550; BTCUSD dua-duanya loss di periode itu; EURUSD -3.380, GBPUSD -19.145, AUDUSD -38.730, USDCHF -15.120, NZDUSD -1.525 di New York, tidak tertolong."
+    },
+    {
+      "tanggal": "2026-12-23",
+      "versi": "v1",
+      "strategi": "Kedaluwarsa ditutup di harga terakhir (bukan 0 point)",
+      "alasan": "Keputusan Pradana 2026-12-23: trade terpicu yang TP/SL-nya tidak kena dalam jendela (10 bar harian / 240 bar jam New York) ditutup manual di close bar terakhir jendela itu, profit/loss floating dicatat apa adanya dengan label kedaluwarsa. Berlaku jurnal berjalan, backtest 2016-2026, dan backtest varian evaluasi. Sinyal/strategi/entry/TP/SL tidak berubah; kedaluwarsa tidak masuk ember probabilitas dan tidak dihitung winrate TP/(TP+SL). Aplikasi menampilkan total TP, total SL, dan total kedaluwarsa (jumlah trade + profit point) per pair dan gabungan.",
+      "bukti": "Total backtest sesudah aturan ini dihitung ulang dan dicatat di tab Profit Total / My Jurnal serta README; angka lama yang menyebut kedaluwarsa 0 point (mis. XAUUSD +885.000) adalah bukti keputusan sebelum perubahan aturan hitung ini."
     }
   ],
   "evaluasi": [
@@ -34,13 +41,17 @@
         "trade": 0,
         "tp": 0,
         "sl": 0,
+        "kedaluwarsa": 0,
         "no_trade": 0,
         "profit_poin": 0,
+        "profit_tp_poin": 0,
+        "profit_sl_poin": 0,
+        "profit_kedaluwarsa_poin": 0,
         "winrate_pct": null
       },
       "per_pair": [],
       "catatan": "Belum ada entri jurnal pada periode ini. Sampel jurnal periode ini masih kecil (0 trade selesai); angka winrate/profit belum kokoh untuk menyimpulkan strategi. Profit XAUUSD periode ini +0 point; tidak ada usulan pembalikan.",
-      "keputusan_strategi": "Tetap v1 (EMA20/50 + probabilitas historis kondisi mirip): kandidat terbaik EMA50/100 winrate 55.3% (n=483, profit +232500 point) vs aktif EMA20/50 winrate 50.5% (n=830, profit +265000 point); selisih winrate +4.8 poin persen (syarat >= +5), profit kandidat tidak lebih tinggi (syarat lebih tinggi), n kandidat 483 (syarat >= 200). Syarat ganti tidak terpenuhi semua, strategi tidak diubah. Varian arah dibalik hanya bahan usulan, bukan kandidat otomatis.",
+      "keputusan_strategi": "Tetap v1 (EMA20/50 + probabilitas historis kondisi mirip): kandidat terbaik EMA50/100 winrate 55.3% (n=483, profit +234390 point) vs aktif EMA20/50 winrate 50.5% (n=830, profit +267100 point); selisih winrate +4.8 poin persen (syarat >= +5), profit kandidat tidak lebih tinggi (syarat lebih tinggi), n kandidat 483 (syarat >= 200). Syarat ganti tidak terpenuhi semua, strategi tidak diubah. Varian arah dibalik hanya bahan usulan, bukan kandidat otomatis.",
       "usulan_dibalik_xauusd": false
     },
     {
@@ -51,8 +62,12 @@
         "trade": 7,
         "tp": 5,
         "sl": 2,
+        "kedaluwarsa": 0,
         "no_trade": 4,
         "profit_poin": 15000,
+        "profit_tp_poin": 25000,
+        "profit_sl_poin": -10000,
+        "profit_kedaluwarsa_poin": 0,
         "winrate_pct": 71.4
       },
       "per_pair": [
@@ -60,33 +75,49 @@
           "pair": "XAUUSD",
           "tp": 5,
           "sl": 2,
+          "kedaluwarsa": 0,
           "profit_poin": 15000,
+          "profit_tp_poin": 25000,
+          "profit_sl_poin": -10000,
+          "profit_kedaluwarsa_poin": 0,
           "no_trade": 0
         },
         {
           "pair": "USDJPY",
           "tp": 0,
           "sl": 0,
+          "kedaluwarsa": 0,
           "profit_poin": 0,
+          "profit_tp_poin": 0,
+          "profit_sl_poin": 0,
+          "profit_kedaluwarsa_poin": 0,
           "no_trade": 1
         },
         {
           "pair": "USDCAD",
           "tp": 0,
           "sl": 0,
+          "kedaluwarsa": 0,
           "profit_poin": 0,
+          "profit_tp_poin": 0,
+          "profit_sl_poin": 0,
+          "profit_kedaluwarsa_poin": 0,
           "no_trade": 1
         },
         {
           "pair": "BTCUSD",
           "tp": 0,
           "sl": 0,
+          "kedaluwarsa": 0,
           "profit_poin": 0,
+          "profit_tp_poin": 0,
+          "profit_sl_poin": 0,
+          "profit_kedaluwarsa_poin": 0,
           "no_trade": 1
         }
       ],
       "catatan": "Sampel jurnal periode ini masih kecil (7 trade selesai); angka winrate/profit belum kokoh untuk menyimpulkan strategi. Entri belum selesai/tidak tertentukan: terbuka 1, tidak_tertentukan 4 (tidak dihitung profit). Profit XAUUSD periode ini +15000 point; tidak ada usulan pembalikan.",
-      "keputusan_strategi": "Tetap v1 (EMA20/50 + probabilitas historis kondisi mirip): kandidat terbaik EMA50/100 winrate 55.3% (n=483, profit +232500 point) vs aktif EMA20/50 winrate 50.5% (n=830, profit +265000 point); selisih winrate +4.8 poin persen (syarat >= +5), profit kandidat tidak lebih tinggi (syarat lebih tinggi), n kandidat 483 (syarat >= 200). Syarat ganti tidak terpenuhi semua, strategi tidak diubah. Varian arah dibalik hanya bahan usulan, bukan kandidat otomatis.",
+      "keputusan_strategi": "Tetap v1 (EMA20/50 + probabilitas historis kondisi mirip): kandidat terbaik EMA50/100 winrate 55.3% (n=483, profit +234390 point) vs aktif EMA20/50 winrate 50.5% (n=830, profit +267100 point); selisih winrate +4.8 poin persen (syarat >= +5), profit kandidat tidak lebih tinggi (syarat lebih tinggi), n kandidat 483 (syarat >= 200). Syarat ganti tidak terpenuhi semua, strategi tidak diubah. Varian arah dibalik hanya bahan usulan, bukan kandidat otomatis.",
       "usulan_dibalik_xauusd": false
     },
     {
@@ -97,8 +128,12 @@
         "trade": 5,
         "tp": 3,
         "sl": 2,
+        "kedaluwarsa": 0,
         "no_trade": 0,
         "profit_poin": 5000,
+        "profit_tp_poin": 15000,
+        "profit_sl_poin": -10000,
+        "profit_kedaluwarsa_poin": 0,
         "winrate_pct": 60.0
       },
       "per_pair": [
@@ -106,12 +141,16 @@
           "pair": "XAUUSD",
           "tp": 3,
           "sl": 2,
+          "kedaluwarsa": 0,
           "profit_poin": 5000,
+          "profit_tp_poin": 15000,
+          "profit_sl_poin": -10000,
+          "profit_kedaluwarsa_poin": 0,
           "no_trade": 0
         }
       ],
       "catatan": "Sampel jurnal periode ini masih kecil (5 trade selesai); angka winrate/profit belum kokoh untuk menyimpulkan strategi.",
-      "keputusan_strategi": "Tetap v1 (EMA20/50 + probabilitas historis kondisi mirip): kandidat terbaik EMA50/100 winrate 55.3% (n=483, profit +232500 point) vs aktif EMA20/50 winrate 50.5% (n=830, profit +265000 point); selisih winrate +4.8 poin persen (syarat >= +5), profit kandidat tidak lebih tinggi (syarat lebih tinggi), n kandidat 483 (syarat >= 200). Syarat ganti tidak terpenuhi semua, strategi tidak diubah. Varian arah dibalik hanya bahan usulan, bukan kandidat otomatis.",
+      "keputusan_strategi": "Tetap v1 (EMA20/50 + probabilitas historis kondisi mirip): kandidat terbaik EMA50/100 winrate 55.3% (n=483, profit +234390 point) vs aktif EMA20/50 winrate 50.5% (n=830, profit +267100 point); selisih winrate +4.8 poin persen (syarat >= +5), profit kandidat tidak lebih tinggi (syarat lebih tinggi), n kandidat 483 (syarat >= 200). Syarat ganti tidak terpenuhi semua, strategi tidak diubah. Varian arah dibalik hanya bahan usulan, bukan kandidat otomatis.",
       "usulan_dibalik_xauusd": false
     },
     {
@@ -122,8 +161,12 @@
         "trade": 2,
         "tp": 2,
         "sl": 0,
+        "kedaluwarsa": 0,
         "no_trade": 4,
         "profit_poin": 10000,
+        "profit_tp_poin": 10000,
+        "profit_sl_poin": 0,
+        "profit_kedaluwarsa_poin": 0,
         "winrate_pct": 100.0
       },
       "per_pair": [
@@ -131,39 +174,55 @@
           "pair": "XAUUSD",
           "tp": 2,
           "sl": 0,
+          "kedaluwarsa": 0,
           "profit_poin": 10000,
+          "profit_tp_poin": 10000,
+          "profit_sl_poin": 0,
+          "profit_kedaluwarsa_poin": 0,
           "no_trade": 0
         },
         {
           "pair": "USDJPY",
           "tp": 0,
           "sl": 0,
+          "kedaluwarsa": 0,
           "profit_poin": 0,
+          "profit_tp_poin": 0,
+          "profit_sl_poin": 0,
+          "profit_kedaluwarsa_poin": 0,
           "no_trade": 1
         },
         {
           "pair": "USDCAD",
           "tp": 0,
           "sl": 0,
+          "kedaluwarsa": 0,
           "profit_poin": 0,
+          "profit_tp_poin": 0,
+          "profit_sl_poin": 0,
+          "profit_kedaluwarsa_poin": 0,
           "no_trade": 1
         },
         {
           "pair": "BTCUSD",
           "tp": 0,
           "sl": 0,
+          "kedaluwarsa": 0,
           "profit_poin": 0,
+          "profit_tp_poin": 0,
+          "profit_sl_poin": 0,
+          "profit_kedaluwarsa_poin": 0,
           "no_trade": 1
         }
       ],
       "catatan": "Sampel jurnal periode ini masih kecil (2 trade selesai); angka winrate/profit belum kokoh untuk menyimpulkan strategi. Entri belum selesai/tidak tertentukan: terbuka 1, tidak_tertentukan 4 (tidak dihitung profit).",
-      "keputusan_strategi": "Tetap v1 (EMA20/50 + probabilitas historis kondisi mirip): kandidat terbaik EMA50/100 winrate 55.3% (n=483, profit +232500 point) vs aktif EMA20/50 winrate 50.5% (n=830, profit +265000 point); selisih winrate +4.8 poin persen (syarat >= +5), profit kandidat tidak lebih tinggi (syarat lebih tinggi), n kandidat 483 (syarat >= 200). Syarat ganti tidak terpenuhi semua, strategi tidak diubah. Varian arah dibalik hanya bahan usulan, bukan kandidat otomatis.",
+      "keputusan_strategi": "Tetap v1 (EMA20/50 + probabilitas historis kondisi mirip): kandidat terbaik EMA50/100 winrate 55.3% (n=483, profit +234390 point) vs aktif EMA20/50 winrate 50.5% (n=830, profit +267100 point); selisih winrate +4.8 poin persen (syarat >= +5), profit kandidat tidak lebih tinggi (syarat lebih tinggi), n kandidat 483 (syarat >= 200). Syarat ganti tidak terpenuhi semua, strategi tidak diubah. Varian arah dibalik hanya bahan usulan, bukan kandidat otomatis.",
       "usulan_dibalik_xauusd": false
     }
   ],
   "backtest_terakhir": {
     "tanggal": "2026-12-23",
-    "metode": "Data harian Yahoo +-2 tahun pair aktif/pengujian (XAUUSD, USDJPY, BTCUSD, USDCAD; pair Soon tidak dihitung sampai terbukti profit bersih konsisten); balapan persis update_sinyal.py (pending offset & TP/SL per pair, entry terpicu 1 hari, maks 10 hari bursa, ambigu/tidak terpicu/tidak selesai dikeluarkan, trade tumpang tindih antarhari). Angka utama memakai gerbang probabilitas kondisi mirip >50% walk-forward (hanya hasil yang sudah selesai sebelum hari sinyal); tanpa_gerbang = semua hari arah EMA diambil. Profit memakai point sebenarnya per pair: TP = +tp_sl_poin point, SL = -tp_sl_poin point (XAUUSD +/-5.000 point; forex +/-500 point = +/-50 pips), bukan konversi poin Traders Family.",
+    "metode": "Data harian Yahoo +-2 tahun pair aktif/pengujian (XAUUSD, USDJPY, BTCUSD, USDCAD; pair Soon tidak dihitung sampai terbukti profit bersih konsisten); balapan persis update_sinyal.py (pending offset & TP/SL per pair, entry terpicu 1 hari, maks 10 hari bursa, ambigu/tidak terpicu dikeluarkan, kedaluwarsa ditutup di close bar ke-10 dengan profit floating masuk total tetapi tidak masuk ember/n/winrate, trade tumpang tindih antarhari). Angka utama memakai gerbang probabilitas kondisi mirip >50% walk-forward (hanya hasil yang sudah selesai sebelum hari sinyal); tanpa_gerbang = semua hari arah EMA diambil. Profit memakai point sebenarnya per pair: TP = +tp_sl_poin point, SL = -tp_sl_poin point (XAUUSD +/-5.000 point; forex +/-500 point = +/-50 pips), bukan konversi poin Traders Family.",
     "pair_gagal": [],
     "varian": [
       {
@@ -177,7 +236,9 @@
         "tp": 419,
         "sl": 411,
         "winrate_pct": 50.5,
-        "profit_poin": 265000,
+        "profit_poin": 267100,
+        "kedaluwarsa": 3,
+        "profit_kedaluwarsa_poin": 2100,
         "per_pair": [
           {
             "pair": "XAUUSD",
@@ -185,7 +246,9 @@
             "tp": 210,
             "sl": 152,
             "winrate_pct": 58.0,
-            "profit_poin": 290000
+            "profit_poin": 292420,
+            "kedaluwarsa": 2,
+            "profit_kedaluwarsa_poin": 2420
           },
           {
             "pair": "USDJPY",
@@ -193,7 +256,9 @@
             "tp": 132,
             "sl": 131,
             "winrate_pct": 50.2,
-            "profit_poin": 500
+            "profit_poin": 500,
+            "kedaluwarsa": 0,
+            "profit_kedaluwarsa_poin": 0
           },
           {
             "pair": "USDCAD",
@@ -201,7 +266,9 @@
             "tp": 77,
             "sl": 126,
             "winrate_pct": 37.9,
-            "profit_poin": -24500
+            "profit_poin": -24820,
+            "kedaluwarsa": 1,
+            "profit_kedaluwarsa_poin": -320
           },
           {
             "pair": "BTCUSD",
@@ -209,15 +276,19 @@
             "tp": 0,
             "sl": 2,
             "winrate_pct": 0.0,
-            "profit_poin": -1000
+            "profit_poin": -1000,
+            "kedaluwarsa": 0,
+            "profit_kedaluwarsa_poin": 0
           }
         ],
         "tanpa_gerbang": {
-          "n": 1563,
+          "n": 1564,
           "tp": 771,
-          "sl": 792,
+          "sl": 793,
           "winrate_pct": 49.3,
-          "profit_poin": 318000
+          "profit_poin": 319600,
+          "kedaluwarsa": 3,
+          "profit_kedaluwarsa_poin": 2100
         }
       },
       {
@@ -231,7 +302,9 @@
         "tp": 429,
         "sl": 416,
         "winrate_pct": 50.8,
-        "profit_poin": 209000,
+        "profit_poin": 210960,
+        "kedaluwarsa": 4,
+        "profit_kedaluwarsa_poin": 1960,
         "per_pair": [
           {
             "pair": "XAUUSD",
@@ -239,7 +312,9 @@
             "tp": 188,
             "sl": 143,
             "winrate_pct": 56.8,
-            "profit_poin": 225000
+            "profit_poin": 227280,
+            "kedaluwarsa": 3,
+            "profit_kedaluwarsa_poin": 2280
           },
           {
             "pair": "USDJPY",
@@ -247,7 +322,9 @@
             "tp": 112,
             "sl": 111,
             "winrate_pct": 50.2,
-            "profit_poin": 500
+            "profit_poin": 500,
+            "kedaluwarsa": 0,
+            "profit_kedaluwarsa_poin": 0
           },
           {
             "pair": "USDCAD",
@@ -255,7 +332,9 @@
             "tp": 126,
             "sl": 156,
             "winrate_pct": 44.7,
-            "profit_poin": -15000
+            "profit_poin": -15320,
+            "kedaluwarsa": 1,
+            "profit_kedaluwarsa_poin": -320
           },
           {
             "pair": "BTCUSD",
@@ -263,15 +342,19 @@
             "tp": 3,
             "sl": 6,
             "winrate_pct": 33.3,
-            "profit_poin": -1500
+            "profit_poin": -1500,
+            "kedaluwarsa": 0,
+            "profit_kedaluwarsa_poin": 0
           }
         ],
         "tanpa_gerbang": {
-          "n": 1616,
+          "n": 1617,
           "tp": 811,
-          "sl": 805,
+          "sl": 806,
           "winrate_pct": 50.2,
-          "profit_poin": 336000
+          "profit_poin": 337460,
+          "kedaluwarsa": 4,
+          "profit_kedaluwarsa_poin": 1960
         }
       },
       {
@@ -285,7 +368,9 @@
         "tp": 267,
         "sl": 216,
         "winrate_pct": 55.3,
-        "profit_poin": 232500,
+        "profit_poin": 234390,
+        "kedaluwarsa": 1,
+        "profit_kedaluwarsa_poin": 1890,
         "per_pair": [
           {
             "pair": "XAUUSD",
@@ -293,7 +378,9 @@
             "tp": 142,
             "sl": 96,
             "winrate_pct": 59.7,
-            "profit_poin": 230000
+            "profit_poin": 231890,
+            "kedaluwarsa": 1,
+            "profit_kedaluwarsa_poin": 1890
           },
           {
             "pair": "USDJPY",
@@ -301,7 +388,9 @@
             "tp": 90,
             "sl": 73,
             "winrate_pct": 55.2,
-            "profit_poin": 8500
+            "profit_poin": 8500,
+            "kedaluwarsa": 0,
+            "profit_kedaluwarsa_poin": 0
           },
           {
             "pair": "USDCAD",
@@ -309,7 +398,9 @@
             "tp": 21,
             "sl": 26,
             "winrate_pct": 44.7,
-            "profit_poin": -2500
+            "profit_poin": -2500,
+            "kedaluwarsa": 0,
+            "profit_kedaluwarsa_poin": 0
           },
           {
             "pair": "BTCUSD",
@@ -317,15 +408,19 @@
             "tp": 14,
             "sl": 21,
             "winrate_pct": 40.0,
-            "profit_poin": -3500
+            "profit_poin": -3500,
+            "kedaluwarsa": 0,
+            "profit_kedaluwarsa_poin": 0
           }
         ],
         "tanpa_gerbang": {
-          "n": 1391,
+          "n": 1392,
           "tp": 668,
-          "sl": 723,
+          "sl": 724,
           "winrate_pct": 48.0,
-          "profit_poin": 247000
+          "profit_poin": 248600,
+          "kedaluwarsa": 3,
+          "profit_kedaluwarsa_poin": 2100
         }
       },
       {
@@ -340,6 +435,8 @@
         "sl": 252,
         "winrate_pct": 47.2,
         "profit_poin": -54000,
+        "kedaluwarsa": 0,
+        "profit_kedaluwarsa_poin": 0,
         "per_pair": [
           {
             "pair": "XAUUSD",
@@ -347,7 +444,9 @@
             "tp": 9,
             "sl": 18,
             "winrate_pct": 33.3,
-            "profit_poin": -45000
+            "profit_poin": -45000,
+            "kedaluwarsa": 0,
+            "profit_kedaluwarsa_poin": 0
           },
           {
             "pair": "USDJPY",
@@ -355,7 +454,9 @@
             "tp": 92,
             "sl": 110,
             "winrate_pct": 45.5,
-            "profit_poin": -9000
+            "profit_poin": -9000,
+            "kedaluwarsa": 0,
+            "profit_kedaluwarsa_poin": 0
           },
           {
             "pair": "USDCAD",
@@ -363,7 +464,9 @@
             "tp": 115,
             "sl": 108,
             "winrate_pct": 51.6,
-            "profit_poin": 3500
+            "profit_poin": 3500,
+            "kedaluwarsa": 0,
+            "profit_kedaluwarsa_poin": 0
           },
           {
             "pair": "BTCUSD",
@@ -371,7 +474,9 @@
             "tp": 9,
             "sl": 16,
             "winrate_pct": 36.0,
-            "profit_poin": -3500
+            "profit_poin": -3500,
+            "kedaluwarsa": 0,
+            "profit_kedaluwarsa_poin": 0
           }
         ],
         "tanpa_gerbang": {
@@ -379,7 +484,9 @@
           "tp": 723,
           "sl": 820,
           "winrate_pct": 46.9,
-          "profit_poin": -354500
+          "profit_poin": -362790,
+          "kedaluwarsa": 4,
+          "profit_kedaluwarsa_poin": -8290
         }
       }
     ]

@@ -318,6 +318,7 @@
   .badge.sl{color:var(--red);background:var(--red-dim);border-color:rgba(234,57,67,.5)}
   .badge.open{color:var(--amber);background:rgba(240,185,11,.1);border-color:rgba(240,185,11,.5)}
   .badge.no{color:var(--grey);background:var(--grey-dim);border-color:rgba(124,141,176,.5)}
+  .badge.exp{color:var(--amber);background:rgba(240,185,11,.08);border-color:rgba(240,185,11,.45)}
   .h-profit{font-weight:800;font-variant-numeric:tabular-nums;margin-top:3px}
   .empty{color:var(--muted2);font-size:13.5px;text-align:center;padding:20px 10px}
 
@@ -903,7 +904,7 @@ function statusInfo(status){
   if(s === "TIDAK_TERTENTUKAN") return { key:"no", label:"Tidak Tertentukan" };
   if(s === "MENUNGGU_ENTRY") return { key:"open", label:"Menunggu Entry" };
   if(s === "AMBIGU") return { key:"no", label:"Ambigu" };
-  if(s === "KEDALUWARSA") return { key:"no", label:"Kedaluwarsa" };
+  if(s === "KEDALUWARSA") return { key:"exp", label:"Kedaluwarsa" };
   return { key:"open", label:"Terbuka" };
 }
 function profitPair(p){
@@ -911,9 +912,73 @@ function profitPair(p){
   let total = 0, ada = false;
   (p.jurnal || []).forEach(function(j){
     const st = String(j.status || "").toUpperCase();
-    if((st === "TP" || st === "SL") && isNum(j.profit_poin)){ total += j.profit_poin; ada = true; }
+    if((st === "TP" || st === "SL" || st === "KEDALUWARSA") && isNum(j.profit_poin)){ total += j.profit_poin; ada = true; }
   });
   return ada ? total : 0;
+}
+
+/* Total TP / SL / kedaluwarsa (ditutup manual harga terakhir):
+   jumlah trade + profit point masing-masing, per pair & gabungan. */
+function ringkasanHasilDariJurnal(jurnal){
+  const r = { tp:{jumlah:0,profit_poin:0}, sl:{jumlah:0,profit_poin:0},
+              kedaluwarsa:{jumlah:0,profit_poin:0} };
+  (jurnal || []).forEach(function(j){
+    const st = String(j.status || "").toUpperCase().trim();
+    const kunci = st === "TP" ? "tp" : st === "SL" ? "sl"
+                : st === "KEDALUWARSA" ? "kedaluwarsa" : null;
+    if(!kunci) return;
+    r[kunci].jumlah++;
+    if(isNum(j.profit_poin)) r[kunci].profit_poin += j.profit_poin;
+  });
+  return r;
+}
+function ringkasanHasilPair(p){
+  const r = p && p.ringkasan_hasil;
+  if(r && r.tp && r.sl && r.kedaluwarsa) return r;
+  return ringkasanHasilDariJurnal(p ? p.jurnal : []);
+}
+function ringkasanHasilGabungan(){
+  const r = state.data && state.data.ringkasan_hasil_semua_pair;
+  if(r && r.tp && r.sl && r.kedaluwarsa) return r;
+  const total = { tp:{jumlah:0,profit_poin:0}, sl:{jumlah:0,profit_poin:0},
+                  kedaluwarsa:{jumlah:0,profit_poin:0} };
+  (state.pairs || []).forEach(function(x){
+    if(x.status_pair === "soon" || x.dapat_diklik === false) return;
+    const rx = ringkasanHasilPair(x);
+    ["tp","sl","kedaluwarsa"].forEach(function(k){
+      total[k].jumlah += rx[k].jumlah || 0;
+      total[k].profit_poin += rx[k].profit_poin || 0;
+    });
+  });
+  return total;
+}
+function ringkasanHasilBacktest(t){
+  t = t || {};
+  return {
+    tp:{ jumlah:t.tp || 0, profit_poin:isNum(t.profit_tp_poin) ? t.profit_tp_poin : null },
+    sl:{ jumlah:t.sl || 0, profit_poin:isNum(t.profit_sl_poin) ? t.profit_sl_poin : null },
+    kedaluwarsa:{ jumlah:t.kedaluwarsa || 0,
+                  profit_poin:isNum(t.profit_kedaluwarsa_poin) ? t.profit_kedaluwarsa_poin : null }
+  };
+}
+function ringkasanHasilHtml(r, pairObj){
+  r = r || {};
+  function kotak(label, bagian, kelas){
+    bagian = bagian || {};
+    const profit = isNum(bagian.profit_poin)
+      ? (pairObj ? fmtPoint(bagian.profit_poin, pairObj)
+                 : fmtPointTotal(bagian.profit_poin))
+      : "—";
+    return '<div class="ev-stat"><div class="es-lbl">' + label + '</div>'
+      + '<div class="es-val ' + kelas + '">' + fmtInt(bagian.jumlah) + ' trade</div>'
+      + '<div class="es-val ' + poinClass(bagian.profit_poin) + '" style="font-size:13px">'
+      + profit + '</div></div>';
+  }
+  return '<div class="ev-stats">'
+    + kotak("Total TP", r.tp, "pos")
+    + kotak("Total SL", r.sl, "neg")
+    + kotak("Kedaluwarsa · Tutup Manual", r.kedaluwarsa, "")
+    + '</div>';
 }
 
 /* ---------------- agregasi mingguan / bulanan ---------------- */
@@ -931,7 +996,7 @@ function kumpulkanEntriTertutup(pairs){
   (pairs || []).forEach(function(p){
     (p.jurnal || []).forEach(function(j){
       const st = String(j.status || "").toUpperCase().trim();
-      if(st !== "TP" && st !== "SL") return;
+      if(st !== "TP" && st !== "SL" && st !== "KEDALUWARSA") return;
       if(!isNum(j.profit_poin)) return;
       const d = parseTanggal(j.tanggal);
       if(!d) return;
@@ -945,7 +1010,7 @@ function ringkasRentang(entri, mulai, selesai){ /* [mulai, selesai) */
   entri.forEach(function(e){
     if(e.tanggal >= mulai && e.tanggal < selesai){
       profit += e.profit;
-      if(e.status === "TP") tp++; else sl++;
+      if(e.status === "TP") tp++; else if(e.status === "SL") sl++;
     }
   });
   return { profit:profit, tp:tp, sl:sl, total:tp+sl };
@@ -1106,7 +1171,8 @@ function statsBt(t){
     + '<div class="ev-stat"><div class="es-lbl">No Trade</div><div class="es-val">' + fmtInt(t.no_trade) + '</div></div>'
     + '<div class="ev-stat"><div class="es-lbl">Tidak Terpicu</div><div class="es-val">' + fmtInt(t.tidak_terpicu) + '</div></div>'
     + '<div class="ev-stat"><div class="es-lbl">Ambigu / Kedaluwarsa</div><div class="es-val">' + fmtInt(t.ambigu) + ' / ' + fmtInt(t.kedaluwarsa) + '</div></div>'
-    + '</div>';
+    + '</div>'
+    + ringkasanHasilHtml(ringkasanHasilBacktest(t), null);
 }
 function detailHarianBt(daftar, p){
   if(!daftar || !daftar.length) return '<div class="empty">Belum ada detail harian.</div>';
@@ -1118,7 +1184,7 @@ function detailHarianBt(daftar, p){
     if(isNum(j.probabilitas_pct)) sub.push("prob " + fmtPct(j.probabilitas_pct) + " (n=" + fmtInt(j.n_historis) + ")");
     if(isNum(j.entry)) sub.push("entry " + fmtHarga(j.entry, p.desimal));
     if(j.tanggal_entry) sub.push("entry " + fmtTanggal(j.tanggal_entry));
-    const profitHtml = (si.key === "tp" || si.key === "sl") && isNum(j.profit_poin)
+    const profitHtml = (si.key === "tp" || si.key === "sl" || si.key === "exp") && isNum(j.profit_poin)
       ? '<div class="h-profit ' + poinClass(j.profit_poin) + '">' + fmtPoint(j.profit_poin, p) + '</div>'
       : '<div class="h-profit zero">—</div>';
     return '<div class="hist-row"><div class="h-date">' + fmtTanggal(j.tanggal) + '</div>'
@@ -1193,7 +1259,10 @@ function renderBacktestProfit(p){
     const pairObj = pairByKode(x.pair);
     const v = x.total ? x.total.profit_poin : 0;
     html += '<button type="button" class="profit-row' + (x.pair === p.pair ? " active" : "") + '" data-pair="' + esc(x.pair) + '">'
-      + '<span><span class="pr-pair">' + esc(x.pair) + '</span><br><span class="pr-nama">Backtest 2016–2026</span></span>'
+      + '<span><span class="pr-pair">' + esc(x.pair) + '</span><br><span class="pr-nama">Backtest 2016–2026'
+      + (x.total ? '<br>' + fmtInt(x.total.tp) + ' TP · ' + fmtInt(x.total.sl) + ' SL · '
+                   + fmtInt(x.total.kedaluwarsa) + ' kedaluwarsa' : "")
+      + '</span></span>'
       + '<span class="pr-val ' + poinClass(v) + '">' + fmtPoint(v, pairObj) + '</span></button>';
   });
   (state.backtest.pairs_soon || []).forEach(function(x){
@@ -1206,6 +1275,8 @@ function renderBacktestProfit(p){
   const total = state.backtest.total_semua_pair || {};
   html += '<div class="profit-total-row"><span class="pt-lbl">TOTAL BACKTEST PAIR AKTIF/PENGUJIAN</span>'
     + '<span class="pt-val ' + poinClass(total.profit_poin) + '">' + fmtPointTotal(total.profit_poin) + '</span></div>';
+  html += '<div class="ev-note"><span class="ev-note-lbl">Total Hasil Backtest Gabungan</span></div>'
+    + ringkasanHasilHtml(ringkasanHasilBacktest(total), null);
   return historySectionHtml("backtest_profit", 'Profit Backtest 2016–2026',
     "Profit Backtest 2016–2026", html, "margin-top:22px");
 }
@@ -1222,13 +1293,14 @@ function renderBacktestSummary(){
   let html = '<div class="bt-label"><b>Backtest strategi, bukan trading sungguhan.</b> '
     + 'Walk-forward sejak ' + fmtTanggal(bt.mulai_jurnal) + ' sampai sinyal terakhir '
     + fmtTanggal(bt.sinyal_terakhir) + '; probabilitas tiap hari hanya memakai data sebelum hari itu. '
-    + 'Loss, no trade, tidak terpicu, ambigu, dan kedaluwarsa dicatat apa adanya.</div>';
+    + 'Loss, no trade, tidak terpicu, dan ambigu dicatat apa adanya; kedaluwarsa ditutup manual di harga terakhir bar ke-10 dengan profit/loss floating apa adanya.</div>';
   html += '<div class="sum-hero ' + poinClass(t.profit_poin) + '">' + fmtPoin(t.profit_poin)
     + ' <span style="font-size:15px">point</span></div>'
     + '<div class="sum-hero-sub">Total backtest pair aktif/pengujian · ' + fmtInt(t.trade) + ' trade · '
     + fmtInt(t.tp) + ' TP · ' + fmtInt(t.sl) + ' SL · winrate ' + fmtPct(t.winrate_pct)
     + '<br>Loss kotor <b class="neg">' + fmtPointTotal(t.loss_kotor_poin) + '</b> · Max drawdown '
     + '<b class="neg">' + fmtPointTotal(t.max_drawdown_poin) + '</b></div>'
+    + ringkasanHasilHtml(ringkasanHasilBacktest(t), null)
     + (bt.catatan_total ? '<div class="bt-label">' + esc(bt.catatan_total) + '</div>' : "");
   html += '<div class="sum-grid">'
     + '<div class="sum-col">' + sumColHtml("backtest_gab_tahunan", 'Tahunan · Pair Aktif/Pengujian',
@@ -1343,7 +1415,7 @@ function renderJurnal(){
       if(isNum(j.probabilitas_pct)) sub.push("prob " + fmtPct(j.probabilitas_pct));
       if(isNum(j.entry)) sub.push("entry " + fmtHarga(j.entry, p.desimal));
       if(j.catatan) sub.push(esc(j.catatan));
-      const profitHtml = (si.key === "tp" || si.key === "sl") && isNum(j.profit_poin)
+      const profitHtml = (si.key === "tp" || si.key === "sl" || si.key === "exp") && isNum(j.profit_poin)
         ? '<div class="h-profit ' + poinClass(j.profit_poin) + '">' + fmtPoint(j.profit_poin, p) + '</div>'
         : '<div class="h-profit zero">—</div>';
       return '<div class="hist-row">'
@@ -1358,6 +1430,11 @@ function renderJurnal(){
   html += historySectionHtml("jurnal_history_" + p.pair,
     'History Jurnal Berjalan · ' + esc(p.pair), "History Jurnal Berjalan " + p.pair,
     historyJurnalHtml);
+  html += '<div class="reason-box"><h3>Total Hasil Jurnal · ' + esc(p.pair) + '</h3>'
+    + ringkasanHasilHtml(ringkasanHasilPair(p), p)
+    + '<p>Kedaluwarsa = ditutup manual di harga terakhir sesudah jendela '
+    + '10 hari bursa (240 bar jam untuk entry New York) tanpa TP/SL kena; '
+    + 'profit/loss floating-nya dicatat apa adanya.</p></div>';
 
   html += renderBacktestJurnal(p);
   html += '<p class="disclaimer-mini"><b>DYOR.</b> Ini sinyal probabilitas, bukan janji profit. '
@@ -1378,6 +1455,8 @@ function renderProfit(){
     + '<div class="ph-val ' + poinClass(profitSel) + '">' + fmtPoin(profitSel) + '</div>'
     + '<div class="ph-unit">' + satuanPoint(p, profitSel) + ' (akumulasi jurnal tertutup)</div>'
     + '</div>';
+  html += '<div class="reason-box"><h3>Total Hasil · ' + esc(p.pair) + '</h3>'
+    + ringkasanHasilHtml(ringkasanHasilPair(p), p) + '</div>';
 
   let rincianHtml = '<div class="profit-list">';
   let grand = 0;
@@ -1385,16 +1464,22 @@ function renderProfit(){
     const soon = x.status_pair === "soon" || x.dapat_diklik === false;
     const v = soon ? 0 : profitPair(x);
     grand += v;
+    const rx = soon ? null : ringkasanHasilPair(x);
     rincianHtml += '<button type="button" class="profit-row' + (x.pair === p.pair ? " active" : "") + (soon ? " soon" : "")
       + '" data-pair="' + esc(x.pair) + '"' + (soon ? ' disabled aria-disabled="true"' : "") + '>'
       + '<span><span class="pr-pair">' + esc(x.pair) + '</span><br><span class="pr-nama">'
-      + esc(soon ? "Soon · belum aktif, strategi sedang dicari" : (x.label_status || x.nama || "")) + '</span></span>'
+      + esc(soon ? "Soon · belum aktif, strategi sedang dicari" : (x.label_status || x.nama || ""))
+      + (rx ? '<br>' + fmtInt(rx.tp.jumlah) + ' TP · ' + fmtInt(rx.sl.jumlah) + ' SL · '
+              + fmtInt(rx.kedaluwarsa.jumlah) + ' kedaluwarsa' : "")
+      + '</span></span>'
       + '<span class="pr-val ' + (soon ? "zero" : poinClass(v)) + '">' + (soon ? "Soon" : fmtPoint(v, x)) + '</span>'
       + '</button>';
   });
   rincianHtml += '</div>';
   rincianHtml += '<div class="profit-total-row"><span class="pt-lbl">TOTAL JURNAL BERJALAN</span>'
         + '<span class="pt-val ' + poinClass(grand) + '">' + fmtPointTotal(grand) + '</span></div>';
+  rincianHtml += '<div class="ev-note"><span class="ev-note-lbl">Total Hasil Gabungan Semua Pair</span></div>'
+        + ringkasanHasilHtml(ringkasanHasilGabungan(), null);
   html += historySectionHtml("profit_rincian_jurnal", 'Rincian Jurnal Berjalan Semua Pair',
     "Rincian Jurnal Berjalan Semua Pair", rincianHtml);
   html += renderBacktestProfit(p);
@@ -1500,7 +1585,12 @@ function renderEvHasil(ev, judul, kunci){
     + '<div class="ev-stat"><div class="es-lbl">No Trade</div><div class="es-val">' + fmtInt(h.no_trade) + '</div></div>'
     + '<div class="ev-stat"><div class="es-lbl">Sukses (TP)</div><div class="es-val pos">' + fmtInt(h.tp) + '</div></div>'
     + '<div class="ev-stat"><div class="es-lbl">Gagal (SL)</div><div class="es-val neg">' + fmtInt(h.sl) + '</div></div>'
-    + '</div>';
+    + '</div>'
+    + ringkasanHasilHtml({
+        tp:{jumlah:h.tp, profit_poin:h.profit_tp_poin},
+        sl:{jumlah:h.sl, profit_poin:h.profit_sl_poin},
+        kedaluwarsa:{jumlah:h.kedaluwarsa, profit_poin:h.profit_kedaluwarsa_poin}
+      }, null);
 
   const perPair = Array.isArray(ev.per_pair) ? ev.per_pair : [];
   if(perPair.length){
@@ -1508,7 +1598,8 @@ function renderEvHasil(ev, judul, kunci){
     html += perPair.map(function(pp){
       pp = pp || {};
       return '<div class="ev-pair-row"><span class="ep-pair">' + esc(pp.pair || "—") + '</span>'
-        + '<span class="ep-meta">' + fmtInt(pp.tp) + ' TP · ' + fmtInt(pp.sl) + ' SL</span>'
+        + '<span class="ep-meta">' + fmtInt(pp.tp) + ' TP · ' + fmtInt(pp.sl) + ' SL · '
+        + fmtInt(pp.kedaluwarsa) + ' kedaluwarsa</span>'
         + '<span class="ep-val ' + poinClass(pp.profit_poin) + '">' + fmtPoint(pp.profit_poin, pairByKode(pp.pair)) + '</span></div>';
     }).join("");
   }
