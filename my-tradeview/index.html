@@ -1534,7 +1534,7 @@ function renderBacktestSummary(){
   el.innerHTML = html;
 }
 function muatBacktest(){
-  fetch("backtest_history.json", { cache:"no-store" })
+  fetch("backtest_history.json?v=" + Date.now(), { cache:"no-store" })
     .then(function(res){
       if(!res.ok) throw new Error("HTTP " + res.status);
       return res.json();
@@ -1934,7 +1934,7 @@ function renderEvaluasi(){
   el.innerHTML = html;
 }
 function muatEvaluasi(){
-  fetch("evaluasi.json", { cache:"no-store" })
+  fetch("evaluasi.json?v=" + Date.now(), { cache:"no-store" })
     .then(function(res){
       if(!res.ok) throw new Error("HTTP " + res.status);
       return res.json();
@@ -2295,7 +2295,7 @@ function pakaiFallback(pesan){
 }
 
 function muatData(){
-  fetch("data.json", { cache:"no-store" })
+  fetch("data.json?v=" + Date.now(), { cache:"no-store" })
     .then(function(res){
       if(!res.ok) throw new Error("HTTP " + res.status);
       return res.json();
