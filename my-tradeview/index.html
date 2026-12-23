@@ -306,6 +306,33 @@
 
   .signal-date{font-size:12.5px;color:var(--muted);margin-bottom:8px}
   .signal-date b{color:var(--text)}
+  /* Tanggal sinyal mencolok (Pradana 2026-12-24): biar orang tidak salah
+     kira ini sinyal kemarin atau sinyal baru. Kuning bila bukan hari ini. */
+  .signal-tanggal{
+    text-align:center;border:1.5px solid rgba(34,211,238,.45);
+    background:linear-gradient(180deg,rgba(34,211,238,.14),rgba(59,130,246,.06));
+    border-radius:11px;padding:10px 12px;margin-bottom:12px;
+  }
+  .signal-tanggal .st-utama{font-size:17px;font-weight:900;color:#fff;letter-spacing:.2px;line-height:1.3}
+  .signal-tanggal .st-sub{font-size:12px;color:var(--muted);margin-top:2px}
+  .signal-tanggal .st-penanda{
+    display:inline-block;margin-top:7px;padding:3px 11px;border-radius:999px;
+    background:var(--amber);color:#231a00;font-size:12px;font-weight:900;letter-spacing:.3px;
+  }
+  .signal-tanggal.basi{
+    border-color:rgba(240,185,11,.65);
+    background:linear-gradient(180deg,rgba(240,185,11,.16),rgba(240,185,11,.05));
+  }
+  .signal-tanggal.basi .st-utama{color:#f5d67b}
+  .profit-live .pl-tanggal{
+    display:inline-block;padding:4px 14px;border-radius:999px;margin-bottom:8px;
+    border:1.5px solid rgba(34,211,238,.5);background:rgba(34,211,238,.12);
+    font-size:14.5px;font-weight:900;color:#fff;letter-spacing:.2px;
+  }
+  .profit-live .pl-tanggal.basi{
+    border-color:rgba(240,185,11,.7);background:rgba(240,185,11,.16);color:#f5d67b;
+  }
+  .profit-live .pl-tanggal .pl-penanda{color:var(--amber)}
   .next-signal{
     text-align:center;border:1.5px solid transparent;
     background:linear-gradient(180deg,rgba(13,44,68,.95),rgba(10,24,44,.95)) padding-box,var(--neon) border-box;
@@ -716,6 +743,7 @@
         </div>
       </div>
       <div class="profit-live" id="profit_live" hidden aria-label="Profit berjalan hari ini">
+        <div><span class="pl-tanggal" id="pl_tanggal" hidden></span></div>
         <span class="pl-label" id="pl_label">Profit berjalan hari ini</span>
         <span class="pl-angka zero" id="pl_angka">—</span>
         <div class="pl-sub" id="pl_sub"></div>
@@ -1049,6 +1077,40 @@ function fmtTanggal(s){
 }
 function fmtTanggalPendek(d){
   return d.getDate() + " " + BULAN[d.getMonth()];
+}
+const HARI = ["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+function fmtTanggalPanjang(s){
+  const d = parseTanggal(s);
+  if(!d) return esc(s || "—");
+  return HARI[d.getDay()] + ", " + d.getDate() + " " + BULAN_PANJANG[d.getMonth()] + " " + d.getFullYear();
+}
+/* Hari ini menurut WIB (jadwal sinyal memakai WIB), format YYYY-MM-DD. */
+function hariIniWIB(){
+  try{
+    return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Jakarta",
+      year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+  }catch(e){
+    const d = new Date();
+    const p2 = function(n){ return (n < 10 ? "0" : "") + n; };
+    return d.getFullYear() + "-" + p2(d.getMonth()+1) + "-" + p2(d.getDate());
+  }
+}
+/* Info tanggal sinyal: teks utama "Sinyal Kamis, 24 Desember 2026" +
+   penanda kuning bila tanggalnya bukan hari ini, supaya tidak ada yang
+   salah kira sinyal kemarin sebagai sinyal baru (Pradana 2026-12-24). */
+function infoTanggalSinyal(s){
+  const d = parseTanggal(s);
+  if(!d) return null;
+  const utama = "Sinyal " + fmtTanggalPanjang(s);
+  const hariIni = parseTanggal(hariIniWIB());
+  const selisih = hariIni ? Math.round((hariIni - d) / 86400000) : 0;
+  if(selisih === 0) return { utama:utama, basi:false, penanda:"", sub:"hari ini" };
+  if(selisih === 1) return { utama:utama, basi:true,
+    penanda:"⚠ Sinyal kemarin — belum diperbarui", sub:"bukan sinyal hari ini" };
+  if(selisih > 1) return { utama:utama, basi:true,
+    penanda:"⚠ Sinyal " + selisih + " hari lalu — belum diperbarui", sub:"bukan sinyal hari ini" };
+  return { utama:utama, basi:true,
+    penanda:"⚠ Tanggal sinyal di depan — periksa data", sub:"" };
 }
 function arahInfo(arah){
   const a = String(arah || "").toUpperCase().trim();
@@ -1583,9 +1645,18 @@ function renderJurnal(){
       html += '<div class="status-banner"><b>' + esc(p.label_status) + '</b>'
         + (p.keterangan_status ? '<br>' + esc(p.keterangan_status) : "") + '</div>';
     }
-    html += '<div class="signal-date">Sinyal <b>' + esc(p.pair) + '</b> · ' + fmtTanggal(s.tanggal)
-      + (s.sesi === "new_york" ? ' · sesi New York' : s.sesi === "menunggu_new_york" ? ' · menunggu sesi New York' : "")
-      + '</div>';
+    const infoTgl = infoTanggalSinyal(s.tanggal || (state.data && state.data.tanggal_sinyal));
+    if(infoTgl){
+      const subTgl = [esc(p.pair), infoTgl.sub,
+        s.sesi === "new_york" ? "sesi New York"
+        : s.sesi === "menunggu_new_york" ? "menunggu sesi New York"
+        : s.sesi === "pagi" ? "sesi pagi" : ""].filter(Boolean).join(" · ");
+      html += '<div class="signal-tanggal' + (infoTgl.basi ? " basi" : "") + '">'
+        + '<div class="st-utama">' + esc(infoTgl.utama) + '</div>'
+        + (subTgl ? '<div class="st-sub">' + subTgl + '</div>' : "")
+        + (infoTgl.penanda ? '<div><span class="st-penanda">' + esc(infoTgl.penanda) + '</span></div>' : "")
+        + '</div>';
+    }
     html += '<div class="signal-big ' + ai.key + '">'
       + '<div class="dir">' + ai.label + '</div>'
       + '<div class="prob">Probabilitas <b>' + fmtPct(s.probabilitas_pct) + '</b></div>'
@@ -2202,6 +2273,16 @@ function renderProfitLive(){
   if(!pos){ box.hidden = true; return; }
   box.hidden = false;
   const s = p.sinyal || {};
+  const elTgl = document.getElementById("pl_tanggal");
+  const infoTglLive = infoTanggalSinyal(s.tanggal || state.data.tanggal_sinyal);
+  if(elTgl && infoTglLive){
+    elTgl.hidden = false;
+    elTgl.className = "pl-tanggal" + (infoTglLive.basi ? " basi" : "");
+    elTgl.innerHTML = esc(infoTglLive.utama)
+      + (infoTglLive.penanda ? ' <span class="pl-penanda">· ' + esc(infoTglLive.penanda) + '</span>' : "");
+  } else if(elTgl){
+    elTgl.hidden = true;
+  }
   document.getElementById("pl_label").textContent =
     "Profit berjalan hari ini · " + p.pair + (pos.arah ? " · " + pos.arah : "");
   const angka = document.getElementById("pl_angka");
@@ -2308,7 +2389,7 @@ function muatData(){
       state.pairs = urutkanPairs(data.pairs);
       state.selected = state.pairs[0];
       document.getElementById("ft_generated").textContent = data.generated_at_wib || "—";
-      document.getElementById("ft_tanggal_sinyal").textContent = data.tanggal_sinyal ? fmtTanggal(data.tanggal_sinyal) : "—";
+      document.getElementById("ft_tanggal_sinyal").textContent = data.tanggal_sinyal ? fmtTanggalPanjang(data.tanggal_sinyal) : "—";
       if(data.catatan_data){
         document.getElementById("ft_catatan").textContent = data.catatan_data;
         document.getElementById("ft_catatan_wrap").style.display = "";
