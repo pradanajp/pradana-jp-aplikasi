@@ -191,6 +191,26 @@
     text-align:center;color:var(--muted);padding:24px;font-size:14px;
   }
 
+  /* ---------- Profit berjalan real-time (di atas chart) ---------- */
+  body.terkunci .profit-live{display:none !important}
+  .profit-live{
+    padding:12px 16px 11px;border-bottom:1px solid var(--border-soft);
+    background:linear-gradient(180deg,rgba(34,211,238,.06),transparent);
+    text-align:center;
+  }
+  .profit-live .pl-label{
+    display:block;font-size:11.5px;font-weight:800;letter-spacing:1px;
+    text-transform:uppercase;color:var(--muted);
+  }
+  .profit-live .pl-angka{
+    display:block;font-size:clamp(32px,6vw,44px);font-weight:900;line-height:1.12;
+    font-variant-numeric:tabular-nums;letter-spacing:.3px;
+  }
+  .profit-live .pl-sub{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .profit-live .pl-total{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .profit-live .pl-total b{font-weight:900}
+  .profit-live .pl-sumber{font-size:10.5px;color:var(--muted2);margin-top:2px}
+
   /* ---------- Right panel / tabs ---------- */
   .panel{grid-area:panel;display:flex;flex-direction:column;overflow:hidden;max-height:calc(100vh - 150px);position:sticky;top:78px}
   .tabs{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid var(--border-soft)}
@@ -545,6 +565,13 @@
           <span class="ch-pair" id="ch_pair">—</span>
           <span class="ch-nama" id="ch_nama"></span>
         </div>
+      </div>
+      <div class="profit-live" id="profit_live" hidden aria-label="Profit berjalan hari ini">
+        <span class="pl-label" id="pl_label">Profit berjalan hari ini</span>
+        <span class="pl-angka zero" id="pl_angka">—</span>
+        <div class="pl-sub" id="pl_sub"></div>
+        <div class="pl-total" id="pl_total"></div>
+        <div class="pl-sumber" id="pl_sumber"></div>
       </div>
       <div id="tv_chart">
         <div class="chart-fallback" id="chart_fallback">
@@ -1006,6 +1033,7 @@ function pilihPair(kode){
   state.selected = p;
   renderPairBar();
   renderChart(p);
+  renderProfitLive();
   if(aksesTerbuka){ renderJurnal(); renderProfit(); }
 }
 
@@ -1634,10 +1662,222 @@ document.getElementById("tabbtn_jurnal").addEventListener("click", function(){ s
 document.getElementById("tabbtn_profit").addEventListener("click", function(){ setTab("profit"); });
 document.getElementById("tabbtn_evaluasi").addEventListener("click", function(){ setTab("evaluasi"); });
 
+/* ---------------- profit berjalan real-time ----------------
+   Angka besar di atas chart: floating profit sinyal hari ini untuk pair
+   terpilih, dihitung dari entry/TP/SL sinyal di data.json terhadap harga
+   live. Sumber harga publik gratis yang bisa diakses browser (CORS):
+   - XAUUSD, USDJPY, BTCUSD: Bitget USDT-FUTURES (XAUUSDT, USDJPYUSDT,
+     BTCUSDT) via WebSocket ticker (tiap tick); bila WebSocket gagal,
+     cadangan polling REST Bitget tiap ±2 detik.
+   - USDCAD: Bitget tidak punya kontraknya; kurs fxratesapi, sumbernya
+     memperbarui kurs tiap ±5 menit, diambil ulang tiap 60 detik.
+   Harga Bitget bisa beda tipis dari chart OANDA TradingView. Hanya
+   tampil sesudah akses terbuka; feed berhenti saat akses terkunci. */
+const SIMBOL_BITGET = { XAUUSD:"XAUUSDT", USDJPY:"USDJPYUSDT", BTCUSD:"BTCUSDT" };
+const hargaLive = {}; /* pair -> { harga, ts, via } */
+let feedHargaJalan = false;
+let wsHarga = null;
+let wsHargaTerakhir = 0; /* epoch ms pesan ticker terakhir dari WebSocket */
+let timerPollHarga = null;
+let timerKursCad = null;
+let timerPingHarga = null;
+let timerSambungHarga = null;
+
+function catatHarga(pair, harga, via){
+  if(!isNum(harga) || harga <= 0) return;
+  hargaLive[pair] = { harga:harga, ts:Date.now(), via:via };
+  renderProfitLive();
+}
+function sambungWsHarga(){
+  if(!feedHargaJalan || wsHarga) return;
+  let ws;
+  try{ ws = new WebSocket("wss://ws.bitget.com/v2/ws/public"); }
+  catch(e){ return; } /* polling REST yang menanggung */
+  wsHarga = ws;
+  ws.onopen = function(){
+    try{
+      ws.send(JSON.stringify({ op:"subscribe", args:Object.keys(SIMBOL_BITGET).map(function(pair){
+        return { instType:"USDT-FUTURES", channel:"ticker", instId:SIMBOL_BITGET[pair] };
+      }) }));
+    }catch(e){}
+  };
+  ws.onmessage = function(ev){
+    if(ev.data === "pong") return;
+    let msg = null;
+    try{ msg = JSON.parse(ev.data); }catch(e){ return; }
+    if(!msg || !Array.isArray(msg.data)) return;
+    wsHargaTerakhir = Date.now();
+    msg.data.forEach(function(d){
+      const pair = Object.keys(SIMBOL_BITGET).find(function(k){ return SIMBOL_BITGET[k] === d.instId; });
+      if(pair) catatHarga(pair, parseFloat(d.lastPr), "ws");
+    });
+  };
+  ws.onclose = function(){
+    if(wsHarga === ws) wsHarga = null;
+    if(feedHargaJalan && !timerSambungHarga){
+      timerSambungHarga = setTimeout(function(){
+        timerSambungHarga = null;
+        sambungWsHarga();
+      }, 5000);
+    }
+  };
+  ws.onerror = function(){ try{ ws.close(); }catch(e){} };
+}
+function pollHargaBitget(){
+  /* Cadangan REST hanya bila WebSocket tidak mengirim tick >6 detik. */
+  if(Date.now() - wsHargaTerakhir < 6000) return;
+  Object.keys(SIMBOL_BITGET).forEach(function(pair){
+    fetch("https://api.bitget.com/api/v2/mix/market/ticker?symbol="
+        + SIMBOL_BITGET[pair] + "&productType=USDT-FUTURES", { cache:"no-store" })
+      .then(function(res){ return res.ok ? res.json() : null; })
+      .then(function(j){
+        const d = j && Array.isArray(j.data) ? j.data[0] : null;
+        if(d) catatHarga(pair, parseFloat(d.lastPr), "rest");
+      })
+      .catch(function(){ /* diam: angka terakhir tetap tampil */ });
+  });
+}
+function pollKursCad(){
+  fetch("https://api.fxratesapi.com/latest?base=USD&currencies=CAD", { cache:"no-store" })
+    .then(function(res){ return res.ok ? res.json() : null; })
+    .then(function(j){
+      const cad = j && j.rates ? j.rates.CAD : null;
+      if(isNum(cad)) catatHarga("USDCAD", cad, "fx");
+    })
+    .catch(function(){});
+}
+function mulaiFeedHarga(){
+  if(feedHargaJalan) return;
+  feedHargaJalan = true;
+  sambungWsHarga();
+  pollHargaBitget();
+  pollKursCad();
+  timerPollHarga = setInterval(pollHargaBitget, 2000);
+  timerKursCad = setInterval(pollKursCad, 60000);
+  timerPingHarga = setInterval(function(){
+    if(wsHarga && wsHarga.readyState === 1){
+      try{ wsHarga.send("ping"); }catch(e){}
+    }
+  }, 25000);
+  renderProfitLive();
+}
+function hentiFeedHarga(){
+  feedHargaJalan = false;
+  [timerPollHarga, timerKursCad, timerPingHarga, timerSambungHarga].forEach(function(t){
+    if(t) clearInterval(t);
+  });
+  timerPollHarga = timerKursCad = timerPingHarga = timerSambungHarga = null;
+  if(wsHarga){ try{ wsHarga.close(); }catch(e){} wsHarga = null; }
+  renderProfitLive();
+}
+
+/* Floating profit satu pair dari sinyal hari ini.
+   jenis: no_trade | menunggu_entry | terbuka | tp | sl | menunggu_harga */
+function posisiLive(p){
+  if(!p || p.status_pair === "soon" || !p.sinyal) return null;
+  const s = p.sinyal;
+  const arah = String(s.arah || "").toUpperCase().trim();
+  if(arah !== "BUY" && arah !== "SELL") return { jenis:"no_trade", profit:0, arah:arah };
+  const tpSl = isNum(p.tp_sl_poin) ? p.tp_sl_poin : null;
+  const j = (p.jurnal || []).find(function(e){ return e.tanggal === s.tanggal; });
+  const jStatus = j ? String(j.status || "").toLowerCase() : "";
+  if(jStatus === "tp" && tpSl) return { jenis:"tp", profit:tpSl, arah:arah };
+  if(jStatus === "sl" && tpSl) return { jenis:"sl", profit:-tpSl, arah:arah };
+  if(!isNum(s.entry) || !isNum(p.point) || p.point <= 0){
+    return { jenis:"menunggu_entry", profit:0, arah:arah, jarak:null };
+  }
+  const h = hargaLive[p.pair];
+  if(!h) return { jenis:"menunggu_harga", profit:null, arah:arah };
+  const mentah = (arah === "BUY" ? h.harga - s.entry : s.entry - h.harga) / p.point;
+  /* Terpicu bila harga sudah melewati entry searah profit, jurnal hari
+     itu sudah terbuka, atau entry di harga open (offset 0, New York).
+     Selain itu pending belum terpicu: floating dihitung 0. */
+  const terpicu = mentah > 0 || jStatus === "terbuka"
+    || (isNum(p.entry_offset_poin) && p.entry_offset_poin === 0);
+  if(!terpicu) return { jenis:"menunggu_entry", profit:0, arah:arah, jarak:Math.abs(mentah), harga:h.harga };
+  let profit = mentah, jenis = "terbuka";
+  if(tpSl){
+    if(profit >= tpSl){ profit = tpSl; jenis = "tp"; }
+    else if(profit <= -tpSl){ profit = -tpSl; jenis = "sl"; }
+  }
+  return { jenis:jenis, profit:profit, arah:arah, harga:h.harga };
+}
+function renderProfitLive(){
+  const box = document.getElementById("profit_live");
+  if(!box) return;
+  const p = state.selected;
+  if(!aksesTerbuka || !state.data || !p || p.status_pair === "soon"){
+    box.hidden = true;
+    return;
+  }
+  const pos = posisiLive(p);
+  if(!pos){ box.hidden = true; return; }
+  box.hidden = false;
+  const s = p.sinyal || {};
+  document.getElementById("pl_label").textContent =
+    "Profit berjalan hari ini · " + p.pair + (pos.arah ? " · " + pos.arah : "");
+  const angka = document.getElementById("pl_angka");
+  angka.textContent = isNum(pos.profit) ? fmtPoin(pos.profit) + " point" : "—";
+  angka.className = "pl-angka " + poinClass(pos.profit);
+
+  let status = "";
+  if(pos.jenis === "no_trade") status = "NO TRADE hari ini — tidak ada posisi";
+  else if(pos.jenis === "menunggu_harga") status = "Menghubungkan harga live…";
+  else if(pos.jenis === "menunggu_entry"){
+    status = "Menunggu entry terpicu"
+      + (isNum(pos.jarak) ? " · jarak ±" + fmtPoin(Math.abs(pos.jarak)).replace("+", "") + " point dari entry" : "");
+  }
+  else if(pos.jenis === "tp") status = "TP tercapai (perkiraan dari harga live)";
+  else if(pos.jenis === "sl") status = "SL tercapai (perkiraan dari harga live)";
+  else status = "Posisi terbuka — floating, belum tertutup";
+  const detail = [];
+  if(isNum(s.entry)) detail.push("Entry " + fmtHarga(s.entry, p.desimal));
+  if(isNum(pos.harga)) detail.push("Harga live " + fmtHarga(pos.harga, p.desimal));
+  if(isNum(s.tp) && isNum(s.sl)){
+    detail.push("TP " + fmtHarga(s.tp, p.desimal) + " / SL " + fmtHarga(s.sl, p.desimal));
+  }
+  const ppp = pointPerPip(p);
+  if(ppp && isNum(pos.profit) && pos.profit !== 0){
+    detail.push("≈ " + fmtPoin(pos.profit / ppp) + " pips");
+  }
+  document.getElementById("pl_sub").textContent =
+    status + (detail.length ? " · " + detail.join(" · ") : "");
+
+  let total = 0, adaTotal = false, belumHarga = false;
+  state.pairs.forEach(function(x){
+    const q = posisiLive(x);
+    if(!q) return;
+    if(isNum(q.profit)){ total += q.profit; adaTotal = true; }
+    else belumHarga = true;
+  });
+  const elTotal = document.getElementById("pl_total");
+  if(adaTotal){
+    elTotal.innerHTML = "Total semua pair hari ini: <b class=\"" + poinClass(total) + "\">"
+      + esc(fmtPoin(total)) + " point</b>"
+      + (belumHarga ? " (sebagian pair menunggu harga)" : "");
+  } else {
+    elTotal.textContent = "";
+  }
+
+  const h = hargaLive[p.pair];
+  let sumber = "";
+  if(p.pair === "USDCAD"){
+    sumber = "Kurs USDCAD dari fxratesapi, diperbarui sumbernya tiap ±5 menit";
+  } else if(h && h.via === "ws"){
+    sumber = "Harga live Bitget (" + SIMBOL_BITGET[p.pair] + "), berubah tiap tick";
+  } else {
+    sumber = "Harga Bitget (" + (SIMBOL_BITGET[p.pair] || p.pair) + "), update tiap ±2 detik";
+  }
+  if(h && Date.now() - h.ts > 30000) sumber += " · harga terakhir mungkin tertunda";
+  sumber += " · bisa beda tipis dari chart OANDA di bawah";
+  document.getElementById("pl_sumber").textContent = sumber;
+}
+
 /* ---------------- muat data ---------------- */
 function tampilkanSemua(){
   renderPairBar();
   if(state.selected) renderChart(state.selected);
+  renderProfitLive();
   renderJurnal();
   renderProfit();
   renderSummary();
@@ -1714,6 +1954,7 @@ function bukaAkses(){
   if(aksesTerbuka) return;
   aksesTerbuka = true;
   document.body.classList.remove("terkunci");
+  mulaiFeedHarga();
   if(!dataSudahDimuat){
     dataSudahDimuat = true;
     muatData(); muatEvaluasi(); muatBacktest();
@@ -1724,6 +1965,7 @@ function bukaAkses(){
 function kunciAkses(pesan){
   aksesTerbuka = false;
   document.body.classList.add("terkunci");
+  hentiFeedHarga();
   renderPairBar();
   if(pesan) pesanKunci(pesan, "gagal");
 }
