@@ -587,6 +587,46 @@
     .countdown-pill .cd-time{font-size:13px}
     .next-signal .ns-time{font-size:27px}
   }
+
+  /* ---------- Tombol tenang (Pradana 2026-12-23) ----------
+     Keadaan biasa redup dan terbaca; gradasi neon menyala hanya saat
+     ditekan/di-tap, fokus keyboard, atau tab/chip/baris yang terpilih. */
+  .btn-login,.btn-logout,.kunci-btn,.toggle-btn,
+  .pair-chip:not(.active),.tab-btn:not(.active),.profit-row:not(.active){
+    color:#dbeafe;border-color:rgba(96,140,205,.42);
+    background:linear-gradient(180deg,rgba(38,56,90,.88),rgba(24,38,64,.88));
+    box-shadow:0 3px 10px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.08);
+    text-shadow:none;
+  }
+  .btn-login:hover,.btn-logout:hover,.kunci-btn:hover,.toggle-btn:hover,
+  .pair-chip:not(.active):hover,.tab-btn:not(.active):hover,.profit-row:not(.active):hover{
+    color:#fff;border-color:rgba(125,211,252,.55);
+    background:linear-gradient(180deg,rgba(44,64,101,.92),rgba(28,44,73,.92));
+    box-shadow:0 4px 13px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.1);
+  }
+  .btn-login:active,.btn-login:focus-visible,
+  .btn-logout:active,.btn-logout:focus-visible,
+  .kunci-btn:active,.kunci-btn:focus-visible,
+  .toggle-btn:active,.toggle-btn:focus-visible,
+  .pair-chip:active,.pair-chip:focus-visible,
+  .tab-btn:active,.tab-btn:focus-visible,
+  .profit-row:active,.profit-row:focus-visible{
+    color:#03141f;border-color:rgba(165,243,252,.95);
+    background:linear-gradient(120deg,#22d3ee,#38bdf8 55%,#3b82f6);
+    box-shadow:0 6px 24px rgba(34,211,238,.62),0 3px 10px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.55);
+    text-shadow:none;
+  }
+  .pair-chip.active,.tab-btn.active,.profit-row.active{
+    color:#fff;border-color:rgba(165,243,252,.9);
+    background:linear-gradient(180deg,rgba(14,90,120,.97),rgba(16,44,80,.97)) padding-box,var(--neon) border-box;
+    box-shadow:0 8px 24px rgba(34,211,238,.45),0 4px 14px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.22);
+  }
+  .pair-chip.soon,.pair-chip.soon:hover,.pair-chip.soon:active,.pair-chip.soon:focus-visible,
+  .profit-row.soon,.profit-row.soon:hover,.profit-row.soon:active,.profit-row.soon:focus-visible{
+    color:var(--muted);border-color:rgba(96,140,205,.3);
+    background:linear-gradient(180deg,rgba(30,44,72,.72),rgba(20,32,54,.72));
+    box-shadow:0 3px 10px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.05);
+  }
 </style>
 </head>
 <body class="terkunci">
@@ -1897,25 +1937,38 @@ document.getElementById("tabbtn_evaluasi").addEventListener("click", function(){
    Angka besar di atas chart: floating profit sinyal hari ini untuk pair
    terpilih, dihitung dari entry/TP/SL sinyal di data.json terhadap harga
    live. Sumber harga publik gratis yang bisa diakses browser (CORS):
-   - XAUUSD, USDJPY, BTCUSD: Bitget USDT-FUTURES (XAUUSDT, USDJPYUSDT,
-     BTCUSDT) via WebSocket ticker (tiap tick); bila WebSocket gagal,
-     cadangan polling REST Bitget tiap ±2 detik.
-   - USDCAD: Bitget tidak punya kontraknya; kurs fxratesapi, sumbernya
-     memperbarui kurs tiap ±5 menit, diambil ulang tiap 60 detik.
-   Harga Bitget bisa beda tipis dari chart OANDA TradingView. Hanya
-   tampil sesudah akses terbuka; feed berhenti saat akses terkunci. */
+   - XAUUSD, USDJPY, BTCUSD: indeks spot OKX (XAU-USD, USD-JPY, BTC-USD)
+     polling REST tiap ±2 detik. Terukur 2026-12-23 jauh lebih dekat ke
+     chart OANDA daripada indeks Bitget (emas selisih ±0,1–0,3 dolar vs
+     ±3,3 dolar; USDJPY ±0,004 vs ±0,14; BTC ±5 vs ±42–57 dolar).
+   - Cadangan bila OKX gagal/basi >15 detik: Bitget USDT-FUTURES via
+     WebSocket ticker (tiap tick) / polling REST ±2 detik. Harga Bitget
+     hanya dipakai selama OKX basi, tidak bergantian dengan OKX.
+   - USDCAD: OKX/Bitget tidak punya indeksnya; harga OANDA:USDCAD dari
+     TradingView (simbol chart yang sama) polling tiap ±10 detik,
+     cadangan kurs fxratesapi (sumber memperbarui tiap ±5 menit).
+   Hanya tampil sesudah akses terbuka; feed berhenti saat terkunci. */
+const SIMBOL_OKX = { XAUUSD:"XAU-USD", USDJPY:"USD-JPY", BTCUSD:"BTC-USD" };
 const SIMBOL_BITGET = { XAUUSD:"XAUUSDT", USDJPY:"USDJPYUSDT", BTCUSD:"BTCUSDT" };
 const hargaLive = {}; /* pair -> { harga, ts, via } */
 let feedHargaJalan = false;
 let wsHarga = null;
 let wsHargaTerakhir = 0; /* epoch ms pesan ticker terakhir dari WebSocket */
 let timerPollHarga = null;
+let timerOkx = null;
+let timerTvCad = null;
 let timerKursCad = null;
+let okxTerakhir = 0; /* epoch ms sukses terakhir indeks OKX */
+let tvCadTerakhir = 0; /* epoch ms sukses terakhir OANDA:USDCAD */
 let timerPingHarga = null;
 let timerSambungHarga = null;
 
 function catatHarga(pair, harga, via){
   if(!isNum(harga) || harga <= 0) return;
+  /* Sumber cadangan tidak menimpa sumber utama yang masih segar,
+     supaya angka tidak melompat antar-sumber yang selisihnya besar. */
+  if((via === "ws" || via === "rest") && Date.now() - okxTerakhir < 15000) return;
+  if(via === "fx" && Date.now() - tvCadTerakhir < 30000) return;
   hargaLive[pair] = { harga:harga, ts:Date.now(), via:via };
   renderProfitLive();
 }
@@ -1945,7 +1998,7 @@ function sambungWsHarga(){
   };
   ws.onclose = function(){
     if(wsHarga === ws) wsHarga = null;
-    if(feedHargaJalan && !timerSambungHarga){
+    if(feedHargaJalan && Date.now() - okxTerakhir >= 15000 && !timerSambungHarga){
       timerSambungHarga = setTimeout(function(){
         timerSambungHarga = null;
         sambungWsHarga();
@@ -1954,8 +2007,37 @@ function sambungWsHarga(){
   };
   ws.onerror = function(){ try{ ws.close(); }catch(e){} };
 }
+function pollHargaOkx(){
+  Object.keys(SIMBOL_OKX).forEach(function(pair){
+    fetch("https://www.okx.com/api/v5/market/index-tickers?instId="
+        + SIMBOL_OKX[pair], { cache:"no-store" })
+      .then(function(res){ return res.ok ? res.json() : null; })
+      .then(function(j){
+        const d = j && Array.isArray(j.data) ? j.data[0] : null;
+        if(d && isNum(parseFloat(d.idxPx))){
+          okxTerakhir = Date.now();
+          catatHarga(pair, parseFloat(d.idxPx), "okx");
+        }
+      })
+      .catch(function(){ /* Bitget cadangan mengambil alih bila basi */ });
+  });
+}
+function pollHargaTvCad(){
+  fetch("https://scanner.tradingview.com/symbol?symbol=OANDA%3AUSDCAD&fields=close",
+      { cache:"no-store" })
+    .then(function(res){ return res.ok ? res.json() : null; })
+    .then(function(j){
+      if(j && isNum(j.close)){
+        tvCadTerakhir = Date.now();
+        catatHarga("USDCAD", j.close, "tv");
+      }
+    })
+    .catch(function(){ /* fxratesapi cadangan */ });
+}
 function pollHargaBitget(){
-  /* Cadangan REST hanya bila WebSocket tidak mengirim tick >6 detik. */
+  /* Cadangan hanya bila OKX basi >15 detik dan WebSocket Bitget tidak
+     mengirim tick >6 detik. */
+  if(Date.now() - okxTerakhir < 15000) return;
   if(Date.now() - wsHargaTerakhir < 6000) return;
   Object.keys(SIMBOL_BITGET).forEach(function(pair){
     fetch("https://api.bitget.com/api/v2/mix/market/ticker?symbol="
@@ -1980,10 +2062,22 @@ function pollKursCad(){
 function mulaiFeedHarga(){
   if(feedHargaJalan) return;
   feedHargaJalan = true;
-  sambungWsHarga();
-  pollHargaBitget();
+  pollHargaOkx();
+  pollHargaTvCad();
   pollKursCad();
-  timerPollHarga = setInterval(pollHargaBitget, 2000);
+  timerOkx = setInterval(pollHargaOkx, 2000);
+  timerTvCad = setInterval(pollHargaTvCad, 10000);
+  timerPollHarga = setInterval(function(){
+    /* Bitget hanya disambung bila OKX basi; begitu OKX pulih, putus
+       supaya tick Bitget tidak menimpa harga OKX. */
+    if(Date.now() - okxTerakhir >= 15000){
+      sambungWsHarga();
+      pollHargaBitget();
+    } else if(wsHarga){
+      try{ wsHarga.close(); }catch(e){}
+      wsHarga = null;
+    }
+  }, 2000);
   timerKursCad = setInterval(pollKursCad, 60000);
   timerPingHarga = setInterval(function(){
     if(wsHarga && wsHarga.readyState === 1){
@@ -1994,10 +2088,10 @@ function mulaiFeedHarga(){
 }
 function hentiFeedHarga(){
   feedHargaJalan = false;
-  [timerPollHarga, timerKursCad, timerPingHarga, timerSambungHarga].forEach(function(t){
+  [timerPollHarga, timerOkx, timerTvCad, timerKursCad, timerPingHarga, timerSambungHarga].forEach(function(t){
     if(t) clearInterval(t);
   });
-  timerPollHarga = timerKursCad = timerPingHarga = timerSambungHarga = null;
+  timerPollHarga = timerOkx = timerTvCad = timerKursCad = timerPingHarga = timerSambungHarga = null;
   if(wsHarga){ try{ wsHarga.close(); }catch(e){} wsHarga = null; }
   renderProfitLive();
 }
@@ -2111,15 +2205,22 @@ function renderProfitLive(){
 
   const h = hargaLive[p.pair];
   let sumber = "";
-  if(p.pair === "USDCAD"){
+  if(h && h.via === "okx"){
+    sumber = "Harga indeks spot OKX (" + SIMBOL_OKX[p.pair] + "), update tiap ±2 detik"
+      + " · lebih dekat chart OANDA di bawah";
+  } else if(h && h.via === "tv"){
+    sumber = "Harga OANDA:USDCAD dari TradingView, update tiap ±10 detik"
+      + " · simbol yang sama dengan chart di bawah";
+  } else if(p.pair === "USDCAD"){
     sumber = "Kurs USDCAD dari fxratesapi, diperbarui sumbernya tiap ±5 menit";
   } else if(h && h.via === "ws"){
-    sumber = "Harga indeks live Bitget (" + SIMBOL_BITGET[p.pair] + "), berubah tiap tick";
+    sumber = "Harga indeks live Bitget (" + SIMBOL_BITGET[p.pair] + "), berubah tiap tick"
+      + " · cadangan, bisa beda dari chart OANDA";
   } else {
-    sumber = "Harga indeks Bitget (" + (SIMBOL_BITGET[p.pair] || p.pair) + "), update tiap ±2 detik";
+    sumber = "Harga indeks Bitget (" + (SIMBOL_BITGET[p.pair] || p.pair) + "), update tiap ±2 detik"
+      + " · cadangan, bisa beda dari chart OANDA";
   }
   if(h && Date.now() - h.ts > 30000) sumber += " · harga terakhir mungkin tertunda";
-  sumber += " · harga indeks spot, dekat chart OANDA di bawah";
   document.getElementById("pl_sumber").textContent = sumber;
 }
 
