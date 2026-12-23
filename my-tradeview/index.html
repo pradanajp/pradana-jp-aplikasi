@@ -658,16 +658,27 @@ const GOOGLE_CLIENT_ID = "100110628477-6b0c8q0ebk0ir374d31d52lpa9dakt5b.apps.goo
 const API_AKTIVASI = "https://pos-minimarket-api.pradanajob.workers.dev/aktivasi";
 const EMAIL_PEMILIK = "pradanajob@gmail.com"; // akun Pradana: bebas akses tanpa kode
 
+/* Urutan tab pair (Pradana 2026-12-23): yang sudah dipakai berdampingan
+   di depan — XAUUSD, USDJPY, BTCUSD — sesudahnya bebas. */
+const URUTAN_PAIR = ["XAUUSD","USDJPY","BTCUSD","USDCAD",
+                     "EURUSD","GBPUSD","AUDUSD","USDCHF","NZDUSD"];
+function urutkanPairs(pairs){
+  return pairs.slice().sort(function(a,b){
+    const ia = URUTAN_PAIR.indexOf(a.pair), ib = URUTAN_PAIR.indexOf(b.pair);
+    return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+  });
+}
+
 const FALLBACK_PAIRS = [
   { pair:"XAUUSD", nama:"Emas / Dolar AS", tv_symbol:"OANDA:XAUUSD", status_pair:"aktif", label_status:"Aktif · entry pagi", dapat_diklik:true },
+  { pair:"USDJPY", nama:"Dolar AS / Yen Jepang", tv_symbol:"OANDA:USDJPY", status_pair:"aktif", label_status:"Aktif · entry New York", dapat_diklik:true },
+  { pair:"BTCUSD", nama:"Bitcoin / Dolar AS", tv_symbol:"BITSTAMP:BTCUSD", status_pair:"pengujian", label_status:"Dalam pengujian · entry pagi", dapat_diklik:true },
+  { pair:"USDCAD", nama:"Dolar AS / Dolar Kanada", tv_symbol:"OANDA:USDCAD", status_pair:"pengujian", label_status:"Dalam pengujian · entry New York", dapat_diklik:true },
   { pair:"EURUSD", nama:"Euro / Dolar AS", tv_symbol:"OANDA:EURUSD", status_pair:"soon", label_status:"Soon", dapat_diklik:false },
   { pair:"GBPUSD", nama:"Pound / Dolar AS", tv_symbol:"OANDA:GBPUSD", status_pair:"soon", label_status:"Soon", dapat_diklik:false },
-  { pair:"USDJPY", nama:"Dolar AS / Yen Jepang", tv_symbol:"OANDA:USDJPY", status_pair:"aktif", label_status:"Aktif · entry New York", dapat_diklik:true },
   { pair:"AUDUSD", nama:"Dolar Australia / Dolar AS", tv_symbol:"OANDA:AUDUSD", status_pair:"soon", label_status:"Soon", dapat_diklik:false },
-  { pair:"USDCAD", nama:"Dolar AS / Dolar Kanada", tv_symbol:"OANDA:USDCAD", status_pair:"pengujian", label_status:"Dalam pengujian · entry New York", dapat_diklik:true },
   { pair:"USDCHF", nama:"Dolar AS / Franc Swiss", tv_symbol:"OANDA:USDCHF", status_pair:"soon", label_status:"Soon", dapat_diklik:false },
-  { pair:"NZDUSD", nama:"Dolar Selandia Baru / Dolar AS", tv_symbol:"OANDA:NZDUSD", status_pair:"soon", label_status:"Soon", dapat_diklik:false },
-  { pair:"BTCUSD", nama:"Bitcoin / Dolar AS", tv_symbol:"BITSTAMP:BTCUSD", status_pair:"pengujian", label_status:"Dalam pengujian · entry pagi", dapat_diklik:true }
+  { pair:"NZDUSD", nama:"Dolar Selandia Baru / Dolar AS", tv_symbol:"OANDA:NZDUSD", status_pair:"soon", label_status:"Soon", dapat_diklik:false }
 ];
 
 const state = { data:null, pairs:[], selected:null, tab:"jurnal", dataError:null,
@@ -2037,8 +2048,8 @@ function muatData(){
         throw new Error("format data.json tidak sesuai skema (pairs kosong)");
       }
       state.data = data;
-      state.pairs = data.pairs;
-      state.selected = data.pairs[0];
+      state.pairs = urutkanPairs(data.pairs);
+      state.selected = state.pairs[0];
       document.getElementById("ft_generated").textContent = data.generated_at_wib || "—";
       document.getElementById("ft_tanggal_sinyal").textContent = data.tanggal_sinyal ? fmtTanggal(data.tanggal_sinyal) : "—";
       if(data.catatan_data){
