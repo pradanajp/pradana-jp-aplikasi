@@ -43,6 +43,8 @@
       "dapat_diklik": true,
       "harga_terakhir": 3621.0,
       "open_hari_ini": 3616.1,
+      "high_hari_ini": 3628.4,
+      "low_hari_ini": 3596.5,
       "sinyal": {
         "tanggal": "2026-12-23",
         "arah": "SELL",

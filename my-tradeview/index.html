@@ -1923,7 +1923,7 @@ function sambungWsHarga(){
     wsHargaTerakhir = Date.now();
     msg.data.forEach(function(d){
       const pair = Object.keys(SIMBOL_BITGET).find(function(k){ return SIMBOL_BITGET[k] === d.instId; });
-      if(pair) catatHarga(pair, parseFloat(d.lastPr), "ws");
+      if(pair) catatHarga(pair, parseFloat(d.indexPrice || d.lastPr), "ws");
     });
   };
   ws.onclose = function(){
@@ -1946,7 +1946,7 @@ function pollHargaBitget(){
       .then(function(res){ return res.ok ? res.json() : null; })
       .then(function(j){
         const d = j && Array.isArray(j.data) ? j.data[0] : null;
-        if(d) catatHarga(pair, parseFloat(d.lastPr), "rest");
+        if(d) catatHarga(pair, parseFloat(d.indexPrice || d.lastPr), "rest");
       })
       .catch(function(){ /* diam: angka terakhir tetap tampil */ });
   });
@@ -2003,10 +2003,29 @@ function posisiLive(p){
   const h = hargaLive[p.pair];
   if(!h) return { jenis:"menunggu_harga", profit:null, arah:arah };
   const mentah = (arah === "BUY" ? h.harga - s.entry : s.entry - h.harga) / p.point;
-  /* Terpicu bila harga sudah melewati entry searah profit, jurnal hari
-     itu sudah terbuka, atau entry di harga open (offset 0, New York).
-     Selain itu pending belum terpicu: floating dihitung 0. */
-  const terpicu = mentah > 0 || jStatus === "terbuka"
+  /* Terpicu hanya dengan bukti harga menyentuh entry pending:
+     - harga live sudah melewati entry searah profit (dikunci/latch di
+       localStorage, jadi sesudah terpicu harga berbalik melewati entry
+       tetap posisi terbuka floating minus, bukan balik menunggu), atau
+     - high/low hari ini dari data.json sudah menyentuh entry, atau
+     - jurnal hari itu terbuka DENGAN entry yang sama persis, atau
+     - entry di harga open (offset 0, New York).
+     Jurnal "terbuka" dengan entry beda (mis. harga keputusan Traders
+     Family) BUKAN bukti pending ini terpicu. Belum terpicu = profit 0,
+     status menunggu entry, tidak pernah minus. */
+  const kunci = "mtv_terpicu_" + p.pair + "|" + s.tanggal + "|" + s.entry;
+  let latch = false;
+  try{ latch = localStorage.getItem(kunci) === "1"; }catch(e){}
+  if(mentah >= 0 && !latch){
+    latch = true;
+    try{ localStorage.setItem(kunci, "1"); }catch(e){}
+  }
+  const sentuhHariIni = arah === "SELL"
+    ? (isNum(p.low_hari_ini) && p.low_hari_ini <= s.entry)
+    : (isNum(p.high_hari_ini) && p.high_hari_ini >= s.entry);
+  const jurnalSama = jStatus === "terbuka" && j && isNum(j.entry)
+    && Math.abs(j.entry - s.entry) <= p.point;
+  const terpicu = latch || sentuhHariIni || jurnalSama
     || (isNum(p.entry_offset_poin) && p.entry_offset_poin === 0);
   if(!terpicu) return { jenis:"menunggu_entry", profit:0, arah:arah, jarak:Math.abs(mentah), harga:h.harga };
   let profit = mentah, jenis = "terbuka";
@@ -2038,12 +2057,12 @@ function renderProfitLive(){
   if(pos.jenis === "no_trade") status = "NO TRADE hari ini — tidak ada posisi";
   else if(pos.jenis === "menunggu_harga") status = "Menghubungkan harga live…";
   else if(pos.jenis === "menunggu_entry"){
-    status = "Menunggu entry terpicu"
+    status = "Menunggu entry terpicu — belum ada posisi"
       + (isNum(pos.jarak) ? " · jarak ±" + fmtPoin(Math.abs(pos.jarak)).replace("+", "") + " point dari entry" : "");
   }
   else if(pos.jenis === "tp") status = "TP tercapai (perkiraan dari harga live)";
   else if(pos.jenis === "sl") status = "SL tercapai (perkiraan dari harga live)";
-  else status = "Posisi terbuka — floating, belum tertutup";
+  else status = "Posisi terbuka — entry sudah terpicu, floating belum tertutup";
   const detail = [];
   if(isNum(s.entry)) detail.push("Entry " + fmtHarga(s.entry, p.desimal));
   if(isNum(pos.harga)) detail.push("Harga live " + fmtHarga(pos.harga, p.desimal));
@@ -2078,12 +2097,12 @@ function renderProfitLive(){
   if(p.pair === "USDCAD"){
     sumber = "Kurs USDCAD dari fxratesapi, diperbarui sumbernya tiap ±5 menit";
   } else if(h && h.via === "ws"){
-    sumber = "Harga live Bitget (" + SIMBOL_BITGET[p.pair] + "), berubah tiap tick";
+    sumber = "Harga indeks live Bitget (" + SIMBOL_BITGET[p.pair] + "), berubah tiap tick";
   } else {
-    sumber = "Harga Bitget (" + (SIMBOL_BITGET[p.pair] || p.pair) + "), update tiap ±2 detik";
+    sumber = "Harga indeks Bitget (" + (SIMBOL_BITGET[p.pair] || p.pair) + "), update tiap ±2 detik";
   }
   if(h && Date.now() - h.ts > 30000) sumber += " · harga terakhir mungkin tertunda";
-  sumber += " · bisa beda tipis dari chart OANDA di bawah";
+  sumber += " · harga indeks spot, dekat chart OANDA di bawah";
   document.getElementById("pl_sumber").textContent = sumber;
 }
 
