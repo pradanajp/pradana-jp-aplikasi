@@ -155,9 +155,6 @@
   }
   .chart-head .ch-pair{font-size:20px;font-weight:800;letter-spacing:.3px}
   .chart-head .ch-nama{color:var(--muted);font-size:13px}
-  .chart-head .ch-price{margin-left:auto;text-align:right}
-  .chart-head .ch-price .val{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums}
-  .chart-head .ch-price .lbl{font-size:11px;color:var(--muted2);text-transform:uppercase;letter-spacing:.8px}
   #tv_chart{flex:1;min-height:480px;position:relative}
   #tv_chart iframe{border:0}
   .chart-fallback{
@@ -496,10 +493,6 @@
         <div>
           <span class="ch-pair" id="ch_pair">—</span>
           <span class="ch-nama" id="ch_nama"></span>
-        </div>
-        <div class="ch-price">
-          <div class="val" id="ch_price">—</div>
-          <div class="lbl">Harga terakhir (data jurnal)</div>
         </div>
       </div>
       <div id="tv_chart">
@@ -880,7 +873,6 @@ function renderChart(pairObj){
   const fb  = document.getElementById("chart_fallback");
   document.getElementById("ch_pair").textContent = pairObj.pair || "—";
   document.getElementById("ch_nama").textContent = pairObj.nama ? "· " + pairObj.nama : "";
-  document.getElementById("ch_price").textContent = fmtHarga(pairObj.harga_terakhir, pairObj.desimal);
 
   /* bersihkan widget lama, sisakan elemen fallback */
   Array.prototype.slice.call(box.children).forEach(function(ch){
