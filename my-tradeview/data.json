@@ -1,7 +1,7 @@
 {
-  "generated_at_wib": "2026-12-23 09:38 WIB",
+  "generated_at_wib": "2026-12-23 10:10 WIB",
   "tanggal_sinyal": "2026-12-23",
-  "catatan_data": "Data harian Yahoo Finance (bar 1 hari, 2 tahun). Open yang dipakai adalah open bar harian Yahoo (UTC; GC=F mengikuti bar Amerika), bukan open sesi Traders Family, dan bar hari berjalan masih bisa berubah. Arah/EMA/RSI dihitung dari bar selesai terakhir. Probabilitas adalah hasil simulasi historis kondisi mirip (rezim EMA20 vs EMA50 dan posisi harga terhadap EMA20 sama): pending entry searah di open hari berikutnya, entry harus terpicu dalam 1 hari bursa, lalu balapan TP vs SL maksimal 10 hari bursa memakai high/low harian; kasus TP dan SL kena di bar yang sama (urutan intraday tidak diketahui) dan kasus tidak terpicu/tidak selesai tidak dihitung. Ini angka historis, bukan jaminan hasil. Profit jurnal: TP +100 poin, SL -100 poin untuk semua pair; jarak harga TP/SL ditampilkan terpisah.",
+  "catatan_data": "Data harian Yahoo Finance (bar 1 hari, 2 tahun). Open yang dipakai adalah open bar harian Yahoo (UTC; GC=F mengikuti bar Amerika), bukan open sesi broker tertentu, dan bar hari berjalan masih bisa berubah. Arah/EMA/RSI dihitung dari bar selesai terakhir. Probabilitas adalah hasil simulasi historis kondisi mirip (rezim EMA cepat vs EMA lambat dan posisi harga terhadap EMA cepat sama; parameter EMA dari strategi.json, v1 = EMA20/50): pending entry searah di open hari berikutnya, entry harus terpicu dalam 1 hari bursa, lalu balapan TP vs SL maksimal 10 hari bursa memakai high/low harian; kasus TP dan SL kena di bar yang sama (urutan intraday tidak diketahui) dan kasus tidak terpicu/tidak selesai tidak dihitung. Ini angka historis, bukan jaminan hasil. Profit jurnal memakai point pasar sebenarnya per pair: TP = +jarak TP/SL point, SL = -jarak TP/SL point (XAUUSD +/-5.000 point; forex +/-500 point = +/-50 pips; BTCUSD +/-500 point), bukan konversi poin Traders Family. Total gabungan semua pair dijumlahkan dalam point.",
   "pairs": [
     {
       "pair": "XAUUSD",
@@ -21,7 +21,7 @@
         "entry": 3611.1,
         "tp": 3561.1,
         "sl": 3661.1,
-        "alasan": "Tren turun: EMA20 3719.31 < EMA50 3854.98; harga close terakhir 3607.30 di bawah EMA20; RSI14 39.4. Probabilitas historis kondisi mirip 56.4% (n=110: 62 TP, 48 SL), di atas 50%, jadi SELL pending 500 poin di bawah open, TP/SL 5000 poin dari entry."
+        "alasan": "Tren turun: EMA20 3719.31 < EMA50 3854.98; harga close terakhir 3607.30 di bawah EMA20; RSI14 39.4. Probabilitas historis kondisi mirip 56.4% (n=110: 62 TP, 48 SL), di atas 50%, jadi SELL pending 500 point di bawah open, TP/SL 5.000 point dari entry."
       },
       "jurnal": [
         {
@@ -33,7 +33,7 @@
           "sl": 3665.8,
           "status": "terbuka",
           "profit_poin": 0,
-          "catatan": "Seed dari jurnal lama Traders Family; entry di harga keputusan, bukan pending offset."
+          "catatan": "Catatan awal jurnal; entry di harga keputusan, bukan pending offset."
         },
         {
           "tanggal": "2026-12-22",
@@ -43,8 +43,8 @@
           "tp": 3584.6,
           "sl": 3684.6,
           "status": "TP",
-          "profit_poin": 100,
-          "catatan": "Seed dari jurnal lama Traders Family; entry di harga keputusan, bukan pending offset. Dinilai 2026-12-23 pagi dari data jam-jaman GC=F: SELL @3634,6, TP 3584,6 kena 2026-12-22 ±20:00 WIB (low jam itu 3583,9); high pasca-keputusan 3646,4 < SL 3684,6."
+          "profit_poin": 5000,
+          "catatan": "Catatan awal jurnal; entry di harga keputusan, bukan pending offset. Dinilai 2026-12-23 pagi dari data jam-jaman GC=F: SELL @3634,6, TP 3584,6 kena 2026-12-22 ±20:00 WIB (low jam itu 3583,9); high pasca-keputusan 3646,4 < SL 3684,6."
         },
         {
           "tanggal": "2026-12-21",
@@ -54,8 +54,8 @@
           "tp": 3627.9,
           "sl": 3727.9,
           "status": "TP",
-          "profit_poin": 100,
-          "catatan": "Seed dari jurnal lama Traders Family; entry di harga keputusan, bukan pending offset. Dinilai 2026-12-23 pagi dari data jam-jaman GC=F: SELL @3677,9, TP 3627,9 kena 2026-12-22 ±07:00 WIB (low jam itu 3627,8); high pasca-keputusan 3708,0 < SL 3727,9."
+          "profit_poin": 5000,
+          "catatan": "Catatan awal jurnal; entry di harga keputusan, bukan pending offset. Dinilai 2026-12-23 pagi dari data jam-jaman GC=F: SELL @3677,9, TP 3627,9 kena 2026-12-22 ±07:00 WIB (low jam itu 3627,8); high pasca-keputusan 3708,0 < SL 3727,9."
         },
         {
           "tanggal": "2026-12-18",
@@ -65,8 +65,8 @@
           "tp": 3664.2,
           "sl": 3764.2,
           "status": "TP",
-          "profit_poin": 100,
-          "catatan": "Seed dari jurnal lama Traders Family; entry di harga keputusan, bukan pending offset. Dinilai 2026-12-21 pagi dari data jam-jaman GC=F: SELL @3714,2, TP 3664,2 kena 2026-12-18 ±17:00 WIB (low jam itu 3661,0, lanjut 3644,2); high pasca-keputusan 3731,8 < SL 3764,2."
+          "profit_poin": 5000,
+          "catatan": "Catatan awal jurnal; entry di harga keputusan, bukan pending offset. Dinilai 2026-12-21 pagi dari data jam-jaman GC=F: SELL @3714,2, TP 3664,2 kena 2026-12-18 ±17:00 WIB (low jam itu 3661,0, lanjut 3644,2); high pasca-keputusan 3731,8 < SL 3764,2."
         },
         {
           "tanggal": "2026-12-17",
@@ -76,8 +76,8 @@
           "tp": 3626.5,
           "sl": 3726.5,
           "status": "SL",
-          "profit_poin": -100,
-          "catatan": "Seed dari jurnal lama Traders Family; entry di harga keputusan, bukan pending offset. Dinilai 2026-12-18 pagi dari data jam-jaman GC=F: SELL @3676,5, low pasca-keputusan 3671,0 (TP 3626,5 tidak kena), SL 3726,5 tembus 2026-12-18 ±00:00 WIB (high jam itu 3730,7)."
+          "profit_poin": -5000,
+          "catatan": "Catatan awal jurnal; entry di harga keputusan, bukan pending offset. Dinilai 2026-12-18 pagi dari data jam-jaman GC=F: SELL @3676,5, low pasca-keputusan 3671,0 (TP 3626,5 tidak kena), SL 3726,5 tembus 2026-12-18 ±00:00 WIB (high jam itu 3730,7)."
         },
         {
           "tanggal": "2026-12-16",
@@ -87,8 +87,8 @@
           "tp": 3674.9,
           "sl": 3774.9,
           "status": "TP",
-          "profit_poin": 100,
-          "catatan": "Seed dari jurnal lama Traders Family; entry di harga keputusan, bukan pending offset. Dinilai 2026-12-17 pagi dari data jam-jaman GC=F: SELL @3724,9, TP 3674,9 kena 2026-12-16 ±16:00 WIB (low hari itu 3632,7); high sejak keputusan 3715,3 < SL 3774,9."
+          "profit_poin": 5000,
+          "catatan": "Catatan awal jurnal; entry di harga keputusan, bukan pending offset. Dinilai 2026-12-17 pagi dari data jam-jaman GC=F: SELL @3724,9, TP 3674,9 kena 2026-12-16 ±16:00 WIB (low hari itu 3632,7); high sejak keputusan 3715,3 < SL 3774,9."
         },
         {
           "tanggal": "2026-12-15",
@@ -98,8 +98,8 @@
           "tp": 3636.5,
           "sl": 3736.5,
           "status": "SL",
-          "profit_poin": -100,
-          "catatan": "Seed dari jurnal lama Traders Family; entry di harga keputusan, bukan pending offset. Hasil aktual aplikasi TF dari screenshot Pradana 2026-12-16 04:38 WIB; keputusan pagi 2026-12-15 SELL probabilitas 53%."
+          "profit_poin": -5000,
+          "catatan": "Catatan awal jurnal; entry di harga keputusan, bukan pending offset. Hasil aktual dari screenshot Pradana 2026-12-16 04:38 WIB; keputusan pagi 2026-12-15 SELL probabilitas 53%."
         },
         {
           "tanggal": "2026-12-14",
@@ -109,11 +109,12 @@
           "tp": 3665.0,
           "sl": 3765.0,
           "status": "TP",
-          "profit_poin": 100,
-          "catatan": "Seed dari jurnal lama Traders Family; entry di harga keputusan, bukan pending offset. Dinilai 2026-12-17 pagi dari data jam-jaman GC=F: SELL @3715, TP 3665 kena 2026-12-16 ±20:00 WIB; high pasca-keputusan 3748,2 < SL 3765."
+          "profit_poin": 5000,
+          "catatan": "Catatan awal jurnal; entry di harga keputusan, bukan pending offset. Dinilai 2026-12-17 pagi dari data jam-jaman GC=F: SELL @3715, TP 3665 kena 2026-12-16 ±20:00 WIB; high pasca-keputusan 3748,2 < SL 3765."
         }
       ],
-      "profit_total_poin": 300
+      "profit_total_poin": 15000,
+      "point_per_pip": null
     },
     {
       "pair": "EURUSD",
@@ -133,7 +134,7 @@
         "entry": 1.06843,
         "tp": 1.06343,
         "sl": 1.07343,
-        "alasan": "Tren turun: EMA20 1.08202 < EMA50 1.09858; harga close terakhir 1.07066 di bawah EMA20; RSI14 34.2. Probabilitas historis kondisi mirip 55.1% (n=78: 43 TP, 35 SL), di atas 50%, jadi SELL pending 200 poin di bawah open, TP/SL 500 poin dari entry."
+        "alasan": "Tren turun: EMA20 1.08202 < EMA50 1.09858; harga close terakhir 1.07066 di bawah EMA20; RSI14 34.2. Probabilitas historis kondisi mirip 55.1% (n=78: 43 TP, 35 SL), di atas 50%, jadi SELL pending 200 point (20 pips) di bawah open, TP/SL 500 point (50 pips) dari entry."
       },
       "jurnal": [
         {
@@ -145,10 +146,11 @@
           "sl": 1.07343,
           "status": "menunggu_entry",
           "profit_poin": 0,
-          "catatan": "Pending entry searah sinyal, 200 poin dari open; TP/SL 500 poin dari entry."
+          "catatan": "Pending entry searah sinyal, 200 point (20 pips) dari open; TP/SL 500 point (50 pips) dari entry."
         }
       ],
-      "profit_total_poin": 0
+      "profit_total_poin": 0,
+      "point_per_pip": 10
     },
     {
       "pair": "GBPUSD",
@@ -183,7 +185,8 @@
           "catatan": "NO TRADE: Tren turun: EMA20 1.29417 < EMA50 1.31000; harga close terakhir 1.27781 di bawah EMA20; RSI14 27.1. Probabilitas historis kondisi mirip 46.3% (n=82: 38 TP, 44 SL), tidak di atas 50%, jadi NO TRADE (arah tren SELL tidak diambil)."
         }
       ],
-      "profit_total_poin": 0
+      "profit_total_poin": 0,
+      "point_per_pip": 10
     },
     {
       "pair": "USDJPY",
@@ -218,7 +221,8 @@
           "catatan": "NO TRADE: Tren naik: EMA20 160.897 > EMA50 159.831; harga close terakhir 161.692 di atas EMA20; RSI14 64.0. Probabilitas historis kondisi mirip 49.3% (n=134: 66 TP, 68 SL), tidak di atas 50%, jadi NO TRADE (arah tren BUY tidak diambil)."
         }
       ],
-      "profit_total_poin": 0
+      "profit_total_poin": 0,
+      "point_per_pip": 10
     },
     {
       "pair": "AUDUSD",
@@ -238,7 +242,7 @@
         "entry": 0.64832,
         "tp": 0.64332,
         "sl": 0.65332,
-        "alasan": "Tren turun: EMA20 0.65552 < EMA50 0.67101; harga close terakhir 0.64937 di bawah EMA20; RSI14 37.0. Probabilitas historis kondisi mirip 51.1% (n=45: 23 TP, 22 SL), di atas 50%, jadi SELL pending 200 poin di bawah open, TP/SL 500 poin dari entry."
+        "alasan": "Tren turun: EMA20 0.65552 < EMA50 0.67101; harga close terakhir 0.64937 di bawah EMA20; RSI14 37.0. Probabilitas historis kondisi mirip 51.1% (n=45: 23 TP, 22 SL), di atas 50%, jadi SELL pending 200 point (20 pips) di bawah open, TP/SL 500 point (50 pips) dari entry."
       },
       "jurnal": [
         {
@@ -250,10 +254,11 @@
           "sl": 0.65332,
           "status": "menunggu_entry",
           "profit_poin": 0,
-          "catatan": "Pending entry searah sinyal, 200 poin dari open; TP/SL 500 poin dari entry."
+          "catatan": "Pending entry searah sinyal, 200 point (20 pips) dari open; TP/SL 500 point (50 pips) dari entry."
         }
       ],
-      "profit_total_poin": 0
+      "profit_total_poin": 0,
+      "point_per_pip": 10
     },
     {
       "pair": "USDCAD",
@@ -288,7 +293,8 @@
           "catatan": "NO TRADE: Tren naik: EMA20 1.43396 > EMA50 1.42455; harga close terakhir 1.43640 di atas EMA20; RSI14 55.4. Probabilitas historis kondisi mirip 46.9% (n=81: 38 TP, 43 SL), tidak di atas 50%, jadi NO TRADE (arah tren BUY tidak diambil)."
         }
       ],
-      "profit_total_poin": 0
+      "profit_total_poin": 0,
+      "point_per_pip": 10
     },
     {
       "pair": "USDCHF",
@@ -308,7 +314,7 @@
         "entry": 0.86641,
         "tp": 0.87141,
         "sl": 0.86141,
-        "alasan": "Tren naik: EMA20 0.85653 > EMA50 0.84342; harga close terakhir 0.86571 di atas EMA20; RSI14 65.1. Probabilitas historis kondisi mirip 57.6% (n=66: 38 TP, 28 SL), di atas 50%, jadi BUY pending 200 poin di atas open, TP/SL 500 poin dari entry."
+        "alasan": "Tren naik: EMA20 0.85653 > EMA50 0.84342; harga close terakhir 0.86571 di atas EMA20; RSI14 65.1. Probabilitas historis kondisi mirip 57.6% (n=66: 38 TP, 28 SL), di atas 50%, jadi BUY pending 200 point (20 pips) di atas open, TP/SL 500 point (50 pips) dari entry."
       },
       "jurnal": [
         {
@@ -320,10 +326,11 @@
           "sl": 0.86141,
           "status": "menunggu_entry",
           "profit_poin": 0,
-          "catatan": "Pending entry searah sinyal, 200 poin dari open; TP/SL 500 poin dari entry."
+          "catatan": "Pending entry searah sinyal, 200 point (20 pips) dari open; TP/SL 500 point (50 pips) dari entry."
         }
       ],
-      "profit_total_poin": 0
+      "profit_total_poin": 0,
+      "point_per_pip": 10
     },
     {
       "pair": "NZDUSD",
@@ -343,7 +350,7 @@
         "entry": 0.53674,
         "tp": 0.53174,
         "sl": 0.54174,
-        "alasan": "Tren turun: EMA20 0.54034 < EMA50 0.54974; harga close terakhir 0.53727 di bawah EMA20; RSI14 41.7. Probabilitas historis kondisi mirip 59.1% (n=66: 39 TP, 27 SL), di atas 50%, jadi SELL pending 200 poin di bawah open, TP/SL 500 poin dari entry."
+        "alasan": "Tren turun: EMA20 0.54034 < EMA50 0.54974; harga close terakhir 0.53727 di bawah EMA20; RSI14 41.7. Probabilitas historis kondisi mirip 59.1% (n=66: 39 TP, 27 SL), di atas 50%, jadi SELL pending 200 point (20 pips) di bawah open, TP/SL 500 point (50 pips) dari entry."
       },
       "jurnal": [
         {
@@ -355,10 +362,11 @@
           "sl": 0.54174,
           "status": "menunggu_entry",
           "profit_poin": 0,
-          "catatan": "Pending entry searah sinyal, 200 poin dari open; TP/SL 500 poin dari entry."
+          "catatan": "Pending entry searah sinyal, 200 point (20 pips) dari open; TP/SL 500 point (50 pips) dari entry."
         }
       ],
-      "profit_total_poin": 0
+      "profit_total_poin": 0,
+      "point_per_pip": 10
     },
     {
       "pair": "BTCUSD",
@@ -393,7 +401,8 @@
           "catatan": "NO TRADE: Tren turun: EMA20 48623 < EMA50 56922; harga close terakhir 44984 di bawah EMA20; RSI14 33.9. Probabilitas historis kondisi mirip 35.6% (n=104: 37 TP, 67 SL), tidak di atas 50%, jadi NO TRADE (arah tren SELL tidak diambil)."
         }
       ],
-      "profit_total_poin": 0
+      "profit_total_poin": 0,
+      "point_per_pip": null
     }
   ]
 }

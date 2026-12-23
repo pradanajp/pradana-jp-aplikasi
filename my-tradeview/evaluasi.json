@@ -1,5 +1,5 @@
 {
-  "generated_at_wib": "2026-12-23 09:42 WIB",
+  "generated_at_wib": "2026-12-23 10:11 WIB",
   "strategi_aktif": {
     "versi": "v1",
     "nama": "EMA20/50 + probabilitas historis kondisi mirip",
@@ -32,8 +32,8 @@
         "winrate_pct": null
       },
       "per_pair": [],
-      "catatan": "Belum ada entri jurnal pada periode ini. Sampel jurnal periode ini masih kecil (0 trade selesai); angka winrate/profit belum kokoh untuk menyimpulkan strategi. Profit XAUUSD periode ini +0 poin; tidak ada usulan pembalikan.",
-      "keputusan_strategi": "Tetap v1 (EMA20/50 + probabilitas historis kondisi mirip): kandidat terbaik EMA50/100 winrate 53.2% (n=1000, profit +6400 poin) vs aktif EMA20/50 winrate 51.1% (n=1137, profit +2500 poin); selisih winrate +2.1 poin persen (syarat >= +5), profit kandidat lebih tinggi (syarat lebih tinggi), n kandidat 1000 (syarat >= 200). Syarat ganti tidak terpenuhi semua, strategi tidak diubah. Varian arah dibalik hanya bahan usulan, bukan kandidat otomatis.",
+      "catatan": "Belum ada entri jurnal pada periode ini. Sampel jurnal periode ini masih kecil (0 trade selesai); angka winrate/profit belum kokoh untuk menyimpulkan strategi. Profit XAUUSD periode ini +0 point; tidak ada usulan pembalikan.",
+      "keputusan_strategi": "Tetap v1 (EMA20/50 + probabilitas historis kondisi mirip): kandidat terbaik EMA50/100 winrate 53.2% (n=1000, profit +239000 point) vs aktif EMA20/50 winrate 51.1% (n=1137, profit +273500 point); selisih winrate +2.1 poin persen (syarat >= +5), profit kandidat tidak lebih tinggi (syarat lebih tinggi), n kandidat 1000 (syarat >= 200). Syarat ganti tidak terpenuhi semua, strategi tidak diubah. Varian arah dibalik hanya bahan usulan, bukan kandidat otomatis.",
       "usulan_dibalik_xauusd": false
     },
     {
@@ -45,7 +45,7 @@
         "tp": 5,
         "sl": 2,
         "no_trade": 4,
-        "profit_poin": 300,
+        "profit_poin": 15000,
         "winrate_pct": 71.4
       },
       "per_pair": [
@@ -53,7 +53,7 @@
           "pair": "XAUUSD",
           "tp": 5,
           "sl": 2,
-          "profit_poin": 300,
+          "profit_poin": 15000,
           "no_trade": 0
         },
         {
@@ -113,8 +113,8 @@
           "no_trade": 1
         }
       ],
-      "catatan": "Sampel jurnal periode ini masih kecil (7 trade selesai); angka winrate/profit belum kokoh untuk menyimpulkan strategi. Entri belum selesai/tidak tertentukan: menunggu_entry 4, terbuka 1 (tidak dihitung profit). Profit XAUUSD periode ini +300 poin; tidak ada usulan pembalikan.",
-      "keputusan_strategi": "Tetap v1 (EMA20/50 + probabilitas historis kondisi mirip): kandidat terbaik EMA50/100 winrate 53.2% (n=1000, profit +6400 poin) vs aktif EMA20/50 winrate 51.1% (n=1137, profit +2500 poin); selisih winrate +2.1 poin persen (syarat >= +5), profit kandidat lebih tinggi (syarat lebih tinggi), n kandidat 1000 (syarat >= 200). Syarat ganti tidak terpenuhi semua, strategi tidak diubah. Varian arah dibalik hanya bahan usulan, bukan kandidat otomatis.",
+      "catatan": "Sampel jurnal periode ini masih kecil (7 trade selesai); angka winrate/profit belum kokoh untuk menyimpulkan strategi. Entri belum selesai/tidak tertentukan: menunggu_entry 4, terbuka 1 (tidak dihitung profit). Profit XAUUSD periode ini +15000 point; tidak ada usulan pembalikan.",
+      "keputusan_strategi": "Tetap v1 (EMA20/50 + probabilitas historis kondisi mirip): kandidat terbaik EMA50/100 winrate 53.2% (n=1000, profit +239000 point) vs aktif EMA20/50 winrate 51.1% (n=1137, profit +273500 point); selisih winrate +2.1 poin persen (syarat >= +5), profit kandidat tidak lebih tinggi (syarat lebih tinggi), n kandidat 1000 (syarat >= 200). Syarat ganti tidak terpenuhi semua, strategi tidak diubah. Varian arah dibalik hanya bahan usulan, bukan kandidat otomatis.",
       "usulan_dibalik_xauusd": false
     },
     {
@@ -126,7 +126,7 @@
         "tp": 3,
         "sl": 2,
         "no_trade": 0,
-        "profit_poin": 100,
+        "profit_poin": 5000,
         "winrate_pct": 60.0
       },
       "per_pair": [
@@ -134,12 +134,12 @@
           "pair": "XAUUSD",
           "tp": 3,
           "sl": 2,
-          "profit_poin": 100,
+          "profit_poin": 5000,
           "no_trade": 0
         }
       ],
       "catatan": "Sampel jurnal periode ini masih kecil (5 trade selesai); angka winrate/profit belum kokoh untuk menyimpulkan strategi.",
-      "keputusan_strategi": "Tetap v1 (EMA20/50 + probabilitas historis kondisi mirip): kandidat terbaik EMA50/100 winrate 53.2% (n=1000, profit +6400 poin) vs aktif EMA20/50 winrate 51.1% (n=1137, profit +2500 poin); selisih winrate +2.1 poin persen (syarat >= +5), profit kandidat lebih tinggi (syarat lebih tinggi), n kandidat 1000 (syarat >= 200). Syarat ganti tidak terpenuhi semua, strategi tidak diubah. Varian arah dibalik hanya bahan usulan, bukan kandidat otomatis.",
+      "keputusan_strategi": "Tetap v1 (EMA20/50 + probabilitas historis kondisi mirip): kandidat terbaik EMA50/100 winrate 53.2% (n=1000, profit +239000 point) vs aktif EMA20/50 winrate 51.1% (n=1137, profit +273500 point); selisih winrate +2.1 poin persen (syarat >= +5), profit kandidat tidak lebih tinggi (syarat lebih tinggi), n kandidat 1000 (syarat >= 200). Syarat ganti tidak terpenuhi semua, strategi tidak diubah. Varian arah dibalik hanya bahan usulan, bukan kandidat otomatis.",
       "usulan_dibalik_xauusd": false
     },
     {
@@ -151,7 +151,7 @@
         "tp": 2,
         "sl": 0,
         "no_trade": 4,
-        "profit_poin": 200,
+        "profit_poin": 10000,
         "winrate_pct": 100.0
       },
       "per_pair": [
@@ -159,7 +159,7 @@
           "pair": "XAUUSD",
           "tp": 2,
           "sl": 0,
-          "profit_poin": 200,
+          "profit_poin": 10000,
           "no_trade": 0
         },
         {
@@ -220,13 +220,13 @@
         }
       ],
       "catatan": "Sampel jurnal periode ini masih kecil (2 trade selesai); angka winrate/profit belum kokoh untuk menyimpulkan strategi. Entri belum selesai/tidak tertentukan: menunggu_entry 4, terbuka 1 (tidak dihitung profit).",
-      "keputusan_strategi": "Tetap v1 (EMA20/50 + probabilitas historis kondisi mirip): kandidat terbaik EMA50/100 winrate 53.2% (n=1000, profit +6400 poin) vs aktif EMA20/50 winrate 51.1% (n=1137, profit +2500 poin); selisih winrate +2.1 poin persen (syarat >= +5), profit kandidat lebih tinggi (syarat lebih tinggi), n kandidat 1000 (syarat >= 200). Syarat ganti tidak terpenuhi semua, strategi tidak diubah. Varian arah dibalik hanya bahan usulan, bukan kandidat otomatis.",
+      "keputusan_strategi": "Tetap v1 (EMA20/50 + probabilitas historis kondisi mirip): kandidat terbaik EMA50/100 winrate 53.2% (n=1000, profit +239000 point) vs aktif EMA20/50 winrate 51.1% (n=1137, profit +273500 point); selisih winrate +2.1 poin persen (syarat >= +5), profit kandidat tidak lebih tinggi (syarat lebih tinggi), n kandidat 1000 (syarat >= 200). Syarat ganti tidak terpenuhi semua, strategi tidak diubah. Varian arah dibalik hanya bahan usulan, bukan kandidat otomatis.",
       "usulan_dibalik_xauusd": false
     }
   ],
   "backtest_terakhir": {
     "tanggal": "2026-12-23",
-    "metode": "Data harian Yahoo +-2 tahun semua pair; balapan persis update_sinyal.py (pending offset & TP/SL per pair, entry terpicu 1 hari, maks 10 hari bursa, ambigu/tidak terpicu/tidak selesai dikeluarkan, trade tumpang tindih antarhari). Angka utama memakai gerbang probabilitas kondisi mirip >50% walk-forward (hanya hasil yang sudah selesai sebelum hari sinyal); tanpa_gerbang = semua hari arah EMA diambil. Profit TP +100 / SL -100 poin jurnal.",
+    "metode": "Data harian Yahoo +-2 tahun semua pair; balapan persis update_sinyal.py (pending offset & TP/SL per pair, entry terpicu 1 hari, maks 10 hari bursa, ambigu/tidak terpicu/tidak selesai dikeluarkan, trade tumpang tindih antarhari). Angka utama memakai gerbang probabilitas kondisi mirip >50% walk-forward (hanya hasil yang sudah selesai sebelum hari sinyal); tanpa_gerbang = semua hari arah EMA diambil. Profit memakai point sebenarnya per pair: TP = +tp_sl_poin point, SL = -tp_sl_poin point (XAUUSD +/-5.000 point; forex +/-500 point = +/-50 pips), bukan konversi poin Traders Family.",
     "pair_gagal": [],
     "varian": [
       {
@@ -240,7 +240,7 @@
         "tp": 581,
         "sl": 556,
         "winrate_pct": 51.1,
-        "profit_poin": 2500,
+        "profit_poin": 273500,
         "per_pair": [
           {
             "pair": "XAUUSD",
@@ -248,7 +248,7 @@
             "tp": 210,
             "sl": 152,
             "winrate_pct": 58.0,
-            "profit_poin": 5800
+            "profit_poin": 290000
           },
           {
             "pair": "EURUSD",
@@ -256,7 +256,7 @@
             "tp": 59,
             "sl": 70,
             "winrate_pct": 45.7,
-            "profit_poin": -1100
+            "profit_poin": -5500
           },
           {
             "pair": "GBPUSD",
@@ -264,7 +264,7 @@
             "tp": 62,
             "sl": 74,
             "winrate_pct": 45.6,
-            "profit_poin": -1200
+            "profit_poin": -6000
           },
           {
             "pair": "USDJPY",
@@ -272,7 +272,7 @@
             "tp": 32,
             "sl": 50,
             "winrate_pct": 39.0,
-            "profit_poin": -1800
+            "profit_poin": -9000
           },
           {
             "pair": "AUDUSD",
@@ -280,7 +280,7 @@
             "tp": 29,
             "sl": 33,
             "winrate_pct": 46.8,
-            "profit_poin": -400
+            "profit_poin": -2000
           },
           {
             "pair": "USDCAD",
@@ -288,7 +288,7 @@
             "tp": 17,
             "sl": 38,
             "winrate_pct": 30.9,
-            "profit_poin": -2100
+            "profit_poin": -10500
           },
           {
             "pair": "USDCHF",
@@ -296,7 +296,7 @@
             "tp": 103,
             "sl": 73,
             "winrate_pct": 58.5,
-            "profit_poin": 3000
+            "profit_poin": 15000
           },
           {
             "pair": "NZDUSD",
@@ -304,7 +304,7 @@
             "tp": 69,
             "sl": 64,
             "winrate_pct": 51.9,
-            "profit_poin": 500
+            "profit_poin": 2500
           },
           {
             "pair": "BTCUSD",
@@ -312,7 +312,7 @@
             "tp": 0,
             "sl": 2,
             "winrate_pct": 0.0,
-            "profit_poin": -200
+            "profit_poin": -1000
           }
         ],
         "tanpa_gerbang": {
@@ -320,7 +320,7 @@
           "tp": 1198,
           "sl": 1181,
           "winrate_pct": 50.4,
-          "profit_poin": 1700
+          "profit_poin": 337000
         }
       },
       {
@@ -334,7 +334,7 @@
         "tp": 497,
         "sl": 483,
         "winrate_pct": 50.7,
-        "profit_poin": 1400,
+        "profit_poin": 209500,
         "per_pair": [
           {
             "pair": "XAUUSD",
@@ -342,7 +342,7 @@
             "tp": 188,
             "sl": 143,
             "winrate_pct": 56.8,
-            "profit_poin": 4500
+            "profit_poin": 225000
           },
           {
             "pair": "EURUSD",
@@ -350,7 +350,7 @@
             "tp": 62,
             "sl": 56,
             "winrate_pct": 52.5,
-            "profit_poin": 600
+            "profit_poin": 3000
           },
           {
             "pair": "GBPUSD",
@@ -358,7 +358,7 @@
             "tp": 89,
             "sl": 80,
             "winrate_pct": 52.7,
-            "profit_poin": 900
+            "profit_poin": 4500
           },
           {
             "pair": "USDJPY",
@@ -366,7 +366,7 @@
             "tp": 23,
             "sl": 32,
             "winrate_pct": 41.8,
-            "profit_poin": -900
+            "profit_poin": -4500
           },
           {
             "pair": "AUDUSD",
@@ -374,7 +374,7 @@
             "tp": 15,
             "sl": 34,
             "winrate_pct": 30.6,
-            "profit_poin": -1900
+            "profit_poin": -9500
           },
           {
             "pair": "USDCAD",
@@ -382,7 +382,7 @@
             "tp": 18,
             "sl": 33,
             "winrate_pct": 35.3,
-            "profit_poin": -1500
+            "profit_poin": -7500
           },
           {
             "pair": "USDCHF",
@@ -390,7 +390,7 @@
             "tp": 74,
             "sl": 63,
             "winrate_pct": 54.0,
-            "profit_poin": 1100
+            "profit_poin": 5500
           },
           {
             "pair": "NZDUSD",
@@ -398,7 +398,7 @@
             "tp": 25,
             "sl": 36,
             "winrate_pct": 41.0,
-            "profit_poin": -1100
+            "profit_poin": -5500
           },
           {
             "pair": "BTCUSD",
@@ -406,7 +406,7 @@
             "tp": 3,
             "sl": 6,
             "winrate_pct": 33.3,
-            "profit_poin": -300
+            "profit_poin": -1500
           }
         ],
         "tanpa_gerbang": {
@@ -414,7 +414,7 @@
           "tp": 1229,
           "sl": 1256,
           "winrate_pct": 49.5,
-          "profit_poin": -2700
+          "profit_poin": 319500
         }
       },
       {
@@ -428,7 +428,7 @@
         "tp": 532,
         "sl": 468,
         "winrate_pct": 53.2,
-        "profit_poin": 6400,
+        "profit_poin": 239000,
         "per_pair": [
           {
             "pair": "XAUUSD",
@@ -436,7 +436,7 @@
             "tp": 142,
             "sl": 96,
             "winrate_pct": 59.7,
-            "profit_poin": 4600
+            "profit_poin": 230000
           },
           {
             "pair": "EURUSD",
@@ -444,7 +444,7 @@
             "tp": 63,
             "sl": 47,
             "winrate_pct": 57.3,
-            "profit_poin": 1600
+            "profit_poin": 8000
           },
           {
             "pair": "GBPUSD",
@@ -452,7 +452,7 @@
             "tp": 30,
             "sl": 32,
             "winrate_pct": 48.4,
-            "profit_poin": -200
+            "profit_poin": -1000
           },
           {
             "pair": "USDJPY",
@@ -460,7 +460,7 @@
             "tp": 20,
             "sl": 34,
             "winrate_pct": 37.0,
-            "profit_poin": -1400
+            "profit_poin": -7000
           },
           {
             "pair": "AUDUSD",
@@ -468,7 +468,7 @@
             "tp": 87,
             "sl": 83,
             "winrate_pct": 51.2,
-            "profit_poin": 400
+            "profit_poin": 2000
           },
           {
             "pair": "USDCAD",
@@ -476,7 +476,7 @@
             "tp": 24,
             "sl": 36,
             "winrate_pct": 40.0,
-            "profit_poin": -1200
+            "profit_poin": -6000
           },
           {
             "pair": "USDCHF",
@@ -484,7 +484,7 @@
             "tp": 104,
             "sl": 76,
             "winrate_pct": 57.8,
-            "profit_poin": 2800
+            "profit_poin": 14000
           },
           {
             "pair": "NZDUSD",
@@ -492,7 +492,7 @@
             "tp": 48,
             "sl": 43,
             "winrate_pct": 52.7,
-            "profit_poin": 500
+            "profit_poin": 2500
           },
           {
             "pair": "BTCUSD",
@@ -500,7 +500,7 @@
             "tp": 14,
             "sl": 21,
             "winrate_pct": 40.0,
-            "profit_poin": -700
+            "profit_poin": -3500
           }
         ],
         "tanpa_gerbang": {
@@ -508,7 +508,7 @@
           "tp": 1036,
           "sl": 1025,
           "winrate_pct": 50.3,
-          "profit_poin": 1100
+          "profit_poin": 280000
         }
       },
       {
@@ -522,7 +522,7 @@
         "tp": 236,
         "sl": 247,
         "winrate_pct": 48.9,
-        "profit_poin": -1100,
+        "profit_poin": -46000,
         "per_pair": [
           {
             "pair": "XAUUSD",
@@ -530,7 +530,7 @@
             "tp": 9,
             "sl": 18,
             "winrate_pct": 33.3,
-            "profit_poin": -900
+            "profit_poin": -45000
           },
           {
             "pair": "EURUSD",
@@ -538,7 +538,7 @@
             "tp": 39,
             "sl": 35,
             "winrate_pct": 52.7,
-            "profit_poin": 400
+            "profit_poin": 2000
           },
           {
             "pair": "GBPUSD",
@@ -546,7 +546,7 @@
             "tp": 9,
             "sl": 14,
             "winrate_pct": 39.1,
-            "profit_poin": -500
+            "profit_poin": -2500
           },
           {
             "pair": "USDJPY",
@@ -554,7 +554,7 @@
             "tp": 7,
             "sl": 11,
             "winrate_pct": 38.9,
-            "profit_poin": -400
+            "profit_poin": -2000
           },
           {
             "pair": "AUDUSD",
@@ -562,7 +562,7 @@
             "tp": 41,
             "sl": 44,
             "winrate_pct": 48.2,
-            "profit_poin": -300
+            "profit_poin": -1500
           },
           {
             "pair": "USDCAD",
@@ -570,7 +570,7 @@
             "tp": 36,
             "sl": 15,
             "winrate_pct": 70.6,
-            "profit_poin": 2100
+            "profit_poin": 10500
           },
           {
             "pair": "USDCHF",
@@ -586,7 +586,7 @@
             "tp": 32,
             "sl": 40,
             "winrate_pct": 44.4,
-            "profit_poin": -800
+            "profit_poin": -4000
           },
           {
             "pair": "BTCUSD",
@@ -594,7 +594,7 @@
             "tp": 9,
             "sl": 16,
             "winrate_pct": 36.0,
-            "profit_poin": -700
+            "profit_poin": -3500
           }
         ],
         "tanpa_gerbang": {
@@ -602,7 +602,7 @@
           "tp": 1108,
           "sl": 1282,
           "winrate_pct": 46.4,
-          "profit_poin": -17400
+          "profit_poin": -393000
         }
       }
     ]
