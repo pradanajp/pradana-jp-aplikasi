@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>My TradeView by Pradana JP</title>
 <meta name="description" content="Dashboard sinyal probabilitas & jurnal trading My TradeView by Pradana JP. Bukan janji profit — DYOR.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<meta property="og:title" content="My TradeView by Pradana JP">
+<meta property="og:description" content="Dashboard sinyal probabilitas & jurnal trading. Bukan janji profit — DYOR.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://pradanajp.github.io/pradana-jp-aplikasi/my-tradeview/logo.png">
 <style>
   :root{
     --bg:#070b14; --bg2:#0b1120; --panel:#0e1628; --panel2:#111c33;
@@ -42,13 +48,13 @@
     display:flex;align-items:center;gap:14px;flex-wrap:wrap;
   }
   .brand{display:flex;align-items:center;gap:12px;min-width:0}
-  .logo{
-    width:42px;height:42px;border-radius:11px;flex:0 0 auto;
-    background:linear-gradient(145deg,#0e2a3a,#0b1b33);
-    border:1px solid rgba(34,211,238,.45);
-    display:flex;align-items:center;justify-content:center;
+  .logo-wrap{
+    background:#fff;border-radius:12px;padding:4px 10px;flex:0 0 auto;
+    display:flex;align-items:center;
     box-shadow:0 0 18px rgba(34,211,238,.25);
   }
+  .logo-img{height:54px;width:auto;display:block}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .brand h1{font-size:19px;font-weight:800;letter-spacing:.2px;white-space:nowrap}
   .brand h1 .accent{color:var(--cyan)}
   .brand .by{font-size:12px;color:var(--muted);white-space:nowrap}
@@ -393,16 +399,10 @@
 <header>
   <div class="header-in">
     <div class="brand">
-      <div class="logo" aria-hidden="true">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
-          <polyline points="2,19 7,12 11,15 16,7 22,3" stroke="#22d3ee" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-          <polyline points="16,3 22,3 22,9" stroke="#16c784" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
+      <div class="logo-wrap">
+        <img class="logo-img" src="logo.png" alt="My TradeView by Pradana JP">
       </div>
-      <div>
-        <h1>My <span class="accent">TradeView</span></h1>
-        <div class="by">by Pradana JP &middot; sinyal probabilitas &amp; jurnal</div>
-      </div>
+      <h1 class="sr-only">My TradeView by Pradana JP</h1>
     </div>
     <div class="header-right">
       <span class="live-badge"><span class="live-dot"></span>CHART LIVE</span>
