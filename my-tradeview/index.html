@@ -95,6 +95,35 @@
 
   main{max-width:1560px;margin:0 auto;padding:16px 18px 8px}
 
+  /* ---------- Gerbang aktivasi ---------- */
+  #layar_kunci{display:none}
+  body.terkunci #layar_kunci{display:block}
+  body.terkunci .summary-total,
+  body.terkunci .panel,
+  body.terkunci [data-history-wrap="backtest_summary"]{display:none}
+  body.terkunci .layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"chart"}
+  .kunci-card{padding:26px 22px;margin-bottom:16px;text-align:center}
+  .kunci-ikon{font-size:34px;line-height:1}
+  .kunci-card h2{font-size:20px;font-weight:900;margin:10px 0 6px}
+  .kunci-card p{color:var(--muted);font-size:14px;max-width:560px;margin:0 auto 8px}
+  .kunci-langkah{color:var(--muted);font-size:13.5px;max-width:560px;margin:10px auto;text-align:left}
+  .kunci-form{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+  .kunci-input{
+    background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:10px;
+    color:var(--text);font-size:16px;font-weight:800;letter-spacing:2px;text-transform:uppercase;
+    padding:11px 14px;width:min(280px,100%);text-align:center;font-family:inherit;
+  }
+  .kunci-input:focus{outline:2px solid var(--cyan);outline-offset:1px}
+  .kunci-btn{
+    background:var(--cyan);color:#04222b;border:0;border-radius:10px;
+    font-size:14.5px;font-weight:900;padding:11px 20px;
+  }
+  .kunci-btn:disabled{opacity:.5;cursor:not-allowed}
+  .kunci-pesan{min-height:20px;font-size:13.5px;font-weight:700;margin-top:12px;color:var(--amber)}
+  .kunci-pesan.gagal{color:#fda4af}
+  .kunci-pesan.berhasil{color:var(--green)}
+  .kunci-beli{margin-top:14px;font-size:13.5px;color:var(--muted)}
+
   /* ---------- Pair selector ---------- */
   .pair-bar{
     display:flex;gap:9px;overflow-x:auto;padding:4px 2px 12px;
@@ -446,7 +475,7 @@
   }
 </style>
 </head>
-<body>
+<body class="terkunci">
 
 <header>
   <div class="header-in">
@@ -484,6 +513,28 @@
 <main>
   <nav id="pair_bar" class="pair-bar" aria-label="Pilihan pair"></nav>
 
+  <section id="layar_kunci" class="card kunci-card" aria-label="Aktivasi My TradeView">
+    <div class="kunci-ikon" aria-hidden="true">🔒</div>
+    <h2>Sinyal &amp; Jurnal Terkunci</h2>
+    <p>Chart dan hitung mundur sinyal bisa dilihat semua orang. Sinyal probabilitas,
+       jurnal, profit, dan history backtest hanya untuk pemilik kode akses.</p>
+    <ol class="kunci-langkah">
+      <li>Login dengan akun Google (tombol di kanan atas) — pakai email yang sama dengan email pembelian.</li>
+      <li>Masukkan kode akses <b>XXXX-XXXX-XXXX</b> dari email pembelianmu di bawah ini.</li>
+      <li>Satu kode berlaku untuk <b>dua perangkat</b>.</li>
+    </ol>
+    <form class="kunci-form" id="form_kunci">
+      <input class="kunci-input" id="input_kode" type="text" inputmode="text" autocomplete="off"
+             autocapitalize="characters" spellcheck="false" maxlength="14"
+             placeholder="XXXX-XXXX-XXXX" aria-label="Kode akses">
+      <button class="kunci-btn" id="btn_aktivasi" type="submit">Buka Akses</button>
+    </form>
+    <div class="kunci-pesan" id="kunci_pesan" role="status"></div>
+    <p class="kunci-beli">Belum punya kode akses?
+      <a href="https://lynk.id/tokopradana" target="_blank" rel="noopener">Beli di toko Pradana JP di Lynk.id</a>,
+      kode akses dikirim ke email pembelianmu.</p>
+  </section>
+
   <div id="data_alert" class="alert" role="alert"></div>
 
   <div class="layout">
@@ -507,9 +558,9 @@
   <section class="card summary summary-total" data-history-wrap="total_profit" aria-label="Ringkasan profit semua pair">
     <div class="summary-head">
       <h2>Total Profit Jurnal Berjalan <span class="sub">(semua pair, satuan point; bukan backtest 2016–2026)</span></h2>
-      <button type="button" class="toggle-btn" data-toggle-section="total_profit" data-toggle-label="Total Profit Jurnal Berjalan" aria-expanded="true" aria-label="Sembunyikan Total Profit Jurnal Berjalan">Sembunyikan</button>
+      <button type="button" class="toggle-btn" data-toggle-section="total_profit" data-toggle-label="Total Profit Jurnal Berjalan" aria-expanded="false" aria-label="Tampilkan Total Profit Jurnal Berjalan">Tampilkan</button>
     </div>
-    <div class="collapsible-body" data-section-body="total_profit">
+    <div class="collapsible-body" data-section-body="total_profit" hidden>
     <div class="sum-grid">
       <div class="sum-col" id="sum_current_week"></div>
       <div class="sum-col" id="sum_weekly"></div>
@@ -538,9 +589,9 @@
   <section class="card summary" data-history-wrap="backtest_summary" aria-label="Ringkasan backtest strategi 2016 sampai 2026">
     <div class="summary-head">
       <h2>History Backtest Strategi 2016–2026 <span class="sub">(bukan trading sungguhan)</span></h2>
-      <button type="button" class="toggle-btn" data-toggle-section="backtest_summary" data-toggle-label="History Backtest Strategi 2016–2026" aria-expanded="true" aria-label="Sembunyikan History Backtest Strategi 2016–2026">Sembunyikan</button>
+      <button type="button" class="toggle-btn" data-toggle-section="backtest_summary" data-toggle-label="History Backtest Strategi 2016–2026" aria-expanded="false" aria-label="Tampilkan History Backtest Strategi 2016–2026">Tampilkan</button>
     </div>
-    <div class="collapsible-body" data-section-body="backtest_summary">
+    <div class="collapsible-body" data-section-body="backtest_summary" hidden>
       <div id="backtest_summary_content"><div class="empty">Memuat history backtest…</div></div>
     </div>
   </section>
@@ -560,7 +611,7 @@
     <span class="fm">Tanggal sinyal: <b id="ft_tanggal_sinyal">—</b></span>
     <span class="fm" id="ft_catatan_wrap" style="display:none">Catatan data: <b id="ft_catatan"></b></span>
   </div>
-  <div class="footer-brand"><b>My TradeView by Pradana JP</b> &middot; Chart oleh TradingView &middot; Mode tamu: semua konten bisa dilihat tanpa login.</div>
+  <div class="footer-brand"><b>My TradeView by Pradana JP</b> &middot; Chart oleh TradingView &middot; Sinyal &amp; jurnal hanya untuk pemilik kode akses.</div>
 </footer>
 
 <script src="https://s3.tradingview.com/tv.js"></script>
@@ -571,9 +622,13 @@
    My TradeView by Pradana JP
    Login Google aktif (Google Cloud Console > OAuth 2.0 Client ID,
    tipe Web; origin https://pradanajp.github.io).
-   Mode tamu tetap bisa melihat semua konten tanpa login.
+   Gerbang aktivasi: sinyal/jurnal/profit/backtest terkunci sampai
+   login Google + kode akses terverifikasi server (produk my-tradeview).
+   Chart + countdown tetap etalase. Akun pemilik bebas akses.
    ============================================================ */
 const GOOGLE_CLIENT_ID = "100110628477-6b0c8q0ebk0ir374d31d52lpa9dakt5b.apps.googleusercontent.com";
+const API_AKTIVASI = "https://pos-minimarket-api.pradanajob.workers.dev/aktivasi";
+const EMAIL_PEMILIK = "pradanajob@gmail.com"; // akun Pradana: bebas akses tanpa kode
 
 const FALLBACK_PAIRS = [
   { pair:"XAUUSD", nama:"Emas / Dolar AS", tv_symbol:"OANDA:XAUUSD", status_pair:"aktif", label_status:"Aktif · entry pagi", dapat_diklik:true },
@@ -688,7 +743,10 @@ function esc(s){
 }
 /* ---------------- hide / view data history ----------------
    Setiap bagian history punya tombol Sembunyikan/Tampilkan.
-   Pilihan pengunjung diingat di localStorage perangkat ini. */
+   Default semua TERTUTUP (hide); pengunjung tinggal tap Tampilkan.
+   Pilihan pengunjung diingat di localStorage perangkat ini:
+   nilai false = pernah ditampilkan secara eksplisit (tetap terbuka),
+   nilai true / belum ada pilihan = tertutup. */
 const HISTORY_HIDDEN = (function(){
   try{
     const raw = localStorage.getItem("mtv_history_hidden_v1");
@@ -696,7 +754,7 @@ const HISTORY_HIDDEN = (function(){
     return (obj && typeof obj === "object" && !Array.isArray(obj)) ? obj : {};
   }catch(e){ return {}; }
 })();
-function historyHidden(key){ return HISTORY_HIDDEN[key] === true; }
+function historyHidden(key){ return HISTORY_HIDDEN[key] !== false; }
 function simpanHistoryHidden(){
   try{ localStorage.setItem("mtv_history_hidden_v1", JSON.stringify(HISTORY_HIDDEN)); }catch(e){}
 }
@@ -744,7 +802,7 @@ document.addEventListener("click", function(ev){
   if(!btn) return;
   const key = btn.getAttribute("data-toggle-section");
   if(!key) return;
-  if(historyHidden(key)) delete HISTORY_HIDDEN[key]; else HISTORY_HIDDEN[key] = true;
+  HISTORY_HIDDEN[key] = historyHidden(key) ? false : true;
   simpanHistoryHidden();
   syncHistoryToggles();
 });
@@ -921,14 +979,15 @@ function renderPairBar(){
     const ai = arahInfo(p.sinyal && p.sinyal.arah);
     const aktif = state.selected && p.pair === state.selected.pair;
     const dirLabel = soon ? "SOON"
+      : !aksesTerbuka ? "🔒 Terkunci"
       : ai.label + (p.sinyal && isNum(p.sinyal.probabilitas_pct) ? " · " + fmtPct(p.sinyal.probabilitas_pct) : "");
     const sesi = soon ? null : sesiPair(p);
     return '<button type="button" class="pair-chip' + (aktif ? " active" : "") + (soon ? " soon" : "")
       + '" data-pair="' + esc(p.pair) + '" aria-pressed="' + aktif + '"'
       + (soon ? ' disabled aria-disabled="true" title="Soon — belum aktif, strategi sedang dicari"' : "") + '>'
-      + '<span class="p-name"><span class="dir-dot ' + (soon ? "no" : ai.key) + '"></span>' + esc(p.pair) + '</span>'
+      + '<span class="p-name"><span class="dir-dot ' + (soon || !aksesTerbuka ? "no" : ai.key) + '"></span>' + esc(p.pair) + '</span>'
       + '<span class="p-sub">' + esc(p.nama || "") + '</span><br>'
-      + '<span class="p-dir ' + (soon ? "no" : ai.key) + '">' + dirLabel + '</span>'
+      + '<span class="p-dir ' + (soon || !aksesTerbuka ? "no" : ai.key) + '">' + dirLabel + '</span>'
       + (p.label_status && !soon ? '<br><span class="p-status">' + esc(p.label_status) + '</span>' : "")
       + (sesi ? '<br><span class="p-countdown" data-countdown-sesi="' + sesi
           + '" data-countdown-format="ringkas">Sinyal berikutnya dalam --:--:--</span>' : "")
@@ -947,8 +1006,7 @@ function pilihPair(kode){
   state.selected = p;
   renderPairBar();
   renderChart(p);
-  renderJurnal();
-  renderProfit();
+  if(aksesTerbuka){ renderJurnal(); renderProfit(); }
 }
 
 
@@ -1590,6 +1648,7 @@ function pakaiFallback(pesan){
   state.dataError = pesan;
   state.pairs = FALLBACK_PAIRS.map(function(p){
     return { pair:p.pair, nama:p.nama, tv_symbol:p.tv_symbol, desimal:2,
+             status_pair:p.status_pair, label_status:p.label_status, dapat_diklik:p.dapat_diklik,
              tp_sl_poin:null, harga_terakhir:null, sinyal:null, jurnal:[], profit_total_poin:0 };
   });
   state.selected = state.pairs[0];
@@ -1628,7 +1687,115 @@ function muatData(){
     });
 }
 
-/* ---------------- Login Google (opsional, tamu bebas lihat) ---------------- */
+/* ---------------- Gerbang aktivasi ----------------
+   Terkunci secara default. Terbuka bila: (a) login sebagai pemilik, atau
+   (b) login Google + kode akses terverifikasi server untuk email itu.
+   Kode tersimpan di perangkat ini dan diverifikasi ulang tiap kunjungan;
+   perangkat ketiga ditolak server (409). Data sinyal/jurnal/profit/
+   backtest baru dimuat setelah akses terbuka. */
+let aksesTerbuka = false;
+let dataSudahDimuat = false;
+function perangkatId(){
+  let id = null;
+  try{ id = localStorage.getItem("mtv_perangkat_id"); }catch(e){}
+  if(!id){
+    id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID()
+      : "mtv-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 12);
+    try{ localStorage.setItem("mtv_perangkat_id", id); }catch(e){}
+  }
+  return id;
+}
+function pesanKunci(teks, kelas){
+  const el = document.getElementById("kunci_pesan");
+  el.textContent = teks || "";
+  el.className = "kunci-pesan" + (kelas ? " " + kelas : "");
+}
+function bukaAkses(){
+  if(aksesTerbuka) return;
+  aksesTerbuka = true;
+  document.body.classList.remove("terkunci");
+  if(!dataSudahDimuat){
+    dataSudahDimuat = true;
+    muatData(); muatEvaluasi(); muatBacktest();
+  } else {
+    tampilkanSemua();
+  }
+}
+function kunciAkses(pesan){
+  aksesTerbuka = false;
+  document.body.classList.add("terkunci");
+  renderPairBar();
+  if(pesan) pesanKunci(pesan, "gagal");
+}
+async function verifikasiKode(email, kode){
+  const res = await fetch(API_AKTIVASI, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      produk: "my-tradeview", email: email, kode: kode,
+      perangkat_id: perangkatId(),
+      nama_perangkat: (navigator.platform || "browser") + " · My TradeView"
+    })
+  });
+  const data = await res.json().catch(function(){ return {}; });
+  return { status: res.status, data: data };
+}
+function evaluasiAkses(user){
+  const email = user && user.email ? String(user.email).toLowerCase() : "";
+  if(email && email === EMAIL_PEMILIK){ bukaAkses(); return; }
+  let tersimpan = null;
+  try{ tersimpan = JSON.parse(localStorage.getItem("mtv_aktivasi") || "null"); }catch(e){}
+  if(email && tersimpan && tersimpan.email === email && tersimpan.kode){
+    pesanKunci("Memeriksa kode akses tersimpan…");
+    verifikasiKode(email, tersimpan.kode).then(function(hasil){
+      if(hasil.status === 200){ pesanKunci(""); bukaAkses(); }
+      else {
+        try{ localStorage.removeItem("mtv_aktivasi"); }catch(e){}
+        kunciAkses(hasil.data.pesan || "Kode akses tersimpan tidak lagi sah. Masukkan kode aksesmu.");
+      }
+    }).catch(function(){
+      kunciAkses("Server aktivasi belum terjangkau. Coba muat ulang halaman ini.");
+    });
+    return;
+  }
+  kunciAkses(email ? "Kamu login sebagai " + email + ". Masukkan kode akses untuk email itu."
+                   : "Login Google dulu, lalu masukkan kode aksesmu.");
+}
+document.getElementById("form_kunci").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  const user = (function(){
+    try{ return JSON.parse(sessionStorage.getItem("mtv_user") || "null"); }catch(e){ return null; }
+  })();
+  const email = user && user.email ? String(user.email).toLowerCase() : "";
+  if(!email){
+    pesanKunci("Login Google dulu (tombol di kanan atas), pakai email pembelianmu.", "gagal");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    return;
+  }
+  const kode = document.getElementById("input_kode").value.toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if(kode.length !== 12){
+    pesanKunci("Kode akses harus 12 karakter, format XXXX-XXXX-XXXX.", "gagal");
+    return;
+  }
+  const btn = document.getElementById("btn_aktivasi");
+  btn.disabled = true;
+  pesanKunci("Memeriksa kode akses…");
+  verifikasiKode(email, kode).then(function(hasil){
+    btn.disabled = false;
+    if(hasil.status === 200){
+      try{ localStorage.setItem("mtv_aktivasi", JSON.stringify({ email: email, kode: kode })); }catch(e){}
+      pesanKunci("Aktivasi berhasil. Selamat datang!", "berhasil");
+      bukaAkses();
+    } else {
+      pesanKunci(hasil.data.pesan || "Kode akses tidak cocok untuk email " + email + ".", "gagal");
+    }
+  }).catch(function(){
+    btn.disabled = false;
+    pesanKunci("Server aktivasi belum terjangkau. Coba lagi sebentar.", "gagal");
+  });
+});
+
+/* ---------------- Login Google ---------------- */
 function decodeJwt(token){
   try{
     const part = token.split(".")[1].replace(/-/g,"+").replace(/_/g,"/");
@@ -1652,6 +1819,7 @@ function tampilkanUser(user){
     chip.style.display = "none";
     area.style.display = "";
   }
+  evaluasiAkses(user);
 }
 let gsiSedangDimuat = false;
 function initGoogleLogin(){
@@ -1727,10 +1895,16 @@ document.getElementById("btn_logout").addEventListener("click", function(){
 syncHistoryToggles();
 perbaruiCountdown();
 setInterval(perbaruiCountdown, 1000);
+/* Etalase terkunci: daftar pair bawaan + chart live, tanpa data sinyal. */
+state.pairs = FALLBACK_PAIRS.map(function(p){
+  return { pair:p.pair, nama:p.nama, tv_symbol:p.tv_symbol, desimal:2,
+           status_pair:p.status_pair, label_status:p.label_status, dapat_diklik:p.dapat_diklik,
+           tp_sl_poin:null, harga_terakhir:null, sinyal:null, jurnal:[], profit_total_poin:0 };
+});
+state.selected = state.pairs[0];
+renderPairBar();
+renderChart(state.selected);
 initGoogleLogin();
-muatData();
-muatEvaluasi();
-muatBacktest();
 </script>
 </body>
 </html>
