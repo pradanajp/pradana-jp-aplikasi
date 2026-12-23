@@ -143,12 +143,12 @@
   .alert.show{display:block}
 
   /* ---------- Layout: chart + panel ---------- */
-  .layout{display:grid;grid-template-columns:minmax(0,1fr) 392px;gap:16px;align-items:stretch}
+  .layout{display:grid;grid-template-columns:minmax(0,1fr) 392px;grid-template-areas:"chart panel" "summary summary";gap:16px;align-items:stretch}
   .card{
     background:linear-gradient(180deg,var(--panel2),var(--panel));
     border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);
   }
-  .chart-card{display:flex;flex-direction:column;overflow:hidden;min-height:560px}
+  .chart-card{grid-area:chart;display:flex;flex-direction:column;overflow:hidden;min-height:560px}
   .chart-head{
     display:flex;align-items:center;gap:12px;flex-wrap:wrap;
     padding:13px 16px;border-bottom:1px solid var(--border-soft);
@@ -166,7 +166,7 @@
   }
 
   /* ---------- Right panel / tabs ---------- */
-  .panel{display:flex;flex-direction:column;overflow:hidden;max-height:calc(100vh - 150px);position:sticky;top:78px}
+  .panel{grid-area:panel;display:flex;flex-direction:column;overflow:hidden;max-height:calc(100vh - 150px);position:sticky;top:78px}
   .tabs{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid var(--border-soft)}
   .tab-btn{
     background:transparent;border:0;color:var(--muted);
@@ -237,6 +237,22 @@
   .reason-box p{font-size:13.5px;color:#c9d6f2;white-space:pre-wrap}
 
   .section-title{font-size:13px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);margin:4px 0 10px}
+  /* ---------- Hide / view data history ---------- */
+  .section-head{display:flex;align-items:center;gap:10px;margin:4px 0 10px}
+  .section-head .section-title{margin:0;flex:1;min-width:0}
+  .summary-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .summary-head h2{flex:1;min-width:0}
+  .sum-col-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .sum-col-head h3{margin:0;flex:1;min-width:0}
+  .toggle-btn{
+    flex:0 0 auto;background:var(--cyan-dim);border:1px solid rgba(34,211,238,.45);
+    color:var(--cyan);font-size:11.5px;font-weight:800;letter-spacing:.3px;
+    padding:5px 11px;border-radius:999px;white-space:nowrap;
+  }
+  .toggle-btn:hover{border-color:var(--cyan);color:#fff}
+  .toggle-btn:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+  .collapsible-body[hidden]{display:none!important}
+  .summary-total{grid-area:summary;margin-top:0}
   .history{display:flex;flex-direction:column;gap:8px}
   .hist-row{
     display:grid;grid-template-columns:86px 1fr auto;gap:10px;align-items:center;
@@ -403,7 +419,7 @@
 
   /* ---------- Responsive ---------- */
   @media (max-width:1080px){
-    .layout{grid-template-columns:1fr}
+    .layout{grid-template-columns:1fr;grid-template-areas:"chart" "summary" "panel"}
     .panel{position:static;max-height:none}
     .tab-body{overflow:visible}
     .chart-card{min-height:0}
@@ -494,6 +510,23 @@
       </div>
     </section>
 
+  <!-- Total Profit Jurnal Berjalan: di atas semua history backtest -->
+  <section class="card summary summary-total" data-history-wrap="total_profit" aria-label="Ringkasan profit semua pair">
+    <div class="summary-head">
+      <h2>Total Profit Jurnal Berjalan <span class="sub">(semua pair, satuan point; bukan backtest 2016–2026)</span></h2>
+      <button type="button" class="toggle-btn" data-toggle-section="total_profit" data-toggle-label="Total Profit Jurnal Berjalan" aria-expanded="true" aria-label="Sembunyikan Total Profit Jurnal Berjalan">Sembunyikan</button>
+    </div>
+    <div class="collapsible-body" data-section-body="total_profit">
+    <div class="sum-grid">
+      <div class="sum-col" id="sum_current_week"></div>
+      <div class="sum-col" id="sum_weekly"></div>
+      <div class="sum-col" id="sum_monthly"></div>
+    </div>
+    <p class="sum-note">Dihitung dari jurnal berjalan semua pair yang sudah tertutup (status TP/SL), dikelompokkan menurut tanggal entri. Minggu berjalan = Senin–Minggu. Riwayat masa lalu tidak menjamin hasil di masa depan.</p>
+    </div>
+  </section>
+
+
     <!-- Right panel -->
     <aside class="card panel" aria-label="Panel jurnal, profit, dan evaluasi">
       <div class="tabs" role="tablist">
@@ -509,20 +542,14 @@
     </aside>
   </div>
 
-  <!-- Bottom summary -->
-  <section class="card summary" aria-label="Ringkasan profit semua pair">
-    <h2>Total Profit Jurnal Berjalan <span class="sub">(semua pair, satuan point; bukan backtest 2016–2026)</span></h2>
-    <div class="sum-grid">
-      <div class="sum-col" id="sum_current_week"></div>
-      <div class="sum-col" id="sum_weekly"></div>
-      <div class="sum-col" id="sum_monthly"></div>
+  <section class="card summary" data-history-wrap="backtest_summary" aria-label="Ringkasan backtest strategi 2016 sampai 2026">
+    <div class="summary-head">
+      <h2>History Backtest Strategi 2016–2026 <span class="sub">(bukan trading sungguhan)</span></h2>
+      <button type="button" class="toggle-btn" data-toggle-section="backtest_summary" data-toggle-label="History Backtest Strategi 2016–2026" aria-expanded="true" aria-label="Sembunyikan History Backtest Strategi 2016–2026">Sembunyikan</button>
     </div>
-    <p class="sum-note">Dihitung dari jurnal berjalan semua pair yang sudah tertutup (status TP/SL), dikelompokkan menurut tanggal entri. Minggu berjalan = Senin–Minggu. Riwayat masa lalu tidak menjamin hasil di masa depan.</p>
-  </section>
-
-  <section class="card summary" aria-label="Ringkasan backtest strategi 2016 sampai 2026">
-    <h2>History Backtest Strategi 2016–2026 <span class="sub">(bukan trading sungguhan)</span></h2>
-    <div id="backtest_summary_content"><div class="empty">Memuat history backtest…</div></div>
+    <div class="collapsible-body" data-section-body="backtest_summary">
+      <div id="backtest_summary_content"><div class="empty">Memuat history backtest…</div></div>
+    </div>
   </section>
 </main>
 
@@ -666,6 +693,68 @@ function esc(s){
     .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
     .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
 }
+/* ---------------- hide / view data history ----------------
+   Setiap bagian history punya tombol Sembunyikan/Tampilkan.
+   Pilihan pengunjung diingat di localStorage perangkat ini. */
+const HISTORY_HIDDEN = (function(){
+  try{
+    const raw = localStorage.getItem("mtv_history_hidden_v1");
+    const obj = raw ? JSON.parse(raw) : {};
+    return (obj && typeof obj === "object" && !Array.isArray(obj)) ? obj : {};
+  }catch(e){ return {}; }
+})();
+function historyHidden(key){ return HISTORY_HIDDEN[key] === true; }
+function simpanHistoryHidden(){
+  try{ localStorage.setItem("mtv_history_hidden_v1", JSON.stringify(HISTORY_HIDDEN)); }catch(e){}
+}
+function toggleBtnHtml(key, label){
+  const hidden = historyHidden(key);
+  return '<button type="button" class="toggle-btn" data-toggle-section="' + esc(key)
+    + '" data-toggle-label="' + esc(label) + '" aria-expanded="' + (hidden ? "false" : "true")
+    + '" aria-label="' + (hidden ? "Tampilkan " : "Sembunyikan ") + esc(label) + '">'
+    + (hidden ? "Tampilkan" : "Sembunyikan") + '</button>';
+}
+function historySectionHtml(key, titleHtml, label, contentHtml, wrapStyle){
+  const hidden = historyHidden(key);
+  return '<div class="history-wrap" data-history-wrap="' + esc(key) + '"'
+    + (wrapStyle ? ' style="' + esc(wrapStyle) + '"' : "") + '>'
+    + '<div class="section-head"><div class="section-title">' + titleHtml + '</div>'
+    + toggleBtnHtml(key, label) + '</div>'
+    + '<div class="collapsible-body" data-section-body="' + esc(key) + '"'
+    + (hidden ? " hidden" : "") + '>' + contentHtml + '</div></div>';
+}
+function sumColHtml(key, titleHtml, label, contentHtml){
+  const hidden = historyHidden(key);
+  return '<div class="history-wrap" data-history-wrap="' + esc(key) + '">'
+    + '<div class="sum-col-head"><h3>' + titleHtml + '</h3>'
+    + toggleBtnHtml(key, label) + '</div>'
+    + '<div class="collapsible-body" data-section-body="' + esc(key) + '"'
+    + (hidden ? " hidden" : "") + '>' + contentHtml + '</div></div>';
+}
+function syncHistoryToggles(){
+  document.querySelectorAll("[data-history-wrap]").forEach(function(wrap){
+    const key = wrap.getAttribute("data-history-wrap");
+    const hidden = historyHidden(key);
+    const body = wrap.querySelector(":scope > [data-section-body]");
+    const btn = wrap.querySelector(":scope > .section-head > [data-toggle-section], :scope > .summary-head > [data-toggle-section], :scope > .sum-col-head > [data-toggle-section]");
+    if(body) body.hidden = hidden;
+    if(btn){
+      const label = btn.getAttribute("data-toggle-label") || key;
+      btn.textContent = hidden ? "Tampilkan" : "Sembunyikan";
+      btn.setAttribute("aria-expanded", hidden ? "false" : "true");
+      btn.setAttribute("aria-label", (hidden ? "Tampilkan " : "Sembunyikan ") + label);
+    }
+  });
+}
+document.addEventListener("click", function(ev){
+  const btn = ev.target.closest ? ev.target.closest("[data-toggle-section]") : null;
+  if(!btn) return;
+  const key = btn.getAttribute("data-toggle-section");
+  if(!key) return;
+  if(historyHidden(key)) delete HISTORY_HIDDEN[key]; else HISTORY_HIDDEN[key] = true;
+  simpanHistoryHidden();
+  syncHistoryToggles();
+});
 function isNum(v){ return typeof v === "number" && isFinite(v); }
 function fmtPoin(v){
   if(!isNum(v)) return "—";
@@ -961,12 +1050,19 @@ function detailHarianBt(daftar, p){
   }).join("") + '</div>';
 }
 function renderBacktestJurnal(p){
-  let html = '<div class="section-title" style="margin-top:22px">History Backtest 2016–2026 · ' + esc(p.pair) + '</div>';
+  const judulBt = 'History Backtest 2016–2026 · ' + esc(p.pair);
+  const kunciBt = "backtest_jurnal_" + p.pair;
   if(state.backtestError || !state.backtest){
-    return html + '<div class="empty">History backtest belum bisa dimuat. Jurnal berjalan di atas tetap bisa dibaca.</div>';
+    return historySectionHtml(kunciBt, judulBt, "History Backtest 2016–2026 " + p.pair,
+      '<div class="empty">History backtest belum bisa dimuat. Jurnal berjalan di atas tetap bisa dibaca.</div>',
+      "margin-top:22px");
   }
   const bp = backtestPair(p.pair);
-  if(!bp) return html + '<div class="empty">History backtest pair ini belum tersedia.</div>';
+  if(!bp){
+    return historySectionHtml(kunciBt, judulBt, "History Backtest 2016–2026 " + p.pair,
+      '<div class="empty">History backtest pair ini belum tersedia.</div>', "margin-top:22px");
+  }
+  let html = "";
   const t = bp.total || {};
   html += '<div class="bt-label"><b>Backtest strategi, bukan trading sungguhan.</b><br>'
     + 'Simulasi walk-forward ' + fmtTanggal(bp.sinyal_pertama) + ' – ' + fmtTanggal(bp.sinyal_terakhir)
@@ -980,25 +1076,31 @@ function renderBacktestJurnal(p){
     + 'Loss kotor <b class="neg">' + fmtPoint(t.loss_kotor_poin, p) + '</b><br>'
     + 'Max drawdown <b class="neg">' + fmtPoint(bp.max_drawdown_poin, p) + '</b> · '
     + 'Rentetan loss terpanjang <b>' + fmtInt(bp.rentetan_loss_terpanjang) + ' SL</b></div></div>';
-  html += '<div class="section-title">Profit Backtest Tahunan · ' + esc(p.pair) + '</div>'
-    + barisPeriodeBt(bp.tahunan, "tahunan", p);
-  html += '<div class="section-title" style="margin-top:16px">Profit Backtest Bulanan · ' + esc(p.pair) + '</div>'
-    + detailBulananBt(bp.bulanan, p);
-  html += '<div class="section-title" style="margin-top:16px">Detail 30 Hari Sinyal Terakhir</div>'
-    + detailHarianBt(bp.detail_terakhir, p);
+  html += historySectionHtml("backtest_tahunan_" + p.pair,
+    'Profit Backtest Tahunan · ' + esc(p.pair), "Profit Backtest Tahunan " + p.pair,
+    barisPeriodeBt(bp.tahunan, "tahunan", p));
+  html += historySectionHtml("backtest_bulanan_" + p.pair,
+    'Profit Backtest Bulanan · ' + esc(p.pair), "Profit Backtest Bulanan " + p.pair,
+    detailBulananBt(bp.bulanan, p), "margin-top:16px");
+  html += historySectionHtml("backtest_detail30_" + p.pair,
+    'Detail 30 Hari Sinyal Terakhir · ' + esc(p.pair),
+    "Detail 30 Hari Sinyal Terakhir " + p.pair,
+    detailHarianBt(bp.detail_terakhir, p), "margin-top:16px");
   html += '<details class="bt-details" style="margin-top:12px"><summary>Detail Awal Januari 2016</summary>'
     + detailHarianBt(bp.detail_awal, p) + '</details>';
   if(state.backtest.metode){
     html += '<details class="bt-details"><summary>Metode Backtest &amp; Batas Jujur</summary>'
       + '<div class="bt-method">' + esc(state.backtest.metode) + '</div></details>';
   }
-  return html;
+  return historySectionHtml(kunciBt, judulBt, "History Backtest 2016–2026 " + p.pair, html, "margin-top:22px");
 }
 function renderBacktestProfit(p){
-  let html = '<div class="section-title" style="margin-top:22px">Profit Backtest 2016–2026</div>';
   if(state.backtestError || !state.backtest){
-    return html + '<div class="empty">History backtest belum bisa dimuat.</div>';
+    return historySectionHtml("backtest_profit", 'Profit Backtest 2016–2026',
+      "Profit Backtest 2016–2026",
+      '<div class="empty">History backtest belum bisa dimuat.</div>', "margin-top:22px");
   }
+  let html = "";
   const bp = backtestPair(p.pair);
   html += '<div class="bt-label"><b>Backtest strategi, bukan trading sungguhan.</b> '
     + 'Angka di bawah tidak dicampur dengan profit jurnal berjalan di atas.</div>';
@@ -1026,7 +1128,8 @@ function renderBacktestProfit(p){
   const total = state.backtest.total_semua_pair || {};
   html += '<div class="profit-total-row"><span class="pt-lbl">TOTAL BACKTEST PAIR AKTIF/PENGUJIAN</span>'
     + '<span class="pt-val ' + poinClass(total.profit_poin) + '">' + fmtPointTotal(total.profit_poin) + '</span></div>';
-  return html;
+  return historySectionHtml("backtest_profit", 'Profit Backtest 2016–2026',
+    "Profit Backtest 2016–2026", html, "margin-top:22px");
 }
 function renderBacktestSummary(){
   const el = document.getElementById("backtest_summary_content");
@@ -1050,13 +1153,18 @@ function renderBacktestSummary(){
     + '<b class="neg">' + fmtPointTotal(t.max_drawdown_poin) + '</b></div>'
     + (bt.catatan_total ? '<div class="bt-label">' + esc(bt.catatan_total) + '</div>' : "");
   html += '<div class="sum-grid">'
-    + '<div class="sum-col"><h3>Tahunan · Pair Aktif/Pengujian</h3>' + barisPeriodeBt(gab.tahunan, "tahunan", null) + '</div>'
-    + '<div class="sum-col"><h3>Bulanan · 12 Bulan Terakhir</h3>' + barisPeriodeBt(gab.bulanan, "bulanan", null, 12)
-    + '<details class="bt-details" style="margin-top:10px"><summary>Semua Bulan 2016–2026</summary>'
-    + detailBulananBt(gab.bulanan, null) + '</details></div>'
-    + '<div class="sum-col"><h3>Mingguan · 12 Minggu Terakhir</h3>' + barisPeriodeBt(gab.mingguan, "mingguan", null, 12)
-    + '<details class="bt-details" style="margin-top:10px"><summary>Semua Minggu 2016–2026</summary>'
-    + barisPeriodeBt(gab.mingguan, "mingguan", null) + '</details></div>'
+    + '<div class="sum-col">' + sumColHtml("backtest_gab_tahunan", 'Tahunan · Pair Aktif/Pengujian',
+        "Backtest Tahunan Pair Aktif/Pengujian", barisPeriodeBt(gab.tahunan, "tahunan", null)) + '</div>'
+    + '<div class="sum-col">' + sumColHtml("backtest_gab_bulanan", 'Bulanan · 12 Bulan Terakhir',
+        "Backtest Bulanan 12 Bulan Terakhir",
+        barisPeriodeBt(gab.bulanan, "bulanan", null, 12)
+        + '<details class="bt-details" style="margin-top:10px"><summary>Semua Bulan 2016–2026</summary>'
+        + detailBulananBt(gab.bulanan, null) + '</details>') + '</div>'
+    + '<div class="sum-col">' + sumColHtml("backtest_gab_mingguan", 'Mingguan · 12 Minggu Terakhir',
+        "Backtest Mingguan 12 Minggu Terakhir",
+        barisPeriodeBt(gab.mingguan, "mingguan", null, 12)
+        + '<details class="bt-details" style="margin-top:10px"><summary>Semua Minggu 2016–2026</summary>'
+        + barisPeriodeBt(gab.mingguan, "mingguan", null) + '</details>') + '</div>'
     + '</div>';
   html += '<p class="sum-note">Dikelompokkan menurut tanggal sinyal backtest. Trade harian boleh tumpang tindih; '
     + 'belum termasuk spread, slippage, swap, komisi, dan batas margin. Backtest masa lalu tidak menjamin hasil berikutnya — <b>DYOR</b>.</p>';
@@ -1146,11 +1254,11 @@ function renderJurnal(){
   const jurnal = (p.jurnal || []).slice().sort(function(a,b){
     return String(b.tanggal || "").localeCompare(String(a.tanggal || ""));
   });
-  html += '<div class="section-title">History Jurnal Berjalan · ' + esc(p.pair) + '</div>';
+  let historyJurnalHtml = "";
   if(!jurnal.length){
-    html += '<div class="empty">Belum ada history jurnal untuk pair ini.</div>';
+    historyJurnalHtml = '<div class="empty">Belum ada history jurnal untuk pair ini.</div>';
   } else {
-    html += '<div class="history">' + jurnal.map(function(j){
+    historyJurnalHtml = '<div class="history">' + jurnal.map(function(j){
       const ai = arahInfo(j.arah);
       const si = statusInfo(j.status);
       const sub = [];
@@ -1169,6 +1277,9 @@ function renderJurnal(){
         + '</div>';
     }).join("") + '</div>';
   }
+  html += historySectionHtml("jurnal_history_" + p.pair,
+    'History Jurnal Berjalan · ' + esc(p.pair), "History Jurnal Berjalan " + p.pair,
+    historyJurnalHtml);
 
   html += renderBacktestJurnal(p);
   html += '<p class="disclaimer-mini"><b>DYOR.</b> Ini sinyal probabilitas, bukan janji profit. '
@@ -1190,22 +1301,24 @@ function renderProfit(){
     + '<div class="ph-unit">' + satuanPoint(p, profitSel) + ' (akumulasi jurnal tertutup)</div>'
     + '</div>';
 
-  html += '<div class="section-title">Rincian Jurnal Berjalan Semua Pair</div><div class="profit-list">';
+  let rincianHtml = '<div class="profit-list">';
   let grand = 0;
   state.pairs.forEach(function(x){
     const soon = x.status_pair === "soon" || x.dapat_diklik === false;
     const v = soon ? 0 : profitPair(x);
     grand += v;
-    html += '<button type="button" class="profit-row' + (x.pair === p.pair ? " active" : "") + (soon ? " soon" : "")
+    rincianHtml += '<button type="button" class="profit-row' + (x.pair === p.pair ? " active" : "") + (soon ? " soon" : "")
       + '" data-pair="' + esc(x.pair) + '"' + (soon ? ' disabled aria-disabled="true"' : "") + '>'
       + '<span><span class="pr-pair">' + esc(x.pair) + '</span><br><span class="pr-nama">'
       + esc(soon ? "Soon · belum aktif, strategi sedang dicari" : (x.label_status || x.nama || "")) + '</span></span>'
       + '<span class="pr-val ' + (soon ? "zero" : poinClass(v)) + '">' + (soon ? "Soon" : fmtPoint(v, x)) + '</span>'
       + '</button>';
   });
-  html += '</div>';
-  html += '<div class="profit-total-row"><span class="pt-lbl">TOTAL JURNAL BERJALAN</span>'
+  rincianHtml += '</div>';
+  rincianHtml += '<div class="profit-total-row"><span class="pt-lbl">TOTAL JURNAL BERJALAN</span>'
         + '<span class="pt-val ' + poinClass(grand) + '">' + fmtPointTotal(grand) + '</span></div>';
+  html += historySectionHtml("profit_rincian_jurnal", 'Rincian Jurnal Berjalan Semua Pair',
+    "Rincian Jurnal Berjalan Semua Pair", rincianHtml);
   html += renderBacktestProfit(p);
   html += '<p class="disclaimer-mini">Klik nama pair untuk melihat chart &amp; jurnalnya. '
         + 'Profit masa lalu tidak menjamin hasil berikutnya — <b>DYOR</b>.</p>';
@@ -1227,14 +1340,14 @@ function renderSummary(){
   const rMingguIni = ringkasRentang(entri, seninIni, akhirMingguIni);
   const mingguIniLabel = fmtTanggalPendek(seninIni) + " – "
     + fmtTanggalPendek(new Date(akhirMingguIni.getTime() - 86400000)) + " " + seninIni.getFullYear();
-  document.getElementById("sum_current_week").innerHTML =
-      '<h3>Minggu Berjalan</h3>'
-    + '<div class="sum-hero ' + poinClass(rMingguIni.profit) + '">' + fmtPoin(rMingguIni.profit) + ' <span style="font-size:15px">point</span></div>'
+  document.getElementById("sum_current_week").innerHTML = sumColHtml(
+    "profit_minggu_berjalan", 'Minggu Berjalan', "Profit Minggu Berjalan",
+      '<div class="sum-hero ' + poinClass(rMingguIni.profit) + '">' + fmtPoin(rMingguIni.profit) + ' <span style="font-size:15px">point</span></div>'
     + '<div class="sum-hero-sub">' + mingguIniLabel + ' (Senin–Minggu)<br>'
-    + rMingguIni.total + ' trade tertutup · ' + rMingguIni.tp + ' TP · ' + rMingguIni.sl + ' SL</div>';
+    + rMingguIni.total + ' trade tertutup · ' + rMingguIni.tp + ' TP · ' + rMingguIni.sl + ' SL</div>');
 
   /* mingguan: 4 minggu terakhir (termasuk minggu berjalan) */
-  let weeklyHtml = '<h3>Mingguan · 4 Minggu Terakhir</h3>';
+  let weeklyHtml = '';
   for(let i = 0; i < 4; i++){
     const mulai = new Date(seninIni); mulai.setDate(mulai.getDate() - 7 * i);
     const selesai = new Date(mulai); selesai.setDate(selesai.getDate() + 7);
@@ -1245,7 +1358,8 @@ function renderSummary(){
       + '<br><span class="sr-meta">' + r.total + ' trade · ' + r.tp + ' TP · ' + r.sl + ' SL</span></span>'
       + '<span class="sr-val ' + poinClass(r.profit) + '">' + fmtPointTotal(r.profit) + '</span></div>';
   }
-  document.getElementById("sum_weekly").innerHTML = weeklyHtml;
+  document.getElementById("sum_weekly").innerHTML = sumColHtml(
+    "profit_mingguan", 'Mingguan · 4 Minggu Terakhir', "Profit Mingguan 4 Minggu Terakhir", weeklyHtml);
 
   /* bulanan: per bulan yang ada datanya (cut off per bulan), terbaru di atas */
   const perBulan = {};
@@ -1256,7 +1370,7 @@ function renderSummary(){
     if(e.status === "TP") perBulan[k].tp++; else perBulan[k].sl++;
   });
   const bulanKeys = Object.keys(perBulan).sort().reverse().slice(0, 12);
-  let monthlyHtml = '<h3>Bulanan · Cut Off per Bulan</h3>';
+  let monthlyHtml = '';
   if(!bulanKeys.length){
     monthlyHtml += '<div class="empty">Belum ada trade tertutup.</div>';
   } else {
@@ -1268,7 +1382,8 @@ function renderSummary(){
         + '<span class="sr-val ' + poinClass(r.profit) + '">' + fmtPointTotal(r.profit) + '</span></div>';
     });
   }
-  document.getElementById("sum_monthly").innerHTML = monthlyHtml;
+  document.getElementById("sum_monthly").innerHTML = sumColHtml(
+    "profit_bulanan", 'Bulanan · Cut Off per Bulan', "Profit Bulanan Cut Off per Bulan", monthlyHtml);
 }
 
 /* ---------------- tab Evaluasi ---------------- */
@@ -1286,14 +1401,14 @@ function evTerbaru(daftar, jenis){
     return kb.localeCompare(ka);
   })[0];
 }
-function renderEvHasil(ev, judul){
+function renderEvHasil(ev, judul, kunci){
   if(!ev){
-    return '<div class="section-title">' + judul + '</div>'
-      + '<div class="empty">Evaluasi ' + (judul.indexOf("Bulanan") >= 0 ? "bulanan" : "mingguan")
-      + ' pertama belum terbit.</div>';
+    return historySectionHtml(kunci, judul, judul,
+      '<div class="empty">Evaluasi ' + (judul.indexOf("Bulanan") >= 0 ? "bulanan" : "mingguan")
+      + ' pertama belum terbit.</div>');
   }
   const h = ev.hasil || {};
-  let html = '<div class="section-title">' + judul + '</div><div class="ev-box">';
+  let html = '<div class="ev-box">';
   html += '<div class="ev-periode">' + esc(ev.periode || "—") + '</div>';
   if(ev.tanggal_evaluasi){
     html += '<div class="ev-meta">Dievaluasi <b>' + fmtTanggal(ev.tanggal_evaluasi) + '</b></div>';
@@ -1328,7 +1443,7 @@ function renderEvHasil(ev, judul){
       + '<span class="ev-decision-lbl">Keputusan Strategi</span>' + esc(ev.keputusan_strategi) + '</div>';
   }
   html += '</div>';
-  return html;
+  return historySectionHtml(kunci, judul, judul, html);
 }
 function renderEvaluasi(){
   const el = document.getElementById("tab_evaluasi");
@@ -1379,19 +1494,19 @@ function renderEvaluasi(){
   }
 
   /* hasil terbaru mingguan + bulanan */
-  html += renderEvHasil(mingguan, "Hasil Evaluasi Mingguan Terbaru");
-  html += renderEvHasil(bulanan, "Hasil Evaluasi Bulanan Terbaru");
+  html += renderEvHasil(mingguan, "Hasil Evaluasi Mingguan Terbaru", "evaluasi_mingguan");
+  html += renderEvHasil(bulanan, "Hasil Evaluasi Bulanan Terbaru", "evaluasi_bulanan");
 
   /* riwayat perubahan strategi */
-  html += '<div class="section-title">Riwayat Perubahan Strategi</div>';
+  let riwayatHtml = "";
   const riwayat = (Array.isArray(ev.riwayat_strategi) ? ev.riwayat_strategi : [])
     .slice().sort(function(a, b){
       return String((b && b.tanggal) || "").localeCompare(String((a && a.tanggal) || ""));
     });
   if(!riwayat.length){
-    html += '<div class="empty">Belum ada perubahan strategi yang tercatat.</div>';
+    riwayatHtml = '<div class="empty">Belum ada perubahan strategi yang tercatat.</div>';
   } else {
-    html += '<div class="ev-history">' + riwayat.map(function(r){
+    riwayatHtml = '<div class="ev-history">' + riwayat.map(function(r){
       r = r || {};
       let row = '<div class="ev-hist-row"><div class="eh-head">'
         + '<span class="eh-date">' + fmtTanggal(r.tanggal) + '</span>'
@@ -1403,14 +1518,16 @@ function renderEvaluasi(){
       return row + '</div>';
     }).join("") + '</div>';
   }
+  html += historySectionHtml("riwayat_strategi", 'Riwayat Perubahan Strategi',
+    "Riwayat Perubahan Strategi", riwayatHtml);
 
   /* backtest varian terakhir */
   const bt = ev.backtest_terakhir || null;
-  html += '<div class="section-title">Backtest Varian Terakhir</div>';
+  let btVarianHtml = "";
   if(bt && Array.isArray(bt.varian) && bt.varian.length){
-    html += '<div class="ev-box">';
+    btVarianHtml = '<div class="ev-box">';
     if(bt.tanggal) html += '<div class="ev-meta" style="margin:0 0 6px">Tanggal backtest: <b>' + fmtTanggal(bt.tanggal) + '</b></div>';
-    html += '<div class="ev-table-wrap"><table class="ev-table"><thead><tr>'
+    btVarianHtml += '<div class="ev-table-wrap"><table class="ev-table"><thead><tr>'
       + '<th>Varian</th><th class="num">n</th><th class="num">Winrate</th><th class="num">Profit</th>'
       + '</tr></thead><tbody>'
       + bt.varian.map(function(v){
@@ -1422,8 +1539,10 @@ function renderEvaluasi(){
         }).join("")
       + '</tbody></table></div></div>';
   } else {
-    html += '<div class="empty">Backtest varian belum terbit.</div>';
+    btVarianHtml = '<div class="empty">Backtest varian belum terbit.</div>';
   }
+  html += historySectionHtml("backtest_varian", 'Backtest Varian Terakhir',
+    "Backtest Varian Terakhir", btVarianHtml);
 
   html += '<p class="disclaimer-mini"><b>DYOR.</b> Evaluasi &amp; backtest adalah catatan hasil masa lalu, '
         + 'bukan janji profit. Perubahan strategi dicatat apa adanya di sini; keputusan investasi tetap '
@@ -1613,6 +1732,7 @@ document.getElementById("btn_logout").addEventListener("click", function(){
 });
 
 /* ---------------- mulai ---------------- */
+syncHistoryToggles();
 perbaruiCountdown();
 setInterval(perbaruiCountdown, 1000);
 initGoogleLogin();
