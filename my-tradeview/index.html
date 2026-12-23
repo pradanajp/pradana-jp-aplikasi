@@ -170,6 +170,18 @@
   .kunci-pesan.gagal{color:#fda4af}
   .kunci-pesan.berhasil{color:var(--green)}
   .kunci-beli{margin-top:14px;font-size:13.5px;color:var(--muted)}
+  .kunci-harga{margin-top:10px;font-size:13px;color:var(--muted);line-height:1.7}
+  .kunci-harga b{color:var(--text)}
+  .masa-aktif{
+    display:none;margin:0 0 14px;padding:11px 16px;border-radius:var(--radius);
+    background:rgba(34,211,238,.07);border:1px solid rgba(34,211,238,.35);
+    color:#c9ecf7;font-size:13.5px;text-align:center;
+  }
+  .masa-aktif.show{display:block}
+  body.terkunci .masa-aktif{display:none !important}
+  .masa-aktif.peringatan{background:rgba(240,185,11,.1);border-color:rgba(240,185,11,.55);color:#f5d67b}
+  .masa-aktif.kritis{background:rgba(234,57,67,.1);border-color:rgba(234,57,67,.55);color:#fda4af}
+  .masa-aktif a{font-weight:800}
 
   /* ---------- Pair selector ---------- */
   .pair-bar{
@@ -666,16 +678,17 @@
 
 <main>
   <nav id="pair_bar" class="pair-bar" aria-label="Pilihan pair"></nav>
+  <div id="masa_aktif" class="masa-aktif" role="status"></div>
 
   <section id="layar_kunci" class="card kunci-card" aria-label="Aktivasi My TradeView">
-    <div class="kunci-ikon" aria-hidden="true">🔒</div>
-    <h2>Sinyal &amp; Jurnal Terkunci</h2>
-    <p>Chart dan hitung mundur sinyal bisa dilihat semua orang. Sinyal probabilitas,
-       jurnal, profit, dan history backtest hanya untuk pemilik kode akses.</p>
+    <div class="kunci-ikon" id="kunci_ikon" aria-hidden="true">🔒</div>
+    <h2 id="kunci_judul">Sinyal &amp; Jurnal Terkunci</h2>
+    <p id="kunci_teks">Chart dan hitung mundur sinyal bisa dilihat semua orang. Sinyal probabilitas,
+       jurnal, profit, dan history backtest hanya untuk pemilik kode akses langganan yang masih aktif.</p>
     <ol class="kunci-langkah">
       <li>Login dengan akun Google (tombol Login Google di atas) — pakai email yang sama dengan email pembelian.</li>
       <li>Masukkan kode akses <b>XXXX-XXXX-XXXX</b> dari email pembelianmu di bawah ini.</li>
-      <li>Satu kode berlaku untuk <b>dua perangkat</b>.</li>
+      <li>Satu kode berlaku untuk <b>dua perangkat</b>, selama masa aktif langgananmu berjalan.</li>
     </ol>
     <form class="kunci-form" id="form_kunci">
       <input class="kunci-input" id="input_kode" type="text" inputmode="text" autocomplete="off"
@@ -684,8 +697,10 @@
       <button class="kunci-btn" id="btn_aktivasi" type="submit">Buka Akses</button>
     </form>
     <div class="kunci-pesan" id="kunci_pesan" role="status"></div>
-    <p class="kunci-beli">Belum punya kode akses?
-      <a href="https://lynk.id/tokopradana/6nevqr79040x" target="_blank" rel="noopener">Beli di toko Pradana JP di Lynk.id</a>,
+    <p class="kunci-harga">Langganan My TradeView:
+      <b>Rp99.000</b>/30 hari &middot; <b>Rp249.000</b>/90 hari &middot; <b>Rp749.000</b>/365 hari.</p>
+    <p class="kunci-beli"><span id="kunci_beli_teks">Belum punya kode akses?</span>
+      <a id="kunci_beli_link" href="https://lynk.id/tokopradana/6nevqr79040x" target="_blank" rel="noopener">Berlangganan di toko Pradana JP di Lynk.id</a>,
       kode akses dikirim ke email pembelianmu.</p>
   </section>
 
@@ -2286,6 +2301,63 @@ function muatData(){
    backtest baru dimuat setelah akses terbuka. */
 let aksesTerbuka = false;
 let dataSudahDimuat = false;
+let timerMasaAktif = null;
+const LINK_PERPANJANG = "https://lynk.id/tokopradana/6nevqr79040x";
+function formatTanggalMasaAktif(iso){
+  try{
+    return new Date(iso).toLocaleDateString("id-ID",
+      { timeZone: "Asia/Jakarta", day: "numeric", month: "long", year: "numeric" });
+  }catch(e){ return iso; }
+}
+function tampilkanMasaAktif(info){
+  const el = document.getElementById("masa_aktif");
+  if(timerMasaAktif){ clearTimeout(timerMasaAktif); timerMasaAktif = null; }
+  if(!info){ el.className = "masa-aktif"; el.textContent = ""; return; }
+  el.className = "masa-aktif show";
+  if(info.pemilik){
+    el.textContent = "Akses pemilik — tanpa batas masa aktif.";
+    return;
+  }
+  if(info.selamanya || !info.berlaku_sampai){
+    el.textContent = "Kode aksesmu berlaku selamanya (pembeli awal). Terima kasih sudah mendukung sejak awal!";
+    return;
+  }
+  const sisaMs = new Date(info.berlaku_sampai).getTime() - Date.now();
+  const sisaHari = Math.max(0, Math.ceil(sisaMs / 86400000));
+  const tanggal = formatTanggalMasaAktif(info.berlaku_sampai);
+  let teks = "Masa aktif langgananmu sampai " + tanggal + " — sisa " + sisaHari + " hari.";
+  if(sisaHari <= 7){
+    el.className += sisaHari <= 3 ? " kritis" : " peringatan";
+    teks = "⚠️ " + teks + " Perpanjang sekarang supaya sinyal tidak terputus: ";
+    el.textContent = teks;
+    const a = document.createElement("a");
+    a.href = LINK_PERPANJANG; a.target = "_blank"; a.rel = "noopener";
+    a.textContent = "Perpanjang di Lynk.id";
+    el.appendChild(a);
+  } else {
+    el.textContent = teks;
+  }
+  // Halaman yang dibiarkan terbuka ikut terkunci saat masa aktif habis.
+  if(sisaMs > 0 && sisaMs < 2147483647){
+    timerMasaAktif = setTimeout(function(){
+      try{ localStorage.removeItem("mtv_aktivasi"); }catch(e){}
+      kunciAkses("Masa aktif kode aksesmu sudah habis. Perpanjang langganan untuk menerima kode baru.", "kedaluwarsa");
+    }, sisaMs + 1000);
+  }
+}
+function aturLayarKunci(mode){
+  const kedaluwarsa = mode === "kedaluwarsa";
+  document.getElementById("kunci_ikon").textContent = kedaluwarsa ? "⏳" : "🔒";
+  document.getElementById("kunci_judul").textContent =
+    kedaluwarsa ? "Masa Aktif Langganan Habis" : "Sinyal & Jurnal Terkunci";
+  document.getElementById("kunci_teks").textContent = kedaluwarsa
+    ? "Masa aktif kode aksesmu sudah berakhir, jadi sinyal, jurnal, profit, dan history backtest terkunci lagi. Perpanjang langganan untuk menerima kode akses baru, lalu masukkan kodenya di bawah ini."
+    : "Chart dan hitung mundur sinyal bisa dilihat semua orang. Sinyal probabilitas, jurnal, profit, dan history backtest hanya untuk pemilik kode akses langganan yang masih aktif.";
+  document.getElementById("kunci_beli_teks").textContent =
+    kedaluwarsa ? "Mau lanjut lagi?" : "Belum punya kode akses?";
+  document.getElementById("kunci_beli_link").textContent =
+    kedaluwarsa ? "Perpanjang di toko Pradana JP di Lynk.id" : "Berlangganan di toko Pradana JP di Lynk.id";
+}
 function perangkatId(){
   let id = null;
   try{ id = localStorage.getItem("mtv_perangkat_id"); }catch(e){}
@@ -2301,7 +2373,8 @@ function pesanKunci(teks, kelas){
   el.textContent = teks || "";
   el.className = "kunci-pesan" + (kelas ? " " + kelas : "");
 }
-function bukaAkses(){
+function bukaAkses(infoMasaAktif){
+  tampilkanMasaAktif(infoMasaAktif || null);
   if(aksesTerbuka) return;
   aksesTerbuka = true;
   document.body.classList.remove("terkunci");
@@ -2313,8 +2386,10 @@ function bukaAkses(){
     tampilkanSemua();
   }
 }
-function kunciAkses(pesan){
+function kunciAkses(pesan, mode){
   aksesTerbuka = false;
+  tampilkanMasaAktif(null);
+  aturLayarKunci(mode);
   document.body.classList.add("terkunci");
   hentiFeedHarga();
   renderPairBar();
@@ -2335,16 +2410,17 @@ async function verifikasiKode(email, kode){
 }
 function evaluasiAkses(user){
   const email = user && user.email ? String(user.email).toLowerCase() : "";
-  if(email && email === EMAIL_PEMILIK){ bukaAkses(); return; }
+  if(email && email === EMAIL_PEMILIK){ bukaAkses({ pemilik: true, selamanya: true }); return; }
   let tersimpan = null;
   try{ tersimpan = JSON.parse(localStorage.getItem("mtv_aktivasi") || "null"); }catch(e){}
   if(email && tersimpan && tersimpan.email === email && tersimpan.kode){
     pesanKunci("Memeriksa kode akses tersimpan…");
     verifikasiKode(email, tersimpan.kode).then(function(hasil){
-      if(hasil.status === 200){ pesanKunci(""); bukaAkses(); }
+      if(hasil.status === 200){ pesanKunci(""); bukaAkses(hasil.data.masa_aktif); }
       else {
         try{ localStorage.removeItem("mtv_aktivasi"); }catch(e){}
-        kunciAkses(hasil.data.pesan || "Kode akses tersimpan tidak lagi sah. Masukkan kode aksesmu.");
+        kunciAkses(hasil.data.pesan || "Kode akses tersimpan tidak lagi sah. Masukkan kode aksesmu.",
+          hasil.data.kode_error === "kode_kedaluwarsa" ? "kedaluwarsa" : null);
       }
     }).catch(function(){
       kunciAkses("Server aktivasi belum terjangkau. Coba muat ulang halaman ini.");
@@ -2378,7 +2454,9 @@ document.getElementById("form_kunci").addEventListener("submit", function(ev){
     if(hasil.status === 200){
       try{ localStorage.setItem("mtv_aktivasi", JSON.stringify({ email: email, kode: kode })); }catch(e){}
       pesanKunci("Aktivasi berhasil. Selamat datang!", "berhasil");
-      bukaAkses();
+      bukaAkses(hasil.data.masa_aktif);
+    } else if(hasil.data.kode_error === "kode_kedaluwarsa"){
+      kunciAkses(hasil.data.pesan || "Masa aktif kode aksesmu sudah habis.", "kedaluwarsa");
     } else {
       pesanKunci(hasil.data.pesan || "Kode akses tidak cocok untuk email " + email + ".", "gagal");
     }
