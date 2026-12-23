@@ -476,7 +476,7 @@
   .ev-stat .es-val{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums;margin-top:1px}
   /* Modal disarankan: dua kotak sama lebar, angka sejajar di dasar kotak
      walau labelnya beda panjang (XAUUSD (emas) vs USDJPY) */
-  .modal-stats{grid-template-columns:1fr 1fr}
+  .modal-stats{grid-template-columns:1fr 1fr 1fr}
   .modal-stats .ev-stat{display:flex;flex-direction:column;align-items:center}
   .modal-stats .es-lbl{display:flex;align-items:center;justify-content:center;flex:1}
   .modal-stats .es-val{margin-top:auto;padding-top:3px;line-height:1.15}
@@ -808,7 +808,7 @@ const EMAIL_PEMILIK = "pradanajob@gmail.com"; // akun Pradana: bebas akses tanpa
 
 /* Urutan tab pair (Pradana 2026-12-23): yang sudah dipakai berdampingan
    di depan — XAUUSD, USDJPY, BTCUSD — sesudahnya bebas. */
-const URUTAN_PAIR = ["XAUUSD","USDJPY","BTCUSD","USDCAD",
+const URUTAN_PAIR = ["XAUUSD","USDJPY","BTCUSD","USDCAD","GBPJPY",
                      "EURUSD","GBPUSD","AUDUSD","USDCHF","NZDUSD"];
 function urutkanPairs(pairs){
   return pairs.slice().sort(function(a,b){
@@ -822,10 +822,11 @@ const FALLBACK_PAIRS = [
   { pair:"USDJPY", nama:"Dolar AS / Yen Jepang", tv_symbol:"OANDA:USDJPY", status_pair:"aktif", label_status:"Aktif · entry New York", dapat_diklik:true },
   { pair:"BTCUSD", nama:"Bitcoin / Dolar AS", tv_symbol:"BITSTAMP:BTCUSD", status_pair:"pengujian", label_status:"Dalam pengujian · entry pagi", dapat_diklik:true },
   { pair:"USDCAD", nama:"Dolar AS / Dolar Kanada", tv_symbol:"OANDA:USDCAD", status_pair:"pengujian", label_status:"Dalam pengujian · entry New York", dapat_diklik:true },
-  { pair:"EURUSD", nama:"Euro / Dolar AS", tv_symbol:"OANDA:EURUSD", status_pair:"soon", label_status:"Soon", dapat_diklik:false },
-  { pair:"GBPUSD", nama:"Pound / Dolar AS", tv_symbol:"OANDA:GBPUSD", status_pair:"soon", label_status:"Soon", dapat_diklik:false },
-  { pair:"AUDUSD", nama:"Dolar Australia / Dolar AS", tv_symbol:"OANDA:AUDUSD", status_pair:"soon", label_status:"Soon", dapat_diklik:false },
-  { pair:"USDCHF", nama:"Dolar AS / Franc Swiss", tv_symbol:"OANDA:USDCHF", status_pair:"soon", label_status:"Soon", dapat_diklik:false },
+  { pair:"GBPJPY", nama:"Poundsterling / Yen Jepang", tv_symbol:"OANDA:GBPJPY", status_pair:"pengujian", label_status:"Dalam pengujian · RSI14 cross 50", dapat_diklik:true },
+  { pair:"EURUSD", nama:"Euro / Dolar AS", tv_symbol:"OANDA:EURUSD", status_pair:"pengujian", label_status:"Dalam pengujian · Bollinger breakout", dapat_diklik:true },
+  { pair:"GBPUSD", nama:"Pound / Dolar AS", tv_symbol:"OANDA:GBPUSD", status_pair:"pengujian", label_status:"Dalam pengujian · MACD cross", dapat_diklik:true },
+  { pair:"AUDUSD", nama:"Dolar Australia / Dolar AS", tv_symbol:"OANDA:AUDUSD", status_pair:"pengujian", label_status:"Dalam pengujian · RSI14 cross 50", dapat_diklik:true },
+  { pair:"USDCHF", nama:"Dolar AS / Franc Swiss", tv_symbol:"OANDA:USDCHF", status_pair:"pengujian", label_status:"Dalam pengujian · RSI14 mean-reversion", dapat_diklik:true },
   { pair:"NZDUSD", nama:"Dolar Selandia Baru / Dolar AS", tv_symbol:"OANDA:NZDUSD", status_pair:"soon", label_status:"Soon", dapat_diklik:false }
 ];
 
@@ -842,7 +843,8 @@ const JADWAL_SINYAL = {
   new_york: { jam:20, menit:30, label:"Sinyal New York" }
 };
 const SESI_PAIR = {
-  XAUUSD:"pagi", BTCUSD:"pagi",
+  XAUUSD:"pagi", BTCUSD:"pagi", GBPJPY:"pagi",
+  EURUSD:"pagi", GBPUSD:"pagi", AUDUSD:"pagi", USDCHF:"pagi",
   USDJPY:"new_york", USDCAD:"new_york"
 };
 function sesiPair(p){
@@ -1002,7 +1004,7 @@ function fmtPoin(v){
 function poinClass(v){ return !isNum(v) || v === 0 ? "zero" : (v > 0 ? "pos" : "neg"); }
 function pointPerPip(pairObj){
   if(pairObj && isNum(pairObj.point_per_pip) && pairObj.point_per_pip > 0) return pairObj.point_per_pip;
-  const forex = ["EURUSD","GBPUSD","USDJPY","AUDUSD","USDCAD","USDCHF","NZDUSD"];
+  const forex = ["EURUSD","GBPUSD","USDJPY","AUDUSD","USDCAD","GBPJPY","USDCHF","NZDUSD"];
   return pairObj && forex.indexOf(pairObj.pair) >= 0 ? 10 : null;
 }
 function fmtPoint(v, pairObj){
@@ -1157,8 +1159,17 @@ function modalDisarankanHtml(){
     + '<div class="es-val pos" style="font-size:20px">$3.000</div></div>'
     + '<div class="ev-stat"><div class="es-lbl">USDJPY</div>'
     + '<div class="es-val pos" style="font-size:20px">$250</div></div>'
-    + '</div>'
-    + '<p>Kenapa segitu? Emas lot 0,01 bergerak \u00b1$0,01 per point. '
+    + '<div class="ev-stat"><div class="es-lbl">GBPJPY (pengujian)</div>'
+    + '<div class="es-val pos" style="font-size:20px">$250</div></div>'
+    + '<div class="ev-stat"><div class="es-lbl">EURUSD (pengujian)</div>'
+    + '<div class="es-val pos" style="font-size:20px">$300</div></div>'
+    + '<div class="ev-stat"><div class="es-lbl">GBPUSD (pengujian)</div>'
+    + '<div class="es-val pos" style="font-size:20px">$150</div></div>'
+    + '<div class="ev-stat"><div class="es-lbl">AUDUSD (pengujian)</div>'
+    + '<div class="es-val pos" style="font-size:20px">$100</div></div>'
+    + '<div class="ev-stat"><div class="es-lbl">USDCHF (pengujian)</div>'
+    + '<div class="es-val pos" style="font-size:20px">$250</div></div>'
+    + '</div>'     + '<p>Kenapa segitu? Emas lot 0,01 bergerak \u00b1$0,01 per point. '
     + 'Drawdown terburuk backtest 2016\u20132026 adalah 187.150 point '
     + '(\u00b1$1.872), dan pernah ada 10 posisi terbuka bersamaan '
     + '(margin kasarnya \u00b1$360 pada leverage 1:100). $3.000 = '
@@ -1167,8 +1178,17 @@ function modalDisarankanHtml(){
     + 'seburuk historis datang, sisa ekuitas tinggal \u00b1$128 sebelum '
     + 'margin, rawan margin call. USDJPY lot 0,01: drawdown terburuk '
     + 'historis 16.000 point (\u00b1$107), maks 5 posisi bersamaan, '
-    + 'jadi $250 cukup sebagai bantalan.</p>'
-    + '<p>Ini hitungan dari masa lalu, <b>bukan jaminan</b> drawdown '
+    + 'jadi $250 cukup sebagai bantalan. GBPJPY (dalam pengujian) '
+    + 'lot 0,01: 1 point \u00b1$0,0065, drawdown terburuk historis '
+    + '14.269 point (\u00b1$93), maks 5 posisi bersamaan (margin '
+    + 'kasar \u00b1$67), jadi $250; SL sekali kena \u00b1$13. '
+    + 'Pair pengujian baru lot 0,01 (1 point \u00b1$0,01; USDCHF '
+    + '\u00b1$0,011): EURUSD drawdown terburuk historis 17.737 '
+    + 'point (\u00b1$177) jadi $300, SL sekali kena \u00b1$15; '
+    + 'GBPUSD 6.150 point (\u00b1$62) jadi $150, SL \u00b1$10; '
+    + 'AUDUSD 3.800 point (\u00b1$38) jadi $100, SL \u00b1$5; '
+    + 'USDCHF 13.743 point (\u00b1$158) jadi $250, SL '
+    + '\u00b1$11.</p>'     + '<p>Ini hitungan dari masa lalu, <b>bukan jaminan</b> drawdown '
     + 'berikutnya tidak lebih dalam. Lot lebih besar = modal naik '
     + 'sebanding (lot 0,02 emas \u2192 \u00b1$6.000). '
     + '<b>DYOR</b> \u2014 sesuaikan dengan kemampuan menanggung rugi.</p></div>';
@@ -1959,11 +1979,14 @@ document.getElementById("tabbtn_evaluasi").addEventListener("click", function(){
    - Cadangan bila OKX gagal/basi >15 detik: Bitget USDT-FUTURES via
      WebSocket ticker (tiap tick) / polling REST ±2 detik. Harga Bitget
      hanya dipakai selama OKX basi, tidak bergantian dengan OKX.
-   - USDCAD: OKX/Bitget tidak punya indeksnya; harga OANDA:USDCAD dari
-     TradingView (simbol chart yang sama) polling tiap ±10 detik,
-     cadangan kurs fxratesapi (sumber memperbarui tiap ±5 menit).
+   - EURUSD & AUDUSD: indeks spot OKX (EUR-USD, AUD-USD) ada.
+   - USDCAD, GBPJPY, GBPUSD, USDCHF: OKX tidak punya indeksnya
+     (dicek 2026-12-23: GBP-JPY/GBP-USD/USD-CHF instrument tidak
+     ada); harga OANDA dari TradingView (simbol chart yang sama)
+     polling tiap ±10 detik, cadangan kurs fxratesapi (sumber
+     memperbarui tiap ±5 menit).
    Hanya tampil sesudah akses terbuka; feed berhenti saat terkunci. */
-const SIMBOL_OKX = { XAUUSD:"XAU-USD", USDJPY:"USD-JPY", BTCUSD:"BTC-USD" };
+const SIMBOL_OKX = { XAUUSD:"XAU-USD", USDJPY:"USD-JPY", BTCUSD:"BTC-USD", EURUSD:"EUR-USD", AUDUSD:"AUD-USD" };
 const SIMBOL_BITGET = { XAUUSD:"XAUUSDT", USDJPY:"USDJPYUSDT", BTCUSD:"BTCUSDT" };
 const hargaLive = {}; /* pair -> { harga, ts, via } */
 let feedHargaJalan = false;
@@ -1971,10 +1994,10 @@ let wsHarga = null;
 let wsHargaTerakhir = 0; /* epoch ms pesan ticker terakhir dari WebSocket */
 let timerPollHarga = null;
 let timerOkx = null;
-let timerTvCad = null;
+let timerTv = null;
 let timerKursCad = null;
 let okxTerakhir = 0; /* epoch ms sukses terakhir indeks OKX */
-let tvCadTerakhir = 0; /* epoch ms sukses terakhir OANDA:USDCAD */
+const tvTerakhir = {}; /* pair -> epoch ms sukses terakhir harga TradingView */
 let timerPingHarga = null;
 let timerSambungHarga = null;
 
@@ -1983,7 +2006,7 @@ function catatHarga(pair, harga, via){
   /* Sumber cadangan tidak menimpa sumber utama yang masih segar,
      supaya angka tidak melompat antar-sumber yang selisihnya besar. */
   if((via === "ws" || via === "rest") && Date.now() - okxTerakhir < 15000) return;
-  if(via === "fx" && Date.now() - tvCadTerakhir < 30000) return;
+  if(via === "fx" && Date.now() - (tvTerakhir[pair] || 0) < 30000) return;
   hargaLive[pair] = { harga:harga, ts:Date.now(), via:via };
   renderProfitLive();
 }
@@ -2037,17 +2060,20 @@ function pollHargaOkx(){
       .catch(function(){ /* Bitget cadangan mengambil alih bila basi */ });
   });
 }
-function pollHargaTvCad(){
-  fetch("https://scanner.tradingview.com/symbol?symbol=OANDA%3AUSDCAD&fields=close",
-      { cache:"no-store" })
-    .then(function(res){ return res.ok ? res.json() : null; })
-    .then(function(j){
-      if(j && isNum(j.close)){
-        tvCadTerakhir = Date.now();
-        catatHarga("USDCAD", j.close, "tv");
-      }
-    })
-    .catch(function(){ /* fxratesapi cadangan */ });
+const SIMBOL_TV = { USDCAD:"OANDA%3AUSDCAD", GBPJPY:"OANDA%3AGBPJPY", GBPUSD:"OANDA%3AGBPUSD", USDCHF:"OANDA%3AUSDCHF" };
+function pollHargaTv(){
+  Object.keys(SIMBOL_TV).forEach(function(pair){
+    fetch("https://scanner.tradingview.com/symbol?symbol=" + SIMBOL_TV[pair]
+        + "&fields=close", { cache:"no-store" })
+      .then(function(res){ return res.ok ? res.json() : null; })
+      .then(function(j){
+        if(j && isNum(j.close)){
+          tvTerakhir[pair] = Date.now();
+          catatHarga(pair, j.close, "tv");
+        }
+      })
+      .catch(function(){ /* fxratesapi cadangan */ });
+  });
 }
 function pollHargaBitget(){
   /* Cadangan hanya bila OKX basi >15 detik dan WebSocket Bitget tidak
@@ -2065,23 +2091,26 @@ function pollHargaBitget(){
       .catch(function(){ /* diam: angka terakhir tetap tampil */ });
   });
 }
-function pollKursCad(){
-  fetch("https://api.fxratesapi.com/latest?base=USD&currencies=CAD", { cache:"no-store" })
-    .then(function(res){ return res.ok ? res.json() : null; })
-    .then(function(j){
-      const cad = j && j.rates ? j.rates.CAD : null;
-      if(isNum(cad)) catatHarga("USDCAD", cad, "fx");
-    })
-    .catch(function(){});
+function pollKursFx(){
+  [["USDCAD","USD","CAD"],["GBPJPY","GBP","JPY"],["GBPUSD","GBP","USD"],["USDCHF","USD","CHF"]].forEach(function(t){
+    fetch("https://api.fxratesapi.com/latest?base=" + t[1]
+        + "&currencies=" + t[2], { cache:"no-store" })
+      .then(function(res){ return res.ok ? res.json() : null; })
+      .then(function(j){
+        const kurs = j && j.rates ? j.rates[t[2]] : null;
+        if(isNum(kurs)) catatHarga(t[0], kurs, "fx");
+      })
+      .catch(function(){});
+  });
 }
 function mulaiFeedHarga(){
   if(feedHargaJalan) return;
   feedHargaJalan = true;
   pollHargaOkx();
-  pollHargaTvCad();
-  pollKursCad();
+  pollHargaTv();
+  pollKursFx();
   timerOkx = setInterval(pollHargaOkx, 2000);
-  timerTvCad = setInterval(pollHargaTvCad, 10000);
+  timerTv = setInterval(pollHargaTv, 10000);
   timerPollHarga = setInterval(function(){
     /* Bitget hanya disambung bila OKX basi; begitu OKX pulih, putus
        supaya tick Bitget tidak menimpa harga OKX. */
@@ -2093,7 +2122,7 @@ function mulaiFeedHarga(){
       wsHarga = null;
     }
   }, 2000);
-  timerKursCad = setInterval(pollKursCad, 60000);
+  timerKursCad = setInterval(pollKursFx, 60000);
   timerPingHarga = setInterval(function(){
     if(wsHarga && wsHarga.readyState === 1){
       try{ wsHarga.send("ping"); }catch(e){}
@@ -2103,10 +2132,10 @@ function mulaiFeedHarga(){
 }
 function hentiFeedHarga(){
   feedHargaJalan = false;
-  [timerPollHarga, timerOkx, timerTvCad, timerKursCad, timerPingHarga, timerSambungHarga].forEach(function(t){
+  [timerPollHarga, timerOkx, timerTv, timerKursCad, timerPingHarga, timerSambungHarga].forEach(function(t){
     if(t) clearInterval(t);
   });
-  timerPollHarga = timerOkx = timerTvCad = timerKursCad = timerPingHarga = timerSambungHarga = null;
+  timerPollHarga = timerOkx = timerTv = timerKursCad = timerPingHarga = timerSambungHarga = null;
   if(wsHarga){ try{ wsHarga.close(); }catch(e){} wsHarga = null; }
   renderProfitLive();
 }
@@ -2224,10 +2253,10 @@ function renderProfitLive(){
     sumber = "Harga indeks spot OKX (" + SIMBOL_OKX[p.pair] + "), update tiap ±2 detik"
       + " · lebih dekat chart OANDA di bawah";
   } else if(h && h.via === "tv"){
-    sumber = "Harga OANDA:USDCAD dari TradingView, update tiap ±10 detik"
+    sumber = "Harga OANDA:" + p.pair + " dari TradingView, update tiap ±10 detik"
       + " · simbol yang sama dengan chart di bawah";
-  } else if(p.pair === "USDCAD"){
-    sumber = "Kurs USDCAD dari fxratesapi, diperbarui sumbernya tiap ±5 menit";
+  } else if(SIMBOL_TV[p.pair]){
+    sumber = "Kurs " + p.pair + " dari fxratesapi, diperbarui sumbernya tiap ±5 menit";
   } else if(h && h.via === "ws"){
     sumber = "Harga indeks live Bitget (" + SIMBOL_BITGET[p.pair] + "), berubah tiap tick"
       + " · cadangan, bisa beda dari chart OANDA";
