@@ -111,6 +111,17 @@
   .dir-dot.no{background:var(--grey)}
   .pair-chip .p-dir{font-size:11px;font-weight:800;letter-spacing:.6px}
   .p-dir.buy{color:var(--green)} .p-dir.sell{color:var(--red)} .p-dir.no{color:var(--grey)}
+  .pair-chip .p-status{font-size:10.5px;font-weight:700;color:var(--amber);letter-spacing:.3px}
+  .pair-chip.soon{opacity:.62;cursor:not-allowed}
+  .pair-chip.soon:hover{border-color:var(--border)}
+  .pair-chip.soon .p-dir{color:var(--amber)}
+  .status-banner{
+    border:1px dashed rgba(240,185,11,.45);background:rgba(240,185,11,.07);
+    border-radius:11px;padding:10px 13px;margin-bottom:12px;
+    font-size:12.5px;color:#e8d9a8;line-height:1.55;
+  }
+  .status-banner b{color:var(--amber);letter-spacing:.4px}
+  .profit-row.soon{opacity:.62;cursor:not-allowed}
 
   .alert{
     display:none;margin:0 0 14px;padding:12px 16px;border-radius:var(--radius);
@@ -514,15 +525,15 @@
 const GOOGLE_CLIENT_ID = "";
 
 const FALLBACK_PAIRS = [
-  { pair:"XAUUSD", nama:"Emas / Dolar AS",        tv_symbol:"OANDA:XAUUSD" },
-  { pair:"EURUSD", nama:"Euro / Dolar AS",        tv_symbol:"OANDA:EURUSD" },
-  { pair:"GBPUSD", nama:"Pound / Dolar AS",       tv_symbol:"OANDA:GBPUSD" },
-  { pair:"USDJPY", nama:"Dolar AS / Yen Jepang",  tv_symbol:"OANDA:USDJPY" },
-  { pair:"AUDUSD", nama:"Dolar Australia / Dolar AS", tv_symbol:"OANDA:AUDUSD" },
-  { pair:"USDCAD", nama:"Dolar AS / Dolar Kanada",    tv_symbol:"OANDA:USDCAD" },
-  { pair:"USDCHF", nama:"Dolar AS / Franc Swiss",     tv_symbol:"OANDA:USDCHF" },
-  { pair:"NZDUSD", nama:"Dolar Selandia Baru / Dolar AS", tv_symbol:"OANDA:NZDUSD" },
-  { pair:"BTCUSD", nama:"Bitcoin / Dolar AS",     tv_symbol:"BITSTAMP:BTCUSD" }
+  { pair:"XAUUSD", nama:"Emas / Dolar AS", tv_symbol:"OANDA:XAUUSD", status_pair:"aktif", label_status:"Aktif · entry pagi", dapat_diklik:true },
+  { pair:"EURUSD", nama:"Euro / Dolar AS", tv_symbol:"OANDA:EURUSD", status_pair:"soon", label_status:"Soon", dapat_diklik:false },
+  { pair:"GBPUSD", nama:"Pound / Dolar AS", tv_symbol:"OANDA:GBPUSD", status_pair:"soon", label_status:"Soon", dapat_diklik:false },
+  { pair:"USDJPY", nama:"Dolar AS / Yen Jepang", tv_symbol:"OANDA:USDJPY", status_pair:"aktif", label_status:"Aktif · entry New York", dapat_diklik:true },
+  { pair:"AUDUSD", nama:"Dolar Australia / Dolar AS", tv_symbol:"OANDA:AUDUSD", status_pair:"soon", label_status:"Soon", dapat_diklik:false },
+  { pair:"USDCAD", nama:"Dolar AS / Dolar Kanada", tv_symbol:"OANDA:USDCAD", status_pair:"pengujian", label_status:"Dalam pengujian · entry New York", dapat_diklik:true },
+  { pair:"USDCHF", nama:"Dolar AS / Franc Swiss", tv_symbol:"OANDA:USDCHF", status_pair:"soon", label_status:"Soon", dapat_diklik:false },
+  { pair:"NZDUSD", nama:"Dolar Selandia Baru / Dolar AS", tv_symbol:"OANDA:NZDUSD", status_pair:"soon", label_status:"Soon", dapat_diklik:false },
+  { pair:"BTCUSD", nama:"Bitcoin / Dolar AS", tv_symbol:"BITSTAMP:BTCUSD", status_pair:"pengujian", label_status:"Dalam pengujian · entry pagi", dapat_diklik:true }
 ];
 
 const state = { data:null, pairs:[], selected:null, tab:"jurnal", dataError:null,
@@ -601,7 +612,9 @@ function statusInfo(status){
   if(s === "TP") return { key:"tp",   label:"Sukses · TP" };
   if(s === "SL") return { key:"sl",   label:"Gagal · SL" };
   if(s === "NO TRADE" || s === "NOTRADE" || s === "NO_TRADE") return { key:"no", label:"No Trade" };
-  if(s === "TIDAK_TERpicu") return { key:"no", label:"Tidak Terpicu" };
+  if(s === "TIDAK_TERPICU") return { key:"no", label:"Tidak Terpicu" };
+  if(s === "TIDAK_TERTENTUKAN") return { key:"no", label:"Tidak Tertentukan" };
+  if(s === "MENUNGGU_ENTRY") return { key:"open", label:"Menunggu Entry" };
   if(s === "AMBIGU") return { key:"no", label:"Ambigu" };
   if(s === "KEDALUWARSA") return { key:"no", label:"Kedaluwarsa" };
   return { key:"open", label:"Terbuka" };
@@ -703,14 +716,20 @@ function renderChart(pairObj){
 function renderPairBar(){
   const bar = document.getElementById("pair_bar");
   bar.innerHTML = state.pairs.map(function(p){
+    const soon = p.status_pair === "soon" || p.dapat_diklik === false;
     const ai = arahInfo(p.sinyal && p.sinyal.arah);
     const aktif = state.selected && p.pair === state.selected.pair;
-    return '<button type="button" class="pair-chip' + (aktif ? " active" : "") + '" data-pair="' + esc(p.pair) + '" aria-pressed="' + aktif + '">'
-      + '<span class="p-name"><span class="dir-dot ' + ai.key + '"></span>' + esc(p.pair) + '</span>'
+    const dirLabel = soon ? "SOON"
+      : ai.label + (p.sinyal && isNum(p.sinyal.probabilitas_pct) ? " · " + fmtPct(p.sinyal.probabilitas_pct) : "");
+    return '<button type="button" class="pair-chip' + (aktif ? " active" : "") + (soon ? " soon" : "")
+      + '" data-pair="' + esc(p.pair) + '" aria-pressed="' + aktif + '"'
+      + (soon ? ' disabled aria-disabled="true" title="Soon — belum aktif, strategi sedang dicari"' : "") + '>'
+      + '<span class="p-name"><span class="dir-dot ' + (soon ? "no" : ai.key) + '"></span>' + esc(p.pair) + '</span>'
       + '<span class="p-sub">' + esc(p.nama || "") + '</span><br>'
-      + '<span class="p-dir ' + ai.key + '">' + ai.label
-      + (p.sinyal && isNum(p.sinyal.probabilitas_pct) ? " · " + fmtPct(p.sinyal.probabilitas_pct) : "")
-      + '</span></button>';
+      + '<span class="p-dir ' + (soon ? "no" : ai.key) + '">' + dirLabel + '</span>'
+      + (p.label_status && !soon ? '<br><span class="p-status">' + esc(p.label_status) + '</span>' : "")
+      + (soon ? '<br><span class="p-status">Belum aktif · strategi sedang dicari</span>' : "")
+      + '</button>';
   }).join("");
   Array.prototype.forEach.call(bar.querySelectorAll(".pair-chip"), function(btn){
     btn.addEventListener("click", function(){ pilihPair(btn.getAttribute("data-pair")); });
@@ -719,7 +738,7 @@ function renderPairBar(){
 
 function pilihPair(kode){
   const p = state.pairs.find(function(x){ return x.pair === kode; });
-  if(!p) return;
+  if(!p || p.status_pair === "soon" || p.dapat_diklik === false) return;
   state.selected = p;
   renderPairBar();
   renderChart(p);
@@ -827,7 +846,8 @@ function renderBacktestJurnal(p){
   const t = bp.total || {};
   html += '<div class="bt-label"><b>Backtest strategi, bukan trading sungguhan.</b><br>'
     + 'Simulasi walk-forward ' + fmtTanggal(bp.sinyal_pertama) + ' – ' + fmtTanggal(bp.sinyal_terakhir)
-    + '. Loss ditulis apa adanya; hasil masa lalu tidak menjamin hasil berikutnya.</div>';
+    + '. Loss ditulis apa adanya; hasil masa lalu tidak menjamin hasil berikutnya.'
+    + (bp.keterangan_status ? '<br>' + esc(bp.keterangan_status) : "") + '</div>';
   html += '<div class="ev-box"><div class="ev-periode">Total Backtest ' + esc(p.pair) + '</div>'
     + '<div class="bt-total ' + poinClass(t.profit_poin) + '">' + fmtPoin(t.profit_poin)
     + ' <span class="bt-unit">' + satuanPoint(p, t.profit_poin) + '</span></div>'
@@ -872,9 +892,15 @@ function renderBacktestProfit(p){
       + '<span><span class="pr-pair">' + esc(x.pair) + '</span><br><span class="pr-nama">Backtest 2016–2026</span></span>'
       + '<span class="pr-val ' + poinClass(v) + '">' + fmtPoint(v, pairObj) + '</span></button>';
   });
+  (state.backtest.pairs_soon || []).forEach(function(x){
+    html += '<button type="button" class="profit-row soon" disabled aria-disabled="true">'
+      + '<span><span class="pr-pair">' + esc(x.pair) + '</span><br>'
+      + '<span class="pr-nama">Soon · belum aktif, strategi sedang dicari</span></span>'
+      + '<span class="pr-val zero">Soon</span></button>';
+  });
   html += '</div>';
   const total = state.backtest.total_semua_pair || {};
-  html += '<div class="profit-total-row"><span class="pt-lbl">TOTAL BACKTEST SEMUA PAIR</span>'
+  html += '<div class="profit-total-row"><span class="pt-lbl">TOTAL BACKTEST PAIR AKTIF/PENGUJIAN</span>'
     + '<span class="pt-val ' + poinClass(total.profit_poin) + '">' + fmtPointTotal(total.profit_poin) + '</span></div>';
   return html;
 }
@@ -894,12 +920,13 @@ function renderBacktestSummary(){
     + 'Loss, no trade, tidak terpicu, ambigu, dan kedaluwarsa dicatat apa adanya.</div>';
   html += '<div class="sum-hero ' + poinClass(t.profit_poin) + '">' + fmtPoin(t.profit_poin)
     + ' <span style="font-size:15px">point</span></div>'
-    + '<div class="sum-hero-sub">Total backtest semua pair · ' + fmtInt(t.trade) + ' trade · '
+    + '<div class="sum-hero-sub">Total backtest pair aktif/pengujian · ' + fmtInt(t.trade) + ' trade · '
     + fmtInt(t.tp) + ' TP · ' + fmtInt(t.sl) + ' SL · winrate ' + fmtPct(t.winrate_pct)
     + '<br>Loss kotor <b class="neg">' + fmtPointTotal(t.loss_kotor_poin) + '</b> · Max drawdown '
-    + '<b class="neg">' + fmtPointTotal(t.max_drawdown_poin) + '</b></div>';
+    + '<b class="neg">' + fmtPointTotal(t.max_drawdown_poin) + '</b></div>'
+    + (bt.catatan_total ? '<div class="bt-label">' + esc(bt.catatan_total) + '</div>' : "");
   html += '<div class="sum-grid">'
-    + '<div class="sum-col"><h3>Tahunan · Semua Pair</h3>' + barisPeriodeBt(gab.tahunan, "tahunan", null) + '</div>'
+    + '<div class="sum-col"><h3>Tahunan · Pair Aktif/Pengujian</h3>' + barisPeriodeBt(gab.tahunan, "tahunan", null) + '</div>'
     + '<div class="sum-col"><h3>Bulanan · 12 Bulan Terakhir</h3>' + barisPeriodeBt(gab.bulanan, "bulanan", null, 12)
     + '<details class="bt-details" style="margin-top:10px"><summary>Semua Bulan 2016–2026</summary>'
     + detailBulananBt(gab.bulanan, null) + '</details></div>'
@@ -948,7 +975,13 @@ function renderJurnal(){
   } else {
     const ai = arahInfo(s.arah);
     const prob = isNum(s.probabilitas_pct) ? Math.max(0, Math.min(100, s.probabilitas_pct)) : null;
-    html += '<div class="signal-date">Sinyal <b>' + esc(p.pair) + '</b> · ' + fmtTanggal(s.tanggal) + '</div>';
+    if(p.label_status){
+      html += '<div class="status-banner"><b>' + esc(p.label_status) + '</b>'
+        + (p.keterangan_status ? '<br>' + esc(p.keterangan_status) : "") + '</div>';
+    }
+    html += '<div class="signal-date">Sinyal <b>' + esc(p.pair) + '</b> · ' + fmtTanggal(s.tanggal)
+      + (s.sesi === "new_york" ? ' · sesi New York' : s.sesi === "menunggu_new_york" ? ' · menunggu sesi New York' : "")
+      + '</div>';
     html += '<div class="signal-big ' + ai.key + '">'
       + '<div class="dir">' + ai.label + '</div>'
       + '<div class="prob">Probabilitas <b>' + fmtPct(s.probabilitas_pct) + '</b></div>'
@@ -957,7 +990,8 @@ function renderJurnal(){
       + '</div>';
 
     html += '<div class="levels">'
-      + '<div class="level entry"><div class="l-lbl">ENTRY</div><div class="l-val">' + fmtHarga(s.entry, p.desimal) + '</div></div>'
+      + '<div class="level entry"><div class="l-lbl">ENTRY</div><div class="l-val">'
+      + (isNum(s.entry) ? fmtHarga(s.entry, p.desimal) : esc(s.entry_label || "—")) + '</div></div>'
       + '<div class="level tp"><div class="l-lbl">TP</div><div class="l-val">' + fmtHarga(s.tp, p.desimal) + '</div></div>'
       + '<div class="level sl"><div class="l-lbl">SL</div><div class="l-val">' + fmtHarga(s.sl, p.desimal) + '</div></div>'
       + '</div>';
@@ -1025,11 +1059,14 @@ function renderProfit(){
   html += '<div class="section-title">Rincian Jurnal Berjalan Semua Pair</div><div class="profit-list">';
   let grand = 0;
   state.pairs.forEach(function(x){
-    const v = profitPair(x);
+    const soon = x.status_pair === "soon" || x.dapat_diklik === false;
+    const v = soon ? 0 : profitPair(x);
     grand += v;
-    html += '<button type="button" class="profit-row' + (x.pair === p.pair ? " active" : "") + '" data-pair="' + esc(x.pair) + '">'
-      + '<span><span class="pr-pair">' + esc(x.pair) + '</span><br><span class="pr-nama">' + esc(x.nama || "") + '</span></span>'
-      + '<span class="pr-val ' + poinClass(v) + '">' + fmtPoint(v, x) + '</span>'
+    html += '<button type="button" class="profit-row' + (x.pair === p.pair ? " active" : "") + (soon ? " soon" : "")
+      + '" data-pair="' + esc(x.pair) + '"' + (soon ? ' disabled aria-disabled="true"' : "") + '>'
+      + '<span><span class="pr-pair">' + esc(x.pair) + '</span><br><span class="pr-nama">'
+      + esc(soon ? "Soon · belum aktif, strategi sedang dicari" : (x.label_status || x.nama || "")) + '</span></span>'
+      + '<span class="pr-val ' + (soon ? "zero" : poinClass(v)) + '">' + (soon ? "Soon" : fmtPoint(v, x)) + '</span>'
       + '</button>';
   });
   html += '</div>';

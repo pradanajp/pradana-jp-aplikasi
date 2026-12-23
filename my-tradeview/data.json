@@ -1,7 +1,16 @@
 {
-  "generated_at_wib": "2026-12-23 10:10 WIB",
+  "generated_at_wib": "2026-12-23 11:05 WIB",
   "tanggal_sinyal": "2026-12-23",
-  "catatan_data": "Data harian Yahoo Finance (bar 1 hari, 2 tahun). Open yang dipakai adalah open bar harian Yahoo (UTC; GC=F mengikuti bar Amerika), bukan open sesi broker tertentu, dan bar hari berjalan masih bisa berubah. Arah/EMA/RSI dihitung dari bar selesai terakhir. Probabilitas adalah hasil simulasi historis kondisi mirip (rezim EMA cepat vs EMA lambat dan posisi harga terhadap EMA cepat sama; parameter EMA dari strategi.json, v1 = EMA20/50): pending entry searah di open hari berikutnya, entry harus terpicu dalam 1 hari bursa, lalu balapan TP vs SL maksimal 10 hari bursa memakai high/low harian; kasus TP dan SL kena di bar yang sama (urutan intraday tidak diketahui) dan kasus tidak terpicu/tidak selesai tidak dihitung. Ini angka historis, bukan jaminan hasil. Profit jurnal memakai point pasar sebenarnya per pair: TP = +jarak TP/SL point, SL = -jarak TP/SL point (XAUUSD +/-5.000 point; forex +/-500 point = +/-50 pips; BTCUSD +/-500 point), bukan konversi poin Traders Family. Total gabungan semua pair dijumlahkan dalam point.",
+  "sesi_run": "pagi",
+  "catatan_data": "Data harian Yahoo Finance (bar 1 hari, 2 tahun). Open yang dipakai adalah open bar harian Yahoo (UTC; GC=F mengikuti bar Amerika), bukan open sesi broker tertentu, dan bar hari berjalan masih bisa berubah. Arah/EMA/RSI dihitung dari bar selesai terakhir. Probabilitas adalah hasil simulasi historis kondisi mirip (rezim EMA cepat vs EMA lambat dan posisi harga terhadap EMA cepat sama; parameter EMA dari strategi.json, v1 = EMA20/50): pending entry searah di open hari berikutnya, entry harus terpicu dalam 1 hari bursa, lalu balapan TP vs SL maksimal 10 hari bursa memakai high/low harian; kasus TP dan SL kena di bar yang sama (urutan intraday tidak diketahui) dan kasus tidak terpicu/tidak selesai tidak dihitung. Ini angka historis, bukan jaminan hasil. Profit jurnal memakai point pasar sebenarnya per pair: TP = +jarak TP/SL point, SL = -jarak TP/SL point (XAUUSD +/-5.000 point; forex +/-500 point = +/-50 pips; BTCUSD +/-500 point), bukan konversi poin Traders Family. Total gabungan semua pair dijumlahkan dalam point. Status pair sejak 2026-12-23: XAUUSD aktif entry pagi; USDJPY aktif entry di harga open bar 10:00 ET (sinyal terbit ±20:30 WIB, probabilitas dari simulasi entry New York data jam-jaman Yahoo ±730 hari, balapan TP/SL maksimal 240 bar jam); BTCUSD dalam pengujian entry pagi; USDCAD dalam pengujian entry New York. EURUSD, GBPUSD, AUDUSD, USDCHF, NZDUSD tampil sebagai Soon (belum aktif, strategi sedang dicari) karena strategi tidak terbukti profit di pair itu (backtest 2016-2026); pair hanya aktif bila evaluasi membuktikan profit bersih konsisten.",
+  "strategi": {
+    "versi": "v1",
+    "nama": "EMA20/50 + probabilitas historis kondisi mirip",
+    "ema_cepat": 20,
+    "ema_lambat": 50,
+    "balik_arah": false,
+    "sejak": "2026-12-23"
+  },
   "pairs": [
     {
       "pair": "XAUUSD",
@@ -11,7 +20,13 @@
       "desimal": 2,
       "tp_sl_poin": 5000,
       "entry_offset_poin": 500,
-      "harga_terakhir": 3621.5,
+      "point_per_pip": null,
+      "status_pair": "aktif",
+      "label_status": "Aktif · entry pagi",
+      "keterangan_status": "Pair aktif. Entry pagi pending 500 poin dari open, TP/SL 5.000 point. Backtest 2016–2026 +885.000 point (winrate 58,6%); entry pagi terbukti lebih bagus daripada entry New York untuk emas.",
+      "mode_entry": "pagi",
+      "dapat_diklik": true,
+      "harga_terakhir": 3609.9,
       "open_hari_ini": 3616.1,
       "sinyal": {
         "tanggal": "2026-12-23",
@@ -21,7 +36,10 @@
         "entry": 3611.1,
         "tp": 3561.1,
         "sl": 3661.1,
-        "alasan": "Tren turun: EMA20 3719.31 < EMA50 3854.98; harga close terakhir 3607.30 di bawah EMA20; RSI14 39.4. Probabilitas historis kondisi mirip 56.4% (n=110: 62 TP, 48 SL), di atas 50%, jadi SELL pending 500 point di bawah open, TP/SL 5.000 point dari entry."
+        "alasan": "Tren turun: EMA20 3719.31 < EMA50 3854.98; harga close terakhir 3607.30 di bawah EMA20; RSI14 39.4. Probabilitas historis kondisi mirip 56.4% (n=110: 62 TP, 48 SL), di atas 50%, jadi SELL pending 500 point di bawah open, TP/SL 5.000 point dari entry. [Strategi v1: EMA20/50 + probabilitas historis kondisi mirip]",
+        "sesi": "pagi",
+        "status_pair": "aktif",
+        "label_status": "Aktif · entry pagi"
       },
       "jurnal": [
         {
@@ -33,7 +51,8 @@
           "sl": 3665.8,
           "status": "terbuka",
           "profit_poin": 0,
-          "catatan": "Catatan awal jurnal; entry di harga keputusan, bukan pending offset."
+          "catatan": "Catatan awal jurnal; entry di harga keputusan, bukan pending offset.",
+          "jenis_entry": "harga_keputusan"
         },
         {
           "tanggal": "2026-12-22",
@@ -44,7 +63,8 @@
           "sl": 3684.6,
           "status": "TP",
           "profit_poin": 5000,
-          "catatan": "Catatan awal jurnal; entry di harga keputusan, bukan pending offset. Dinilai 2026-12-23 pagi dari data jam-jaman GC=F: SELL @3634,6, TP 3584,6 kena 2026-12-22 ±20:00 WIB (low jam itu 3583,9); high pasca-keputusan 3646,4 < SL 3684,6."
+          "catatan": "Catatan awal jurnal; entry di harga keputusan, bukan pending offset. Dinilai 2026-12-23 pagi dari data jam-jaman GC=F: SELL @3634,6, TP 3584,6 kena 2026-12-22 ±20:00 WIB (low jam itu 3583,9); high pasca-keputusan 3646,4 < SL 3684,6.",
+          "jenis_entry": "harga_keputusan"
         },
         {
           "tanggal": "2026-12-21",
@@ -55,7 +75,8 @@
           "sl": 3727.9,
           "status": "TP",
           "profit_poin": 5000,
-          "catatan": "Catatan awal jurnal; entry di harga keputusan, bukan pending offset. Dinilai 2026-12-23 pagi dari data jam-jaman GC=F: SELL @3677,9, TP 3627,9 kena 2026-12-22 ±07:00 WIB (low jam itu 3627,8); high pasca-keputusan 3708,0 < SL 3727,9."
+          "catatan": "Catatan awal jurnal; entry di harga keputusan, bukan pending offset. Dinilai 2026-12-23 pagi dari data jam-jaman GC=F: SELL @3677,9, TP 3627,9 kena 2026-12-22 ±07:00 WIB (low jam itu 3627,8); high pasca-keputusan 3708,0 < SL 3727,9.",
+          "jenis_entry": "harga_keputusan"
         },
         {
           "tanggal": "2026-12-18",
@@ -66,7 +87,8 @@
           "sl": 3764.2,
           "status": "TP",
           "profit_poin": 5000,
-          "catatan": "Catatan awal jurnal; entry di harga keputusan, bukan pending offset. Dinilai 2026-12-21 pagi dari data jam-jaman GC=F: SELL @3714,2, TP 3664,2 kena 2026-12-18 ±17:00 WIB (low jam itu 3661,0, lanjut 3644,2); high pasca-keputusan 3731,8 < SL 3764,2."
+          "catatan": "Catatan awal jurnal; entry di harga keputusan, bukan pending offset. Dinilai 2026-12-21 pagi dari data jam-jaman GC=F: SELL @3714,2, TP 3664,2 kena 2026-12-18 ±17:00 WIB (low jam itu 3661,0, lanjut 3644,2); high pasca-keputusan 3731,8 < SL 3764,2.",
+          "jenis_entry": "harga_keputusan"
         },
         {
           "tanggal": "2026-12-17",
@@ -77,7 +99,8 @@
           "sl": 3726.5,
           "status": "SL",
           "profit_poin": -5000,
-          "catatan": "Catatan awal jurnal; entry di harga keputusan, bukan pending offset. Dinilai 2026-12-18 pagi dari data jam-jaman GC=F: SELL @3676,5, low pasca-keputusan 3671,0 (TP 3626,5 tidak kena), SL 3726,5 tembus 2026-12-18 ±00:00 WIB (high jam itu 3730,7)."
+          "catatan": "Catatan awal jurnal; entry di harga keputusan, bukan pending offset. Dinilai 2026-12-18 pagi dari data jam-jaman GC=F: SELL @3676,5, low pasca-keputusan 3671,0 (TP 3626,5 tidak kena), SL 3726,5 tembus 2026-12-18 ±00:00 WIB (high jam itu 3730,7).",
+          "jenis_entry": "harga_keputusan"
         },
         {
           "tanggal": "2026-12-16",
@@ -88,7 +111,8 @@
           "sl": 3774.9,
           "status": "TP",
           "profit_poin": 5000,
-          "catatan": "Catatan awal jurnal; entry di harga keputusan, bukan pending offset. Dinilai 2026-12-17 pagi dari data jam-jaman GC=F: SELL @3724,9, TP 3674,9 kena 2026-12-16 ±16:00 WIB (low hari itu 3632,7); high sejak keputusan 3715,3 < SL 3774,9."
+          "catatan": "Catatan awal jurnal; entry di harga keputusan, bukan pending offset. Dinilai 2026-12-17 pagi dari data jam-jaman GC=F: SELL @3724,9, TP 3674,9 kena 2026-12-16 ±16:00 WIB (low hari itu 3632,7); high sejak keputusan 3715,3 < SL 3774,9.",
+          "jenis_entry": "harga_keputusan"
         },
         {
           "tanggal": "2026-12-15",
@@ -99,7 +123,8 @@
           "sl": 3736.5,
           "status": "SL",
           "profit_poin": -5000,
-          "catatan": "Catatan awal jurnal; entry di harga keputusan, bukan pending offset. Hasil aktual dari screenshot Pradana 2026-12-16 04:38 WIB; keputusan pagi 2026-12-15 SELL probabilitas 53%."
+          "catatan": "Catatan awal jurnal; entry di harga keputusan, bukan pending offset. Hasil aktual dari screenshot Pradana 2026-12-16 04:38 WIB; keputusan pagi 2026-12-15 SELL probabilitas 53%.",
+          "jenis_entry": "harga_keputusan"
         },
         {
           "tanggal": "2026-12-14",
@@ -110,11 +135,11 @@
           "sl": 3765.0,
           "status": "TP",
           "profit_poin": 5000,
-          "catatan": "Catatan awal jurnal; entry di harga keputusan, bukan pending offset. Dinilai 2026-12-17 pagi dari data jam-jaman GC=F: SELL @3715, TP 3665 kena 2026-12-16 ±20:00 WIB; high pasca-keputusan 3748,2 < SL 3765."
+          "catatan": "Catatan awal jurnal; entry di harga keputusan, bukan pending offset. Dinilai 2026-12-17 pagi dari data jam-jaman GC=F: SELL @3715, TP 3665 kena 2026-12-16 ±20:00 WIB; high pasca-keputusan 3748,2 < SL 3765.",
+          "jenis_entry": "harga_keputusan"
         }
       ],
-      "profit_total_poin": 15000,
-      "point_per_pip": null
+      "profit_total_poin": 15000
     },
     {
       "pair": "EURUSD",
@@ -124,17 +149,26 @@
       "desimal": 5,
       "tp_sl_poin": 500,
       "entry_offset_poin": 200,
-      "harga_terakhir": 1.06963,
-      "open_hari_ini": 1.07043,
+      "point_per_pip": 10,
+      "status_pair": "soon",
+      "label_status": "Soon",
+      "keterangan_status": "Soon — belum aktif, strategi sedang dicari. Strategi sekarang tidak terbukti profit di pair ini (backtest 2016–2026); memperkecil TP/SL sampai 30 point dan memindah entry ke jam buka New York sudah diuji dan tidak menyelamatkannya sesudah spread. Pair hanya aktif bila evaluasi membuktikan strategi profit bersih konsisten untuk pair ini.",
+      "mode_entry": "pagi",
+      "dapat_diklik": false,
+      "harga_terakhir": null,
+      "open_hari_ini": null,
       "sinyal": {
         "tanggal": "2026-12-23",
-        "arah": "SELL",
-        "probabilitas_pct": 55.1,
-        "n_historis": 78,
-        "entry": 1.06843,
-        "tp": 1.06343,
-        "sl": 1.07343,
-        "alasan": "Tren turun: EMA20 1.08202 < EMA50 1.09858; harga close terakhir 1.07066 di bawah EMA20; RSI14 34.2. Probabilitas historis kondisi mirip 55.1% (n=78: 43 TP, 35 SL), di atas 50%, jadi SELL pending 200 point (20 pips) di bawah open, TP/SL 500 point (50 pips) dari entry."
+        "arah": "NO TRADE",
+        "probabilitas_pct": null,
+        "n_historis": 0,
+        "entry": null,
+        "tp": null,
+        "sl": null,
+        "alasan": "Soon — belum aktif, strategi sedang dicari. Strategi sekarang tidak terbukti profit di pair ini (backtest 2016–2026); memperkecil TP/SL sampai 30 point dan memindah entry ke jam buka New York sudah diuji dan tidak menyelamatkannya sesudah spread. Pair hanya aktif bila evaluasi membuktikan strategi profit bersih konsisten untuk pair ini.",
+        "sesi": "soon",
+        "status_pair": "soon",
+        "label_status": "Soon"
       },
       "jurnal": [
         {
@@ -144,13 +178,13 @@
           "entry": 1.06843,
           "tp": 1.06343,
           "sl": 1.07343,
-          "status": "menunggu_entry",
+          "status": "tidak_tertentukan",
           "profit_poin": 0,
-          "catatan": "Pending entry searah sinyal, 200 point (20 pips) dari open; TP/SL 500 point (50 pips) dari entry."
+          "catatan": "Pending entry searah sinyal, 200 point (20 pips) dari open; TP/SL 500 point (50 pips) dari entry. Dibatalkan 2026-12-23: pair tampil sebagai Soon (belum aktif, strategi sedang dicari), sinyal tidak dijalankan dan tidak dinilai.",
+          "jenis_entry": "pending"
         }
       ],
-      "profit_total_poin": 0,
-      "point_per_pip": 10
+      "profit_total_poin": 0
     },
     {
       "pair": "GBPUSD",
@@ -160,17 +194,26 @@
       "desimal": 5,
       "tp_sl_poin": 500,
       "entry_offset_poin": 200,
-      "harga_terakhir": 1.27835,
-      "open_hari_ini": 1.27892,
+      "point_per_pip": 10,
+      "status_pair": "soon",
+      "label_status": "Soon",
+      "keterangan_status": "Soon — belum aktif, strategi sedang dicari. Strategi sekarang tidak terbukti profit di pair ini (backtest 2016–2026); memperkecil TP/SL sampai 30 point dan memindah entry ke jam buka New York sudah diuji dan tidak menyelamatkannya sesudah spread. Pair hanya aktif bila evaluasi membuktikan strategi profit bersih konsisten untuk pair ini.",
+      "mode_entry": "pagi",
+      "dapat_diklik": false,
+      "harga_terakhir": null,
+      "open_hari_ini": null,
       "sinyal": {
         "tanggal": "2026-12-23",
         "arah": "NO TRADE",
-        "probabilitas_pct": 46.3,
-        "n_historis": 82,
+        "probabilitas_pct": null,
+        "n_historis": 0,
         "entry": null,
         "tp": null,
         "sl": null,
-        "alasan": "Tren turun: EMA20 1.29417 < EMA50 1.31000; harga close terakhir 1.27781 di bawah EMA20; RSI14 27.1. Probabilitas historis kondisi mirip 46.3% (n=82: 38 TP, 44 SL), tidak di atas 50%, jadi NO TRADE (arah tren SELL tidak diambil)."
+        "alasan": "Soon — belum aktif, strategi sedang dicari. Strategi sekarang tidak terbukti profit di pair ini (backtest 2016–2026); memperkecil TP/SL sampai 30 point dan memindah entry ke jam buka New York sudah diuji dan tidak menyelamatkannya sesudah spread. Pair hanya aktif bila evaluasi membuktikan strategi profit bersih konsisten untuk pair ini.",
+        "sesi": "soon",
+        "status_pair": "soon",
+        "label_status": "Soon"
       },
       "jurnal": [
         {
@@ -182,11 +225,11 @@
           "sl": null,
           "status": "no_trade",
           "profit_poin": 0,
-          "catatan": "NO TRADE: Tren turun: EMA20 1.29417 < EMA50 1.31000; harga close terakhir 1.27781 di bawah EMA20; RSI14 27.1. Probabilitas historis kondisi mirip 46.3% (n=82: 38 TP, 44 SL), tidak di atas 50%, jadi NO TRADE (arah tren SELL tidak diambil)."
+          "catatan": "NO TRADE: Tren turun: EMA20 1.29417 < EMA50 1.31000; harga close terakhir 1.27781 di bawah EMA20; RSI14 27.1. Probabilitas historis kondisi mirip 46.3% (n=82: 38 TP, 44 SL), tidak di atas 50%, jadi NO TRADE (arah tren SELL tidak diambil).",
+          "jenis_entry": "pending"
         }
       ],
-      "profit_total_poin": 0,
-      "point_per_pip": 10
+      "profit_total_poin": 0
     },
     {
       "pair": "USDJPY",
@@ -195,18 +238,28 @@
       "point": 0.001,
       "desimal": 3,
       "tp_sl_poin": 500,
-      "entry_offset_poin": 200,
-      "harga_terakhir": 161.637,
+      "entry_offset_poin": 0,
+      "point_per_pip": 10,
+      "status_pair": "aktif",
+      "label_status": "Aktif · entry New York",
+      "keterangan_status": "Pair aktif, entry di harga open bar 10:00 ET (jam pertama sesudah buka New York), TP/SL 500 point (50 pips), sinyal terbit menjelang sesi New York ±20:30 WIB. Bukti uji entry New York ±2,8 tahun: +25.265 point bersih sesudah spread (winrate 56,2%, 549 trade) lawan −915 entry pagi pada periode sama.",
+      "mode_entry": "new_york",
+      "dapat_diklik": true,
+      "harga_terakhir": 161.642,
       "open_hari_ini": 161.591,
       "sinyal": {
         "tanggal": "2026-12-23",
         "arah": "NO TRADE",
-        "probabilitas_pct": 49.3,
-        "n_historis": 134,
+        "probabilitas_pct": null,
+        "n_historis": 0,
         "entry": null,
         "tp": null,
         "sl": null,
-        "alasan": "Tren naik: EMA20 160.897 > EMA50 159.831; harga close terakhir 161.692 di atas EMA20; RSI14 64.0. Probabilitas historis kondisi mirip 49.3% (n=134: 66 TP, 68 SL), tidak di atas 50%, jadi NO TRADE (arah tren BUY tidak diambil)."
+        "alasan": "Sinyal USDJPY terbit ±20:30 WIB menjelang sesi New York; entry di harga open bar 10:00 ET (±22:00 WIB), TP/SL 500 point (50 pips) dari entry. Belum ada sinyal sebelum jam itu.",
+        "sesi": "menunggu_new_york",
+        "status_pair": "aktif",
+        "label_status": "Aktif · entry New York",
+        "entry_label": "Open New York ±22:00 WIB"
       },
       "jurnal": [
         {
@@ -218,11 +271,11 @@
           "sl": null,
           "status": "no_trade",
           "profit_poin": 0,
-          "catatan": "NO TRADE: Tren naik: EMA20 160.897 > EMA50 159.831; harga close terakhir 161.692 di atas EMA20; RSI14 64.0. Probabilitas historis kondisi mirip 49.3% (n=134: 66 TP, 68 SL), tidak di atas 50%, jadi NO TRADE (arah tren BUY tidak diambil)."
+          "catatan": "NO TRADE: Tren naik: EMA20 160.897 > EMA50 159.831; harga close terakhir 161.692 di atas EMA20; RSI14 64.0. Probabilitas historis kondisi mirip 49.3% (n=134: 66 TP, 68 SL), tidak di atas 50%, jadi NO TRADE (arah tren BUY tidak diambil). Entri pagi ini digantikan sinyal entry New York mulai 2026-12-23 malam.",
+          "jenis_entry": "pending"
         }
       ],
-      "profit_total_poin": 0,
-      "point_per_pip": 10
+      "profit_total_poin": 0
     },
     {
       "pair": "AUDUSD",
@@ -232,17 +285,26 @@
       "desimal": 5,
       "tp_sl_poin": 500,
       "entry_offset_poin": 200,
-      "harga_terakhir": 0.65049,
-      "open_hari_ini": 0.65032,
+      "point_per_pip": 10,
+      "status_pair": "soon",
+      "label_status": "Soon",
+      "keterangan_status": "Soon — belum aktif, strategi sedang dicari. Strategi sekarang tidak terbukti profit di pair ini (backtest 2016–2026); memperkecil TP/SL sampai 30 point dan memindah entry ke jam buka New York sudah diuji dan tidak menyelamatkannya sesudah spread. Pair hanya aktif bila evaluasi membuktikan strategi profit bersih konsisten untuk pair ini.",
+      "mode_entry": "pagi",
+      "dapat_diklik": false,
+      "harga_terakhir": null,
+      "open_hari_ini": null,
       "sinyal": {
         "tanggal": "2026-12-23",
-        "arah": "SELL",
-        "probabilitas_pct": 51.1,
-        "n_historis": 45,
-        "entry": 0.64832,
-        "tp": 0.64332,
-        "sl": 0.65332,
-        "alasan": "Tren turun: EMA20 0.65552 < EMA50 0.67101; harga close terakhir 0.64937 di bawah EMA20; RSI14 37.0. Probabilitas historis kondisi mirip 51.1% (n=45: 23 TP, 22 SL), di atas 50%, jadi SELL pending 200 point (20 pips) di bawah open, TP/SL 500 point (50 pips) dari entry."
+        "arah": "NO TRADE",
+        "probabilitas_pct": null,
+        "n_historis": 0,
+        "entry": null,
+        "tp": null,
+        "sl": null,
+        "alasan": "Soon — belum aktif, strategi sedang dicari. Strategi sekarang tidak terbukti profit di pair ini (backtest 2016–2026); memperkecil TP/SL sampai 30 point dan memindah entry ke jam buka New York sudah diuji dan tidak menyelamatkannya sesudah spread. Pair hanya aktif bila evaluasi membuktikan strategi profit bersih konsisten untuk pair ini.",
+        "sesi": "soon",
+        "status_pair": "soon",
+        "label_status": "Soon"
       },
       "jurnal": [
         {
@@ -252,13 +314,13 @@
           "entry": 0.64832,
           "tp": 0.64332,
           "sl": 0.65332,
-          "status": "menunggu_entry",
+          "status": "tidak_tertentukan",
           "profit_poin": 0,
-          "catatan": "Pending entry searah sinyal, 200 point (20 pips) dari open; TP/SL 500 point (50 pips) dari entry."
+          "catatan": "Pending entry searah sinyal, 200 point (20 pips) dari open; TP/SL 500 point (50 pips) dari entry. Dibatalkan 2026-12-23: pair tampil sebagai Soon (belum aktif, strategi sedang dicari), sinyal tidak dijalankan dan tidak dinilai.",
+          "jenis_entry": "pending"
         }
       ],
-      "profit_total_poin": 0,
-      "point_per_pip": 10
+      "profit_total_poin": 0
     },
     {
       "pair": "USDCAD",
@@ -267,18 +329,28 @@
       "point": 1e-05,
       "desimal": 5,
       "tp_sl_poin": 500,
-      "entry_offset_poin": 200,
-      "harga_terakhir": 1.4346,
+      "entry_offset_poin": 0,
+      "point_per_pip": 10,
+      "status_pair": "pengujian",
+      "label_status": "Dalam pengujian · entry New York",
+      "keterangan_status": "Dalam pengujian sebagai kandidat entry New York: entry di harga open bar 10:00 ET, TP/SL 500 point (50 pips), sinyal terbit ±20:30 WIB. Bukti uji ±2,8 tahun +2.540 point bersih (winrate 52,8%, 323 trade) tetapi hanya +7,9 point/trade — tipis, belum bukti kuat.",
+      "mode_entry": "new_york",
+      "dapat_diklik": true,
+      "harga_terakhir": 1.43562,
       "open_hari_ini": 1.43463,
       "sinyal": {
         "tanggal": "2026-12-23",
         "arah": "NO TRADE",
-        "probabilitas_pct": 46.9,
-        "n_historis": 81,
+        "probabilitas_pct": null,
+        "n_historis": 0,
         "entry": null,
         "tp": null,
         "sl": null,
-        "alasan": "Tren naik: EMA20 1.43396 > EMA50 1.42455; harga close terakhir 1.43640 di atas EMA20; RSI14 55.4. Probabilitas historis kondisi mirip 46.9% (n=81: 38 TP, 43 SL), tidak di atas 50%, jadi NO TRADE (arah tren BUY tidak diambil)."
+        "alasan": "Sinyal USDCAD terbit ±20:30 WIB menjelang sesi New York; entry di harga open bar 10:00 ET (±22:00 WIB), TP/SL 500 point (50 pips) dari entry. Belum ada sinyal sebelum jam itu. Pair ini dalam pengujian.",
+        "sesi": "menunggu_new_york",
+        "status_pair": "pengujian",
+        "label_status": "Dalam pengujian · entry New York",
+        "entry_label": "Open New York ±22:00 WIB"
       },
       "jurnal": [
         {
@@ -290,11 +362,11 @@
           "sl": null,
           "status": "no_trade",
           "profit_poin": 0,
-          "catatan": "NO TRADE: Tren naik: EMA20 1.43396 > EMA50 1.42455; harga close terakhir 1.43640 di atas EMA20; RSI14 55.4. Probabilitas historis kondisi mirip 46.9% (n=81: 38 TP, 43 SL), tidak di atas 50%, jadi NO TRADE (arah tren BUY tidak diambil)."
+          "catatan": "NO TRADE: Tren naik: EMA20 1.43396 > EMA50 1.42455; harga close terakhir 1.43640 di atas EMA20; RSI14 55.4. Probabilitas historis kondisi mirip 46.9% (n=81: 38 TP, 43 SL), tidak di atas 50%, jadi NO TRADE (arah tren BUY tidak diambil). Entri pagi ini digantikan sinyal entry New York mulai 2026-12-23 malam.",
+          "jenis_entry": "pending"
         }
       ],
-      "profit_total_poin": 0,
-      "point_per_pip": 10
+      "profit_total_poin": 0
     },
     {
       "pair": "USDCHF",
@@ -304,17 +376,26 @@
       "desimal": 5,
       "tp_sl_poin": 500,
       "entry_offset_poin": 200,
-      "harga_terakhir": 0.86501,
-      "open_hari_ini": 0.86441,
+      "point_per_pip": 10,
+      "status_pair": "soon",
+      "label_status": "Soon",
+      "keterangan_status": "Soon — belum aktif, strategi sedang dicari. Strategi sekarang tidak terbukti profit di pair ini (backtest 2016–2026); memperkecil TP/SL sampai 30 point dan memindah entry ke jam buka New York sudah diuji dan tidak menyelamatkannya sesudah spread. Pair hanya aktif bila evaluasi membuktikan strategi profit bersih konsisten untuk pair ini.",
+      "mode_entry": "pagi",
+      "dapat_diklik": false,
+      "harga_terakhir": null,
+      "open_hari_ini": null,
       "sinyal": {
         "tanggal": "2026-12-23",
-        "arah": "BUY",
-        "probabilitas_pct": 57.6,
-        "n_historis": 66,
-        "entry": 0.86641,
-        "tp": 0.87141,
-        "sl": 0.86141,
-        "alasan": "Tren naik: EMA20 0.85653 > EMA50 0.84342; harga close terakhir 0.86571 di atas EMA20; RSI14 65.1. Probabilitas historis kondisi mirip 57.6% (n=66: 38 TP, 28 SL), di atas 50%, jadi BUY pending 200 point (20 pips) di atas open, TP/SL 500 point (50 pips) dari entry."
+        "arah": "NO TRADE",
+        "probabilitas_pct": null,
+        "n_historis": 0,
+        "entry": null,
+        "tp": null,
+        "sl": null,
+        "alasan": "Soon — belum aktif, strategi sedang dicari. Strategi sekarang tidak terbukti profit di pair ini (backtest 2016–2026); memperkecil TP/SL sampai 30 point dan memindah entry ke jam buka New York sudah diuji dan tidak menyelamatkannya sesudah spread. Pair hanya aktif bila evaluasi membuktikan strategi profit bersih konsisten untuk pair ini.",
+        "sesi": "soon",
+        "status_pair": "soon",
+        "label_status": "Soon"
       },
       "jurnal": [
         {
@@ -324,13 +405,13 @@
           "entry": 0.86641,
           "tp": 0.87141,
           "sl": 0.86141,
-          "status": "menunggu_entry",
+          "status": "tidak_tertentukan",
           "profit_poin": 0,
-          "catatan": "Pending entry searah sinyal, 200 point (20 pips) dari open; TP/SL 500 point (50 pips) dari entry."
+          "catatan": "Pending entry searah sinyal, 200 point (20 pips) dari open; TP/SL 500 point (50 pips) dari entry. Dibatalkan 2026-12-23: pair tampil sebagai Soon (belum aktif, strategi sedang dicari), sinyal tidak dijalankan dan tidak dinilai.",
+          "jenis_entry": "pending"
         }
       ],
-      "profit_total_poin": 0,
-      "point_per_pip": 10
+      "profit_total_poin": 0
     },
     {
       "pair": "NZDUSD",
@@ -340,17 +421,26 @@
       "desimal": 5,
       "tp_sl_poin": 500,
       "entry_offset_poin": 200,
-      "harga_terakhir": 0.53842,
-      "open_hari_ini": 0.53874,
+      "point_per_pip": 10,
+      "status_pair": "soon",
+      "label_status": "Soon",
+      "keterangan_status": "Soon — belum aktif, strategi sedang dicari. Strategi sekarang tidak terbukti profit di pair ini (backtest 2016–2026); memperkecil TP/SL sampai 30 point dan memindah entry ke jam buka New York sudah diuji dan tidak menyelamatkannya sesudah spread. Pair hanya aktif bila evaluasi membuktikan strategi profit bersih konsisten untuk pair ini.",
+      "mode_entry": "pagi",
+      "dapat_diklik": false,
+      "harga_terakhir": null,
+      "open_hari_ini": null,
       "sinyal": {
         "tanggal": "2026-12-23",
-        "arah": "SELL",
-        "probabilitas_pct": 59.1,
-        "n_historis": 66,
-        "entry": 0.53674,
-        "tp": 0.53174,
-        "sl": 0.54174,
-        "alasan": "Tren turun: EMA20 0.54034 < EMA50 0.54974; harga close terakhir 0.53727 di bawah EMA20; RSI14 41.7. Probabilitas historis kondisi mirip 59.1% (n=66: 39 TP, 27 SL), di atas 50%, jadi SELL pending 200 point (20 pips) di bawah open, TP/SL 500 point (50 pips) dari entry."
+        "arah": "NO TRADE",
+        "probabilitas_pct": null,
+        "n_historis": 0,
+        "entry": null,
+        "tp": null,
+        "sl": null,
+        "alasan": "Soon — belum aktif, strategi sedang dicari. Strategi sekarang tidak terbukti profit di pair ini (backtest 2016–2026); memperkecil TP/SL sampai 30 point dan memindah entry ke jam buka New York sudah diuji dan tidak menyelamatkannya sesudah spread. Pair hanya aktif bila evaluasi membuktikan strategi profit bersih konsisten untuk pair ini.",
+        "sesi": "soon",
+        "status_pair": "soon",
+        "label_status": "Soon"
       },
       "jurnal": [
         {
@@ -360,13 +450,13 @@
           "entry": 0.53674,
           "tp": 0.53174,
           "sl": 0.54174,
-          "status": "menunggu_entry",
+          "status": "tidak_tertentukan",
           "profit_poin": 0,
-          "catatan": "Pending entry searah sinyal, 200 point (20 pips) dari open; TP/SL 500 point (50 pips) dari entry."
+          "catatan": "Pending entry searah sinyal, 200 point (20 pips) dari open; TP/SL 500 point (50 pips) dari entry. Dibatalkan 2026-12-23: pair tampil sebagai Soon (belum aktif, strategi sedang dicari), sinyal tidak dijalankan dan tidak dinilai.",
+          "jenis_entry": "pending"
         }
       ],
-      "profit_total_poin": 0,
-      "point_per_pip": 10
+      "profit_total_poin": 0
     },
     {
       "pair": "BTCUSD",
@@ -376,7 +466,13 @@
       "desimal": 0,
       "tp_sl_poin": 500,
       "entry_offset_poin": 200,
-      "harga_terakhir": 46901.0,
+      "point_per_pip": null,
+      "status_pair": "pengujian",
+      "label_status": "Dalam pengujian · entry pagi",
+      "keterangan_status": "Dalam pengujian. Tetap entry pagi pending 200 poin dari open, TP/SL 500 point. Backtest harian 2016–2026 +5.000 point, tetapi uji ±2 tahun terakhir entry pagi maupun New York sama-sama loss, jadi belum terbukti kokoh.",
+      "mode_entry": "pagi",
+      "dapat_diklik": true,
+      "harga_terakhir": 46982.0,
       "open_hari_ini": 47974.0,
       "sinyal": {
         "tanggal": "2026-12-23",
@@ -386,7 +482,10 @@
         "entry": null,
         "tp": null,
         "sl": null,
-        "alasan": "Tren turun: EMA20 48623 < EMA50 56922; harga close terakhir 44984 di bawah EMA20; RSI14 33.9. Probabilitas historis kondisi mirip 35.6% (n=104: 37 TP, 67 SL), tidak di atas 50%, jadi NO TRADE (arah tren SELL tidak diambil)."
+        "alasan": "Tren turun: EMA20 48623 < EMA50 56922; harga close terakhir 44984 di bawah EMA20; RSI14 33.9. Probabilitas historis kondisi mirip 35.6% (n=104: 37 TP, 67 SL), tidak di atas 50%, jadi NO TRADE (arah SELL tidak diambil). Pair ini dalam pengujian, belum terbukti kokoh. [Strategi v1: EMA20/50 + probabilitas historis kondisi mirip]",
+        "sesi": "pagi",
+        "status_pair": "pengujian",
+        "label_status": "Dalam pengujian · entry pagi"
       },
       "jurnal": [
         {
@@ -398,11 +497,11 @@
           "sl": null,
           "status": "no_trade",
           "profit_poin": 0,
-          "catatan": "NO TRADE: Tren turun: EMA20 48623 < EMA50 56922; harga close terakhir 44984 di bawah EMA20; RSI14 33.9. Probabilitas historis kondisi mirip 35.6% (n=104: 37 TP, 67 SL), tidak di atas 50%, jadi NO TRADE (arah tren SELL tidak diambil)."
+          "catatan": "NO TRADE: Tren turun: EMA20 48623 < EMA50 56922; harga close terakhir 44984 di bawah EMA20; RSI14 33.9. Probabilitas historis kondisi mirip 35.6% (n=104: 37 TP, 67 SL), tidak di atas 50%, jadi NO TRADE (arah tren SELL tidak diambil).",
+          "jenis_entry": "pending"
         }
       ],
-      "profit_total_poin": 0,
-      "point_per_pip": null
+      "profit_total_poin": 0
     }
   ]
 }
