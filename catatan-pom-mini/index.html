@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catatan Pom Mini — Meteran, Stok, Selisih Kas per Shift — Pradana JP</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif}
+  body{background:#0b1220;color:#e8eef7;min-height:100vh;padding:20px 14px}
+  .wrap{max-width:560px;margin:0 auto}
+  .badge{display:inline-block;background:#facc15;color:#111;font-weight:700;font-size:12px;padding:4px 10px;border-radius:999px;margin-bottom:10px}
+  h1{font-size:26px;line-height:1.2;margin-bottom:6px}
+  .sub{color:#9fb3c8;font-size:14px;margin-bottom:20px;line-height:1.5}
+  .card{background:#131e33;border:1px solid #22345a;border-radius:16px;padding:18px;margin-bottom:14px}
+  .card h2{font-size:17px;margin-bottom:4px}
+  label{display:block;font-size:13px;color:#9fb3c8;margin:12px 0 5px}
+  input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #2b4066;background:#0b1220;color:#fff;font-size:16px}
+  input:focus,select:focus{outline:2px solid #38bdf8}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  button{width:100%;padding:15px;border:0;border-radius:12px;background:#facc15;color:#111;font-size:17px;font-weight:800;cursor:pointer;margin-top:16px}
+  button:active{transform:scale(.99)}
+  .btn-kecil{padding:12px;font-size:15px}
+  .item{border:1px solid #22345a;border-radius:12px;padding:14px;margin-bottom:10px;background:#0b1220}
+  .item .nama{font-weight:800;font-size:16px}
+  .item .det{color:#9fb3c8;font-size:13px;line-height:1.6;margin-top:4px}
+  .status{display:inline-block;font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;margin-top:8px}
+  .kurang{background:#7f1d1d;color:#fecaca}.lebih{background:#14532d;color:#bbf7d0}.pas{background:#1e3a5f;color:#bfdbfe}
+  .aksi{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .aksi button{flex:1;text-align:center;padding:10px;border-radius:10px;font-size:14px;font-weight:700;margin-top:0;min-width:110px}
+  .hapus{background:#1e293b;color:#f87171;border:1px solid #334155}
+  .kosong{color:#7c8fa8;font-size:14px;text-align:center;padding:16px 0}
+  .note{font-size:12px;color:#7c8fa8;margin-top:14px;line-height:1.5}
+  .ringkas{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  .ringkas div{background:#0b1220;border:1px solid #22345a;border-radius:12px;padding:12px;text-align:center}
+  .ringkas b{display:block;font-size:20px;color:#facc15}
+  .ringkas span{font-size:12px;color:#9fb3c8}
+  .stok-besar{text-align:center;background:#0b1220;border:1px solid #22345a;border-radius:12px;padding:14px;margin-top:12px}
+  .stok-besar b{display:block;font-size:30px;color:#facc15}
+  .stok-besar span{font-size:12px;color:#9fb3c8}
+  .stok-besar.negatif b{color:#f87171}
+  .hasil{background:#0b1220;border:1px dashed #2b4066;border-radius:12px;padding:12px 14px;margin-top:16px;font-size:14px;line-height:1.9;color:#b7c6da}
+  .hasil b{color:#facc15}
+  .masuk-item{font-size:13px;color:#9fb3c8;line-height:1.7;border-bottom:1px solid #22345a;padding:6px 0}
+  .masuk-item:last-child{border-bottom:0}
+  .overlay{display:none;position:fixed;inset:0;background:rgba(3,7,17,.85);align-items:center;justify-content:center;padding:18px;z-index:50}
+  .modal{background:#131e33;border:1px solid #facc15;border-radius:18px;padding:24px;max-width:420px;width:100%;text-align:center}
+  .modal .lock{font-size:40px;margin-bottom:8px}
+  .modal h2{font-size:20px;margin-bottom:8px}
+  .modal p{color:#b7c6da;font-size:14px;line-height:1.55;margin-bottom:14px}
+  .modal input{text-align:center;letter-spacing:6px;font-size:22px;font-weight:700;text-transform:uppercase}
+  .err{display:none;color:#f87171;font-size:13px;margin-top:10px}
+  .cara{background:#0b1220;border:1px dashed #2b4066;border-radius:12px;padding:12px;font-size:13px;color:#9fb3c8;line-height:1.6;margin-top:14px;text-align:left}
+  footer{text-align:center;color:#5b6f89;font-size:12px;margin-top:22px;line-height:1.6}
+  footer a{color:#7dd3fc}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">APLIKASI GRATIS SELAMANYA • PRADANA JP</span>
+  <h1>Catatan Pom Mini</h1>
+  <p class="sub">Khusus pemilik pom mini / Pertashop: catat meteran tiap shift, liter terjual dan uang yang seharusnya masuk dihitung otomatis, selisih kas langsung kelihatan, stok bahan bakar ikut berkurang sendiri. Gratis selamanya tanpa batas catatan, data tersimpan di HP ini.</p>
+
+  <div class="card">
+    <h2>Usaha &amp; stok bahan bakar</h2>
+    <label>Nama usaha</label>
+    <input id="namausaha" type="text" placeholder="Contoh: Pom Mini Berkah">
+    <div class="stok-besar" id="stokBox">
+      <b id="stokTampil">0 liter</b>
+      <span>sisa stok bahan bakar saat ini (berkurang otomatis tiap shift dicatat)</span>
+    </div>
+    <div class="grid2">
+      <div><label>Stok masuk (liter)</label><input id="stokMasukLiter" type="number" inputmode="decimal" step="any" min="0" placeholder="Contoh: 200"></div>
+      <div><label>Tanggal stok masuk</label><input id="stokMasukTgl" type="date"></div>
+    </div>
+    <button id="btnStokMasuk" class="btn-kecil">+ TAMBAH STOK MASUK</button>
+    <div id="daftarMasuk" style="margin-top:10px"></div>
+    <label>Koreksi stok saat ini (liter) — isi hanya bila hasil ukur tangki beda</label>
+    <input id="stokKoreksi" type="number" inputmode="decimal" step="any" placeholder="Ketik angka stok sebenarnya, langsung tersimpan">
+    <p class="note">Cocokkan sisa stok di aplikasi dengan isi tangki secara berkala. Selisih yang tidak ketahuan adalah kebocoran paling sering di usaha ini.</p>
+  </div>
+
+  <div class="card">
+    <h2>Catat penjualan per shift</h2>
+    <div class="grid2">
+      <div><label>Tanggal</label><input id="tgl" type="date"></div>
+      <div><label>Shift</label>
+        <select id="shift">
+          <option value="Pagi">Pagi</option>
+          <option value="Siang">Siang</option>
+          <option value="Sore">Sore</option>
+          <option value="Malam">Malam</option>
+          <option value="Seharian">Seharian</option>
+        </select></div>
+    </div>
+    <label>Nama penjaga shift</label>
+    <input id="penjaga" type="text" placeholder="Contoh: Budi">
+    <div class="grid2">
+      <div><label>Meteran awal</label><input id="meterAwal" type="number" inputmode="decimal" step="any" min="0" placeholder="0"></div>
+      <div><label>Meteran akhir</label><input id="meterAkhir" type="number" inputmode="decimal" step="any" min="0" placeholder="0"></div>
+    </div>
+    <div class="grid2">
+      <div><label>Harga jual per liter (Rp)</label><input id="harga" type="number" inputmode="numeric" min="0" placeholder="Contoh: 10000"></div>
+      <div><label>Uang kas diterima (Rp)</label><input id="kas" type="number" inputmode="numeric" min="0" placeholder="Uang fisik dari penjaga"></div>
+    </div>
+    <div class="hasil" id="pratinjau">
+      Liter terjual: <b id="pLiter">0 liter</b><br>
+      Uang seharusnya: <b id="pSeharusnya">Rp0</b><br>
+      Selisih kas: <b id="pSelisih">Rp0 (pas)</b>
+    </div>
+    <button id="btnSimpan">SIMPAN CATATAN SHIFT →</button>
+    <div class="ringkas">
+      <div><b id="rLiterHari">0 L</b><span>liter terjual hari ini</span></div>
+      <div><b id="rOmzetHari">Rp0</b><span>omzet hari ini (uang seharusnya)</span></div>
+      <div><b id="rLiterTotal">0 L</b><span>total liter semua catatan</span></div>
+      <div><b id="rOmzetTotal">Rp0</b><span>total omzet semua catatan</span></div>
+    </div>
+    <p class="note" id="rSelisih">Total selisih kas semua catatan: Rp0</p>
+    <p class="note">Foto meteran di awal dan akhir shift, lalu catat di sini sebelum penjaga pulang. Selisih kecil yang dibiarkan tiap hari adalah uang yang hilang diam-diam.</p>
+  </div>
+
+  <div class="card">
+    <h2>Catatan shift tersimpan</h2>
+    <div id="daftar" style="margin-top:14px"></div>
+  </div>
+
+  <footer>Aplikasi gratis selamanya dari channel Pradana JP • Seri Bisnis Harian<br>
+  <a href="../">← Semua aplikasi gratis Pradana JP</a></footer>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <div class="lock">🔒</div>
+    <h2>Satu langkah lagi!</h2>
+    <p>Masukkan <b>kode akses gratis 6 huruf</b> untuk mulai memakai aplikasi ini. Sekali terbuka, terbuka selamanya di HP ini.</p>
+    <input id="kode" placeholder="6 HURUF" maxlength="6" autocomplete="off" autocapitalize="characters">
+    <button id="btnBuka">BUKA APLIKASINYA</button>
+    <div class="err" id="err">Kodenya belum tepat. Cek lagi catatan hurufmu dari videonya ya.</div>
+    <div class="cara">
+      <b style="color:#facc15">Cara dapat kode GRATIS:</b><br>
+      1. Tonton video <b>Seri Bisnis Harian Ep.11 tentang pom mini</b> di channel Pradana JP.<br>
+      2. Enam huruf kodenya muncul satu-satu tersebar sepanjang video — catat tiap huruf saat muncul, jangan di-skip!<br>
+      3. Susun keenam hurufnya berurutan, masukkan di sini, aplikasinya langsung terbuka.
+    </div>
+  </div>
+</div>
+
+<script>
+  // Kode akses episode ini hanya disimpan sebagai hash SHA-256.
+  const KODE_HASH = "662126d9f323097bc46f518b6fb59791130689f182bd3d0898b8dfecc559a2ef";
+  const KUNCI_SIMPAN = "pradana_jp_pommini_ep11_unlocked";
+  const KUNCI_DATA = "pradana_jp_pommini_ep11_data";
+  const KUNCI_STOK = "pradana_jp_pommini_ep11_stok";
+  const KUNCI_NAMA = "pradana_jp_pommini_ep11_nama";
+  const ANALITIK = "https://script.google.com/macros/s/AKfycbzRABUgdLSVvYq3BQ3stZBOJD5Dw38Vl-zfBWFXMkKtI13us6uicIRh9M6VCSqd0Q/exec";
+  function ping(kejadian){
+    try{
+      var img = new Image();
+      img.src = ANALITIK + "?event=" + encodeURIComponent(kejadian)
+        + "&app=" + encodeURIComponent("catatan-pom-mini")
+        + "&ref=" + encodeURIComponent(document.referrer || "-");
+    }catch(e){}
+  }
+  ping("kunjungan");
+
+  const rp = n => "Rp" + Math.round(n||0).toLocaleString("id-ID");
+  const el = id => document.getElementById(id);
+  const fmtLiter = n => (Math.round((n||0)*100)/100).toLocaleString("id-ID",{maximumFractionDigits:2}) + " liter";
+  function esc(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  }
+  // Hitungan inti satu shift: liter terjual, uang seharusnya, selisih kas.
+  function hitungShift(meterAwal, meterAkhir, hargaPerLiter, uangKas){
+    const liter = (parseFloat(meterAkhir)||0) - (parseFloat(meterAwal)||0);
+    const seharusnya = liter * (parseFloat(hargaPerLiter)||0);
+    const selisih = (parseFloat(uangKas)||0) - seharusnya;
+    return {liter: liter, seharusnya: seharusnya, selisih: selisih};
+  }
+  function labelSelisih(selisih){
+    if(Math.round(selisih) < 0) return ["kurang", "KURANG " + rp(-selisih)];
+    if(Math.round(selisih) > 0) return ["lebih", "LEBIH " + rp(selisih)];
+    return ["pas", "PAS — kas cocok"];
+  }
+
+  let terbuka = false;
+  let aksiTertunda = null;
+  try{ terbuka = localStorage.getItem(KUNCI_SIMPAN) === "1"; }catch(e){}
+  try{ el("namausaha").value = localStorage.getItem(KUNCI_NAMA) || ""; }catch(e){}
+  const hariIniISO = () => {
+    const d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+  };
+  el("tgl").value = hariIniISO();
+  el("stokMasukTgl").value = hariIniISO();
+
+  function ambilData(){
+    try{ return JSON.parse(localStorage.getItem(KUNCI_DATA) || "[]"); }catch(e){ return []; }
+  }
+  function simpanData(d){
+    try{ localStorage.setItem(KUNCI_DATA, JSON.stringify(d)); }catch(e){}
+  }
+  // Stok disimpan sebagai {sisa: liter, masuk: [{id, tgl, liter}]}.
+  function ambilStok(){
+    try{
+      const s = JSON.parse(localStorage.getItem(KUNCI_STOK) || "{}");
+      return {sisa: parseFloat(s.sisa)||0, masuk: Array.isArray(s.masuk) ? s.masuk : []};
+    }catch(e){ return {sisa: 0, masuk: []}; }
+  }
+  function simpanStok(s){
+    try{ localStorage.setItem(KUNCI_STOK, JSON.stringify(s)); }catch(e){}
+  }
+  function tglIndo(iso){
+    if(!iso) return "-";
+    const b = ["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+    const p = iso.split("-");
+    return parseInt(p[2]) + " " + b[parseInt(p[1])-1] + " " + p[0];
+  }
+
+  function renderStok(){
+    const s = ambilStok();
+    el("stokTampil").textContent = fmtLiter(s.sisa);
+    el("stokBox").className = "stok-besar" + (s.sisa < 0 ? " negatif" : "");
+    const box = el("daftarMasuk");
+    if(!s.masuk.length){
+      box.innerHTML = "";
+      return;
+    }
+    box.innerHTML = s.masuk.slice().sort((a,b) => b.id - a.id).slice(0,5)
+      .map(m => '<div class="masuk-item">Stok masuk ' + tglIndo(m.tgl) + ': <b>+' + fmtLiter(m.liter) + '</b></div>')
+      .join("");
+  }
+  function render(){
+    const semua = ambilData().slice().sort((a,b) => b.id - a.id);
+    const hariIni = hariIniISO();
+    const hari = semua.filter(r => r.tgl === hariIni);
+    const jumlah = (arr, f) => arr.reduce((a,r) => a + (parseFloat(f(r))||0), 0);
+    el("rLiterHari").textContent = fmtLiter(jumlah(hari, r => r.liter)).replace(" liter"," L");
+    el("rOmzetHari").textContent = rp(jumlah(hari, r => r.seharusnya));
+    el("rLiterTotal").textContent = fmtLiter(jumlah(semua, r => r.liter)).replace(" liter"," L");
+    el("rOmzetTotal").textContent = rp(jumlah(semua, r => r.seharusnya));
+    const totalSelisih = jumlah(semua, r => r.selisih);
+    el("rSelisih").textContent = "Total selisih kas semua catatan: " +
+      (Math.round(totalSelisih) === 0 ? "Rp0 (pas)" :
+       totalSelisih < 0 ? "kurang " + rp(-totalSelisih) : "lebih " + rp(totalSelisih));
+    const box = el("daftar");
+    if(!semua.length){
+      box.innerHTML = '<div class="kosong">Belum ada catatan shift. Isi meteran awal dan akhir di atas, catatan pertamamu langsung tersimpan di sini.</div>';
+      return;
+    }
+    box.innerHTML = semua.map(r => {
+      const st = labelSelisih(r.selisih);
+      return '<div class="item"><div class="nama">' + tglIndo(r.tgl) + ' • Shift ' + esc(r.shift) +
+        ' • ' + esc(r.penjaga) + '</div>' +
+        '<div class="det">Meteran ' + esc(r.meterAwal) + ' → ' + esc(r.meterAkhir) +
+        ' = <b>' + fmtLiter(r.liter) + '</b> × ' + rp(r.harga) + '<br>' +
+        'Uang seharusnya <b>' + rp(r.seharusnya) + '</b> • Kas diterima <b>' + rp(r.kas) + '</b></div>' +
+        '<span class="status ' + st[0] + '">' + st[1] + '</span>' +
+        '<div class="aksi"><button class="hapus" data-id="' + r.id + '">Hapus catatan</button></div></div>';
+    }).join("");
+    box.querySelectorAll(".hapus").forEach(b => b.addEventListener("click", () => {
+      const data = ambilData();
+      const target = data.find(r => String(r.id) === b.dataset.id);
+      if(!target) return;
+      if(!confirm("Hapus catatan shift ini? Stoknya akan ditambah kembali " + fmtLiter(target.liter) + ".")) return;
+      simpanData(data.filter(r => String(r.id) !== b.dataset.id));
+      const s = ambilStok();
+      s.sisa += parseFloat(target.liter)||0;
+      simpanStok(s);
+      renderStok();
+      render();
+    }));
+  }
+  function pratinjau(){
+    const h = hitungShift(el("meterAwal").value, el("meterAkhir").value, el("harga").value, el("kas").value);
+    el("pLiter").textContent = fmtLiter(h.liter);
+    el("pSeharusnya").textContent = rp(h.seharusnya);
+    const st = labelSelisih(h.selisih);
+    el("pSelisih").textContent = st[1].replace("KURANG ","kurang ").replace("LEBIH ","lebih ").replace("PAS — kas cocok","Rp0 (pas)");
+  }
+  ["meterAwal","meterAkhir","harga","kas"].forEach(id => el(id).addEventListener("input", pratinjau));
+  el("namausaha").addEventListener("input", () => {
+    try{ localStorage.setItem(KUNCI_NAMA, el("namausaha").value); }catch(e){}
+  });
+  el("stokKoreksi").addEventListener("input", () => {
+    if(el("stokKoreksi").value === "") return;
+    const s = ambilStok();
+    s.sisa = parseFloat(el("stokKoreksi").value)||0;
+    simpanStok(s);
+    renderStok();
+  });
+
+  function tambahStokMasuk(){
+    const liter = parseFloat(el("stokMasukLiter").value);
+    if(!(liter > 0)){ alert("Isi jumlah stok masuk dalam liter dulu ya."); el("stokMasukLiter").focus(); return; }
+    const s = ambilStok();
+    s.sisa += liter;
+    s.masuk.push({id: Date.now(), tgl: el("stokMasukTgl").value || hariIniISO(), liter: liter});
+    simpanStok(s);
+    el("stokMasukLiter").value = "";
+    renderStok();
+  }
+  function simpanShift(){
+    const penjaga = el("penjaga").value.trim();
+    const meterAwal = parseFloat(el("meterAwal").value);
+    const meterAkhir = parseFloat(el("meterAkhir").value);
+    const harga = parseFloat(el("harga").value);
+    const kas = parseFloat(el("kas").value);
+    if(!el("tgl").value){ alert("Isi tanggal shift dulu ya."); el("tgl").focus(); return; }
+    if(!penjaga){ alert("Isi nama penjaga shift dulu ya."); el("penjaga").focus(); return; }
+    if(isNaN(meterAwal) || isNaN(meterAkhir)){ alert("Isi meteran awal dan meteran akhir dulu ya."); return; }
+    if(meterAkhir < meterAwal){ alert("Meteran akhir lebih kecil dari meteran awal. Cek lagi angka meterannya ya."); el("meterAkhir").focus(); return; }
+    if(!(harga > 0)){ alert("Isi harga jual per liter dulu ya."); el("harga").focus(); return; }
+    if(isNaN(kas) || kas < 0){ alert("Isi uang kas yang diterima dari penjaga ya (boleh 0)."); el("kas").focus(); return; }
+    const h = hitungShift(meterAwal, meterAkhir, harga, kas);
+    const data = ambilData();
+    data.push({
+      id: Date.now(), tgl: el("tgl").value, shift: el("shift").value, penjaga: penjaga,
+      meterAwal: meterAwal, meterAkhir: meterAkhir, harga: harga, kas: kas,
+      liter: h.liter, seharusnya: h.seharusnya, selisih: h.selisih
+    });
+    simpanData(data);
+    const s = ambilStok();
+    s.sisa -= h.liter;
+    simpanStok(s);
+    // Shift berikutnya: meteran awal lanjut dari meteran akhir ini, harga tetap.
+    el("meterAwal").value = meterAkhir;
+    el("meterAkhir").value = "";
+    el("kas").value = "";
+    pratinjau();
+    renderStok();
+    render();
+    el("daftar").scrollIntoView({behavior:"smooth"});
+  }
+  function mintaKode(aksi){
+    if(terbuka){ aksi(); return; }
+    aksiTertunda = aksi;
+    el("overlay").style.display = "flex";
+    el("kode").focus();
+  }
+  el("btnSimpan").addEventListener("click", () => mintaKode(simpanShift));
+  el("btnStokMasuk").addEventListener("click", () => mintaKode(tambahStokMasuk));
+
+  async function sha256(teks){
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(teks));
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+  }
+  async function cobaBuka(){
+    const kode = el("kode").value.trim().toUpperCase();
+    const hash = await sha256(kode);
+    if(hash === KODE_HASH){
+      terbuka = true;
+      try{ localStorage.setItem(KUNCI_SIMPAN, "1"); }catch(e){}
+      ping("kode-terpakai");
+      el("overlay").style.display = "none";
+      el("err").style.display = "none";
+      if(aksiTertunda){ const aksi = aksiTertunda; aksiTertunda = null; aksi(); }
+    }else{
+      el("err").style.display = "block";
+    }
+  }
+  el("btnBuka").addEventListener("click", cobaBuka);
+  el("kode").addEventListener("keydown", function(e){
+    if(e.key === "Enter") cobaBuka();
+  });
+
+  // Isi awal dari catatan terakhir: meteran awal & harga jual tidak perlu diketik ulang.
+  (function isiAwal(){
+    const data = ambilData().slice().sort((a,b) => b.id - a.id);
+    if(data.length){
+      el("meterAwal").value = data[0].meterAkhir;
+      el("harga").value = data[0].harga;
+    }
+  })();
+  pratinjau();
+  renderStok();
+  render();
+</script>
+</body>
+</html>
