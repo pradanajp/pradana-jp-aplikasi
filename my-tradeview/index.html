@@ -66,6 +66,17 @@
   }
   .live-dot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 1.8s infinite}
   @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(22,199,132,.55)}70%{box-shadow:0 0 0 8px rgba(22,199,132,0)}100%{box-shadow:0 0 0 0 rgba(22,199,132,0)}}
+  .countdown-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .countdown-pill{
+    display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;
+    color:#bdeffc;background:var(--cyan-dim);border:1px solid rgba(34,211,238,.42);
+    padding:6px 11px;border-radius:999px;white-space:nowrap;
+  }
+  .countdown-pill .cd-time{
+    color:#fff;font-size:14px;font-weight:900;letter-spacing:.4px;
+    font-variant-numeric:tabular-nums;
+  }
+  .countdown-pill.ny{color:#fde68a;background:rgba(240,185,11,.10);border-color:rgba(240,185,11,.42)}
   .btn-login{
     display:inline-flex;align-items:center;gap:8px;
     background:#fff;color:#1f2937;border:1px solid #d1d5db;
@@ -112,6 +123,7 @@
   .pair-chip .p-dir{font-size:11px;font-weight:800;letter-spacing:.6px}
   .p-dir.buy{color:var(--green)} .p-dir.sell{color:var(--red)} .p-dir.no{color:var(--grey)}
   .pair-chip .p-status{font-size:10.5px;font-weight:700;color:var(--amber);letter-spacing:.3px}
+  .pair-chip .p-countdown{font-size:10.5px;font-weight:700;color:var(--cyan);font-variant-numeric:tabular-nums;white-space:nowrap}
   .pair-chip.soon{opacity:.62;cursor:not-allowed}
   .pair-chip.soon:hover{border-color:var(--border)}
   .pair-chip.soon .p-dir{color:var(--amber)}
@@ -173,6 +185,17 @@
 
   .signal-date{font-size:12.5px;color:var(--muted);margin-bottom:8px}
   .signal-date b{color:var(--text)}
+  .next-signal{
+    text-align:center;border:1px solid rgba(34,211,238,.42);
+    background:linear-gradient(180deg,var(--cyan-dim),transparent);
+    border-radius:11px;padding:11px 12px;margin-bottom:12px;
+  }
+  .next-signal .ns-label{font-size:12px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:var(--cyan)}
+  .next-signal .ns-time{
+    font-size:30px;line-height:1.15;font-weight:900;letter-spacing:1px;color:#fff;
+    font-variant-numeric:tabular-nums;text-shadow:0 0 22px rgba(34,211,238,.35);
+  }
+  .next-signal .ns-target{font-size:12px;color:var(--muted)}
   .signal-big{
     text-align:center;border-radius:var(--radius);padding:20px 14px 16px;margin-bottom:14px;
     border:1px solid var(--border);
@@ -402,6 +425,11 @@
     .tab-btn{font-size:12.5px;padding:13px 2px}
     .ev-profit{font-size:26px}
     .live-badge{display:none}
+    .header-right{width:100%;margin-left:0}
+    .countdown-bar{width:100%}
+    .countdown-pill{flex:1;justify-content:center;font-size:11.5px;padding:6px 7px}
+    .countdown-pill .cd-time{font-size:13px}
+    .next-signal .ns-time{font-size:27px}
   }
 </style>
 </head>
@@ -416,6 +444,10 @@
       <h1 class="sr-only">My TradeView by Pradana JP</h1>
     </div>
     <div class="header-right">
+      <div class="countdown-bar" aria-label="Hitung mundur sinyal berikutnya">
+        <span class="countdown-pill" data-countdown-sesi="pagi" data-countdown-format="sesi">Sinyal pagi berikutnya dalam <span class="cd-time">--:--:--</span></span>
+        <span class="countdown-pill ny" data-countdown-sesi="new_york" data-countdown-format="sesi">Sinyal New York berikutnya dalam <span class="cd-time">--:--:--</span></span>
+      </div>
       <span class="live-badge"><span class="live-dot"></span>CHART LIVE</span>
       <div id="login_area">
         <button id="btn_login" class="btn-login" type="button" disabled>
@@ -539,6 +571,95 @@ const FALLBACK_PAIRS = [
 const state = { data:null, pairs:[], selected:null, tab:"jurnal", dataError:null,
                 evaluasi:null, evaluasiError:null,
                 backtest:null, backtestError:null };
+
+/* ---------------- countdown sinyal berikutnya ----------------
+   Jadwal terbit sinyal hari kerja (Senin–Jumat), waktu Asia/Jakarta:
+   pagi 06:15 WIB dan New York 20:30 WIB. Hitung mundur memakai
+   jam perangkat pengunjung, targetnya tetap jam WIB tersebut. */
+const JADWAL_SINYAL = {
+  pagi:     { jam:6,  menit:15, label:"Sinyal pagi" },
+  new_york: { jam:20, menit:30, label:"Sinyal New York" }
+};
+const SESI_PAIR = {
+  XAUUSD:"pagi", BTCUSD:"pagi",
+  USDJPY:"new_york", USDCAD:"new_york"
+};
+function sesiPair(p){
+  if(!p) return null;
+  if(p.sinyal && (p.sinyal.sesi === "new_york" || p.sinyal.sesi === "menunggu_new_york")) return "new_york";
+  if(p.sinyal && p.sinyal.sesi === "pagi") return "pagi";
+  if(/new york/i.test(p.label_status || "")) return "new_york";
+  if(/pagi/i.test(p.label_status || "")) return "pagi";
+  return SESI_PAIR[p.pair] || null;
+}
+function bagianTanggalJakarta(sekarang){
+  const bagian = new Intl.DateTimeFormat("en-CA", {
+    timeZone:"Asia/Jakarta", year:"numeric", month:"2-digit", day:"2-digit"
+  }).formatToParts(sekarang);
+  const nilai = {};
+  bagian.forEach(function(b){ nilai[b.type] = Number(b.value); });
+  return nilai;
+}
+function sinyalBerikutnya(sesi, sekarang){
+  const jadwal = JADWAL_SINYAL[sesi];
+  if(!jadwal) return null;
+  const kini = sekarang || new Date();
+  const tgl = bagianTanggalJakarta(kini);
+  for(let tambah = 0; tambah < 8; tambah++){
+    const hari = new Date(Date.UTC(tgl.year, tgl.month - 1, tgl.day + tambah));
+    const hariKerja = hari.getUTCDay();
+    if(hariKerja === 0 || hariKerja === 6) continue;
+    /* Asia/Jakarta = UTC+7 sepanjang tahun, tanpa daylight saving. */
+    const target = new Date(Date.UTC(
+      hari.getUTCFullYear(), hari.getUTCMonth(), hari.getUTCDate(),
+      jadwal.jam - 7, jadwal.menit, 0, 0
+    ));
+    if(target.getTime() > kini.getTime()) return target;
+  }
+  return null;
+}
+function formatHitungMundur(selisihMs){
+  let detik = Math.max(0, Math.ceil(selisihMs / 1000));
+  const hari = Math.floor(detik / 86400);
+  detik -= hari * 86400;
+  const jam = Math.floor(detik / 3600);
+  const menit = Math.floor((detik % 3600) / 60);
+  const sisaDetik = detik % 60;
+  const waktu = [jam, menit, sisaDetik].map(function(n){
+    return String(n).padStart(2, "0");
+  }).join(":");
+  return hari > 0 ? hari + " hari " + waktu : waktu;
+}
+function formatTargetSinyal(target){
+  return new Intl.DateTimeFormat("id-ID", {
+    timeZone:"Asia/Jakarta", weekday:"long", day:"numeric", month:"long",
+    hour:"2-digit", minute:"2-digit", hourCycle:"h23"
+  }).format(target).replace(/\./g, ":") + " WIB";
+}
+function perbaruiCountdown(){
+  const kini = new Date();
+  document.querySelectorAll("[data-countdown-sesi]").forEach(function(el){
+    const sesi = el.getAttribute("data-countdown-sesi");
+    const jadwal = JADWAL_SINYAL[sesi];
+    const target = sinyalBerikutnya(sesi, kini);
+    if(!jadwal || !target) return;
+    const waktu = formatHitungMundur(target.getTime() - kini.getTime());
+    const format = el.getAttribute("data-countdown-format");
+    const labelWaktu = el.querySelector(".cd-time");
+    if(labelWaktu){
+      labelWaktu.textContent = waktu;
+    } else if(format === "ringkas"){
+      el.textContent = "Sinyal berikutnya dalam " + waktu;
+    } else {
+      el.textContent = waktu;
+    }
+    el.title = jadwal.label + " berikutnya: " + formatTargetSinyal(target);
+  });
+  document.querySelectorAll("[data-countdown-target]").forEach(function(el){
+    const target = sinyalBerikutnya(el.getAttribute("data-countdown-target"), kini);
+    if(target) el.textContent = formatTargetSinyal(target);
+  });
+}
 
 /* ---------------- util ---------------- */
 function esc(s){
@@ -721,6 +842,7 @@ function renderPairBar(){
     const aktif = state.selected && p.pair === state.selected.pair;
     const dirLabel = soon ? "SOON"
       : ai.label + (p.sinyal && isNum(p.sinyal.probabilitas_pct) ? " · " + fmtPct(p.sinyal.probabilitas_pct) : "");
+    const sesi = soon ? null : sesiPair(p);
     return '<button type="button" class="pair-chip' + (aktif ? " active" : "") + (soon ? " soon" : "")
       + '" data-pair="' + esc(p.pair) + '" aria-pressed="' + aktif + '"'
       + (soon ? ' disabled aria-disabled="true" title="Soon — belum aktif, strategi sedang dicari"' : "") + '>'
@@ -728,12 +850,15 @@ function renderPairBar(){
       + '<span class="p-sub">' + esc(p.nama || "") + '</span><br>'
       + '<span class="p-dir ' + (soon ? "no" : ai.key) + '">' + dirLabel + '</span>'
       + (p.label_status && !soon ? '<br><span class="p-status">' + esc(p.label_status) + '</span>' : "")
+      + (sesi ? '<br><span class="p-countdown" data-countdown-sesi="' + sesi
+          + '" data-countdown-format="ringkas">Sinyal berikutnya dalam --:--:--</span>' : "")
       + (soon ? '<br><span class="p-status">Belum aktif · strategi sedang dicari</span>' : "")
       + '</button>';
   }).join("");
   Array.prototype.forEach.call(bar.querySelectorAll(".pair-chip"), function(btn){
     btn.addEventListener("click", function(){ pilihPair(btn.getAttribute("data-pair")); });
   });
+  perbaruiCountdown();
 }
 
 function pilihPair(kode){
@@ -966,6 +1091,15 @@ function renderJurnal(){
   if(!p){ el.innerHTML = '<div class="empty">Belum ada pair.</div>'; return; }
   const s = p.sinyal || null;
   let html = "";
+  const sesi = sesiPair(p);
+  if(sesi){
+    html += '<div class="next-signal">'
+      + '<div class="ns-label">Sinyal berikutnya · ' + esc(p.pair) + '</div>'
+      + '<div class="ns-time" data-countdown-sesi="' + sesi + '">--:--:--</div>'
+      + '<div class="ns-target">' + esc(JADWAL_SINYAL[sesi].label)
+      + ' berikutnya <span data-countdown-target="' + sesi + '">—</span></div>'
+      + '</div>';
+  }
 
   if(state.dataError){
     html += '<div class="empty">Data jurnal belum bisa dimuat, jadi sinyal &amp; history '
@@ -1041,6 +1175,7 @@ function renderJurnal(){
   html += '<p class="disclaimer-mini"><b>DYOR.</b> Ini sinyal probabilitas, bukan janji profit. '
         + 'Keputusan investasi adalah kesadaranmu sendiri dan risikonya ditanggung sendiri.</p>';
   el.innerHTML = html;
+  perbaruiCountdown();
 }
 
 /* ---------------- tab Profit Total ---------------- */
@@ -1455,6 +1590,8 @@ document.getElementById("btn_logout").addEventListener("click", function(){
 });
 
 /* ---------------- mulai ---------------- */
+perbaruiCountdown();
+setInterval(perbaruiCountdown, 1000);
 initGoogleLogin();
 muatData();
 muatEvaluasi();
