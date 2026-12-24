@@ -1717,6 +1717,11 @@ function renderJurnal(){
       + '<div class="level sl"><div class="l-lbl">SL</div><div class="l-val">' + fmtHarga(s.sl, p.desimal) + '</div></div>'
       + '</div>';
 
+    if(isNum(p.open_hari_ini)){
+      html += '<div class="tpsl-note">Open hari ini ' + fmtHarga(p.open_hari_ini, p.desimal)
+        + (p.sumber_open ? ' · sumber ' + esc(p.sumber_open) + ' — sama dengan chart' : '')
+        + '</div>';
+    }
     if(isNum(p.tp_sl_poin)){
       const n = Math.round(p.tp_sl_poin).toLocaleString("id-ID");
       const ppp = pointPerPip(p);
