@@ -1251,12 +1251,13 @@ function ringkasanHasilHtml(r, pairObj){
 }
 
 
-/* Modal disarankan (dihitung 2026-12-23 dari backtest 2016-2026):
-   XAUUSD lot 0,01 = 1 oz, 1 point +- $0,01. Drawdown terburuk historis
-   187.150 point = +- $1.872. Posisi terbuka bersamaan maksimum historis
-   10 posisi (Jul 2020); margin kasar leverage 1:100 pada harga emas
-   +- $3.600 = +- $36/posisi, jadi +- $360 untuk 10 posisi. Bantalan
-   floating/spread/slippage sisanya. Total dibulatkan: $3.000.
+/* Modal disarankan (XAUUSD dihitung ulang 2026-12-24 sesudah entry
+   diganti di open, dari backtest 2016-2026): XAUUSD lot 0,01 = 1 oz,
+   1 point +- $0,01. Drawdown terburuk historis entry di open
+   201.840 point = +- $2.018. Posisi terbuka bersamaan maksimum
+   historis 10 posisi; margin kasar leverage 1:100 pada harga emas
+   +- $3.622 = +- $36/posisi, jadi +- $362 untuk 10 posisi. Bantalan
+   floating/spread/slippage sisanya +- $870. Total: $3.250.
    USDJPY lot 0,01: drawdown terburuk historis 16.000 point
    (1 point +- $0,0067) = +- $107; maks 5 posisi bersamaan, margin
    kasar +- $50; dibulatkan $250. Angka historis, bukan jaminan. */
@@ -1264,7 +1265,7 @@ function modalDisarankanHtml(){
   return '<div class="reason-box"><h3>Modal Disarankan · Lot 0,01</h3>'
     + '<div class="ev-stats modal-stats">'
     + '<div class="ev-stat"><div class="es-lbl">XAUUSD (emas)</div>'
-    + '<div class="es-val pos" style="font-size:20px">$3.000</div></div>'
+    + '<div class="es-val pos" style="font-size:20px">$3.250</div></div>'
     + '<div class="ev-stat"><div class="es-lbl">USDJPY</div>'
     + '<div class="es-val pos" style="font-size:20px">$250</div></div>'
     + '<div class="ev-stat"><div class="es-lbl">GBPJPY (pengujian)</div>'
@@ -1278,13 +1279,13 @@ function modalDisarankanHtml(){
     + '<div class="ev-stat"><div class="es-lbl">USDCHF (pengujian)</div>'
     + '<div class="es-val pos" style="font-size:20px">$250</div></div>'
     + '</div>'     + '<p>Kenapa segitu? Emas lot 0,01 bergerak \u00b1$0,01 per point. '
-    + 'Drawdown terburuk backtest 2016\u20132026 adalah 187.150 point '
-    + '(\u00b1$1.872), dan pernah ada 10 posisi terbuka bersamaan '
-    + '(margin kasarnya \u00b1$360 pada leverage 1:100). $3.000 = '
-    + 'drawdown terburuk + margin posisi tumpang tindih + bantalan '
-    + 'floating/spread. Modal $2.000 terlalu mepet: sekali drawdown '
-    + 'seburuk historis datang, sisa ekuitas tinggal \u00b1$128 sebelum '
-    + 'margin, rawan margin call. USDJPY lot 0,01: drawdown terburuk '
+    + 'Drawdown terburuk backtest 2016\u20132026 entry di open adalah '
+    + '201.840 point (\u00b1$2.018), dan pernah ada 10 posisi terbuka '
+    + 'bersamaan (margin kasarnya \u00b1$362 pada leverage 1:100). '
+    + '$3.250 = drawdown terburuk + margin posisi tumpang tindih + '
+    + 'bantalan floating/spread \u00b1$870. Modal $2.000 tidak cukup: '
+    + 'drawdown seburuk historis saja sudah melewatinya, rawan '
+    + 'margin call. USDJPY lot 0,01: drawdown terburuk '
     + 'historis 16.000 point (\u00b1$107), maks 5 posisi bersamaan, '
     + 'jadi $250 cukup sebagai bantalan. GBPJPY (dalam pengujian) '
     + 'lot 0,01: 1 point \u00b1$0,0065, drawdown terburuk historis '
@@ -1298,7 +1299,7 @@ function modalDisarankanHtml(){
     + 'USDCHF 13.743 point (\u00b1$158) jadi $250, SL '
     + '\u00b1$11.</p>'     + '<p>Ini hitungan dari masa lalu, <b>bukan jaminan</b> drawdown '
     + 'berikutnya tidak lebih dalam. Lot lebih besar = modal naik '
-    + 'sebanding (lot 0,02 emas \u2192 \u00b1$6.000). '
+    + 'sebanding (lot 0,02 emas \u2192 \u00b1$6.500). '
     + '<b>DYOR</b> \u2014 sesuaikan dengan kemampuan menanggung rugi.</p></div>';
 }
 
