@@ -200,7 +200,12 @@
     background:linear-gradient(135deg,#0ea5e9,#6366f1 55%,#a855f7);
     box-shadow:0 6px 22px rgba(99,102,241,.45)}
   .pasar-btn.active small{color:#ffe9b0}
-  body.pasar-saham .summary-total,body.pasar-saham [data-history-wrap="backtest_summary"]{display:none}
+  /* Mode saham: clear saham saja — semua elemen forex/emas hilang total
+     (kotak profit berjalan point, countdown sinyal pagi/New York,
+     ringkasan profit & backtest point, alert data forex). */
+  body.pasar-saham .summary-total,body.pasar-saham [data-history-wrap="backtest_summary"],
+  body.pasar-saham .profit-live,body.pasar-saham .countdown-bar,
+  body.pasar-saham #data_alert{display:none !important}
   .saham-row{display:flex;justify-content:space-between;gap:10px;padding:10px 2px;
     border-bottom:1px solid var(--border);font-size:13.5px}
   .saham-row .sr-main{font-weight:800}
@@ -1982,6 +1987,7 @@ function renderEvHasil(ev, judul, kunci){
 function renderEvaluasi(){
   const el = document.getElementById("tab_evaluasi");
   if(!el) return;
+  if(state.pasar && state.pasar !== "forex") return; /* tab ini sedang berisi backtest saham */
   const ev = state.evaluasi;
   if(state.evaluasiError || !ev){
     el.innerHTML = '<div class="empty"><b>Evaluasi pertama belum terbit.</b><br><br>'
@@ -2499,11 +2505,14 @@ function posisiLive(p){
   return { jenis:jenis, profit:profit, arah:arah, harga:h.harga };
 }
 function renderProfitLive(){
+  const box = document.getElementById("profit_live");
+  if(!box) return;
+  /* Mode saham clear saham saja: kotak profit point forex tidak pernah
+     tampil, termasuk saat tick harga live memanggil fungsi ini. */
+  if(state.pasar && state.pasar !== "forex"){ box.hidden = true; return; }
   /* Angka live seksi running di tab My Jurnal ikut bergerak per tick,
      walau kotak profit di atas chart sedang tersembunyi. */
   perbaruiRunningLive();
-  const box = document.getElementById("profit_live");
-  if(!box) return;
   const p = state.selected;
   if(!aksesTerbuka || !state.data || !p || p.status_pair === "soon"){
     box.hidden = true;
@@ -2636,8 +2645,17 @@ function tampilkanSemua(){
   renderProfitLive();
   renderJurnal();
   renderProfit();
+  renderEvaluasi();
   renderSummary();
   renderBacktestSummary();
+  if(state.data){
+    document.getElementById("ft_generated").textContent = state.data.generated_at_wib || "—";
+    document.getElementById("ft_tanggal_sinyal").textContent =
+      state.data.tanggal_sinyal ? fmtTanggalPanjang(state.data.tanggal_sinyal) : "—";
+    document.getElementById("ft_catatan_wrap").style.display = state.data.catatan_data ? "" : "none";
+    if(state.data.catatan_data)
+      document.getElementById("ft_catatan").textContent = state.data.catatan_data;
+  }
 }
 
 function pakaiFallback(pesan){
@@ -3204,6 +3222,15 @@ function tampilkanSaham(){
     ? { pair:x.ticker, nama:x.nama, tv_symbol:x.tv_symbol }
     : { pair:etalase.ticker, nama:etalase.nama, tv_symbol:etalase.tv_symbol });
   document.getElementById("profit_live").hidden = true;
+  document.getElementById("ft_generated").textContent =
+    state.saham ? (state.saham.generated_at_wib || "—") : "—";
+  document.getElementById("ft_tanggal_sinyal").textContent =
+    state.saham && state.saham.tanggal_sinyal
+      ? fmtTanggalPanjang(state.saham.tanggal_sinyal) : "—";
+  document.getElementById("ft_catatan_wrap").style.display =
+    state.saham && state.saham.catatan ? "" : "none";
+  if(state.saham && state.saham.catatan)
+    document.getElementById("ft_catatan").textContent = state.saham.catatan;
   if(aksesTerbuka){
     renderJurnalSaham(); renderProfitSaham(); renderBacktestSaham();
   }
@@ -3237,7 +3264,14 @@ function setPasar(pasar){
     pasar === "forex" ? "Evaluasi" : "Backtest 20 Tahun";
   if(pasar === "forex"){
     if(aksesTerbuka && state.data) tampilkanSemua();
-    else { renderPairBar(); if(state.selected) renderChart(state.selected); }
+    else {
+      renderPairBar(); if(state.selected) renderChart(state.selected);
+      if(aksesTerbuka){
+        document.getElementById("tab_jurnal").innerHTML = '<div class="empty">Memuat data forex…</div>';
+        document.getElementById("tab_profit").innerHTML = '<div class="empty">Memuat data forex…</div>';
+        renderEvaluasi();
+      }
+    }
   } else {
     tampilkanSaham();
   }
