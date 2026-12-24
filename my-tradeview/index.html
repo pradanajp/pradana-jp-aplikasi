@@ -911,7 +911,7 @@ const EMAIL_PEMILIK = "pradanajob@gmail.com"; // akun Pradana: bebas akses tanpa
 /* Urutan tab pair (Pradana 2026-12-23): yang sudah dipakai berdampingan
    di depan — XAUUSD, USDJPY, BTCUSD — sesudahnya bebas. */
 const URUTAN_PAIR = ["XAUUSD","USDJPY","BTCUSD","USDCAD","GBPJPY",
-                     "EURUSD","GBPUSD","AUDUSD","USDCHF","NZDUSD"];
+                     "EURUSD","GBPUSD","AUDUSD","USDCHF"];
 function urutkanPairs(pairs){
   return pairs.slice().sort(function(a,b){
     const ia = URUTAN_PAIR.indexOf(a.pair), ib = URUTAN_PAIR.indexOf(b.pair);
@@ -928,8 +928,7 @@ const FALLBACK_PAIRS = [
   { pair:"EURUSD", nama:"Euro / Dolar AS", tv_symbol:"OANDA:EURUSD", status_pair:"pengujian", label_status:"Dalam pengujian · Bollinger breakout", dapat_diklik:true },
   { pair:"GBPUSD", nama:"Pound / Dolar AS", tv_symbol:"OANDA:GBPUSD", status_pair:"pengujian", label_status:"Dalam pengujian · MACD cross", dapat_diklik:true },
   { pair:"AUDUSD", nama:"Dolar Australia / Dolar AS", tv_symbol:"OANDA:AUDUSD", status_pair:"pengujian", label_status:"Dalam pengujian · RSI14 cross 50", dapat_diklik:true },
-  { pair:"USDCHF", nama:"Dolar AS / Franc Swiss", tv_symbol:"OANDA:USDCHF", status_pair:"pengujian", label_status:"Dalam pengujian · RSI14 mean-reversion", dapat_diklik:true },
-  { pair:"NZDUSD", nama:"Dolar Selandia Baru / Dolar AS", tv_symbol:"OANDA:NZDUSD", status_pair:"soon", label_status:"Soon", dapat_diklik:false }
+  { pair:"USDCHF", nama:"Dolar AS / Franc Swiss", tv_symbol:"OANDA:USDCHF", status_pair:"pengujian", label_status:"Dalam pengujian · RSI14 mean-reversion", dapat_diklik:true }
 ];
 
 const state = { data:null, pairs:[], selected:null, tab:"jurnal", dataError:null,
@@ -1106,7 +1105,7 @@ function fmtPoin(v){
 function poinClass(v){ return !isNum(v) || v === 0 ? "zero" : (v > 0 ? "pos" : "neg"); }
 function pointPerPip(pairObj){
   if(pairObj && isNum(pairObj.point_per_pip) && pairObj.point_per_pip > 0) return pairObj.point_per_pip;
-  const forex = ["EURUSD","GBPUSD","USDJPY","AUDUSD","USDCAD","GBPJPY","USDCHF","NZDUSD"];
+  const forex = ["EURUSD","GBPUSD","USDJPY","AUDUSD","USDCAD","GBPJPY","USDCHF"];
   return pairObj && forex.indexOf(pairObj.pair) >= 0 ? 10 : null;
 }
 function fmtPoint(v, pairObj){
