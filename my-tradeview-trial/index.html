@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My TradeView Trial Gratis by Pradana JP — Coba Sinyal XAUUSD &amp; Saham AS</title>
+<meta name="description" content="Trial gratis My TradeView by Pradana JP: coba sinyal probabilitas XAUUSD dan saham AS, jurnal transparan, profit berjalan. Versi penuh membuka semua pair forex dan saham Indonesia.">
+<link rel="icon" href="../my-tradeview/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070b16;--card:#0d1526;--card2:#111c33;--line:#22345c;--txt:#eef3ff;--mut:#9db0d6;--cyan:#22d3ee;--blue:#3b82f6;--vio:#8b5cf6;--grn:#22c55e;--red:#ef4444;--amb:#f59e0b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 50% -10%,#16264d 0,var(--bg) 60%);color:var(--txt);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:14px 14px 40px}
+.logo{background:#fff;border-radius:18px;padding:10px 16px;text-align:center;border:1.5px solid transparent;background-image:linear-gradient(#fff,#fff),linear-gradient(90deg,var(--cyan),var(--blue),var(--vio));background-origin:border-box;background-clip:padding-box,border-box;box-shadow:0 0 24px rgba(59,130,246,.35)}
+.logo img{max-width:min(420px,88%);height:auto;display:block;margin:0 auto}
+.banner{margin-top:12px;border-radius:16px;padding:14px 16px;background:linear-gradient(90deg,rgba(245,158,11,.18),rgba(139,92,246,.18));border:1.5px solid var(--amb);text-align:center}
+.banner b{font-size:1.05rem;letter-spacing:.02em}.banner .sub{color:var(--mut);font-size:.9rem;margin-top:4px;line-height:1.5}
+.banner .sisa{color:var(--amb);font-weight:800}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.tab{appearance:none;border:1.5px solid var(--line);background:var(--card);color:var(--txt);border-radius:16px;padding:14px 10px;font:inherit;font-weight:800;font-size:1rem;cursor:pointer}
+.tab small{display:block;font-weight:600;color:var(--amb);font-size:.78rem;margin-top:3px}
+.tab.aktif{background:linear-gradient(120deg,var(--blue),var(--vio));border-color:transparent;box-shadow:0 0 18px rgba(99,102,241,.45)}
+.tab.aktif small{color:#ffe9b8}
+.grid{display:grid;grid-template-columns:1.55fr 1fr;gap:14px;align-items:start}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1.5px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+.card h2{margin:0 0 10px;font-size:1rem;letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}
+#chart{height:420px;border-radius:12px;overflow:hidden;background:#0a1120}
+@media(max-width:820px){#chart{height:340px}}
+.pill{display:inline-block;padding:5px 12px;border-radius:999px;background:#16264d;border:1px solid var(--line);font-weight:700;font-size:.85rem}
+.arah{font-size:2.2rem;font-weight:900;letter-spacing:.02em;line-height:1.1}
+.buy{color:var(--grn)}.sell{color:var(--red)}.netral{color:var(--mut)}
+.prob{font-size:1.05rem;font-weight:700;color:var(--cyan)}
+.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.kv div{background:#0a1120;border:1px solid var(--line);border-radius:12px;padding:10px 8px;text-align:center}
+.kv span{display:block;font-size:.72rem;color:var(--mut);font-weight:700;letter-spacing:.06em}
+.kv b{font-size:1.02rem}
+.alasan{color:var(--mut);line-height:1.6;font-size:.92rem}
+.profit{font-size:2rem;font-weight:900}
+.pos{color:var(--grn)}.neg{color:var(--red)}.nol{color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{padding:8px 6px;border-bottom:1px solid #1b2a4a;text-align:left;vertical-align:top}
+th{color:var(--mut);font-size:.74rem;letter-spacing:.05em;text-transform:uppercase}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.74rem;font-weight:800;background:#16264d;border:1px solid var(--line)}
+.badge.tp{background:rgba(34,197,94,.16);color:#4ade80}.badge.sl{background:rgba(239,68,68,.16);color:#f87171}.badge.open{background:rgba(245,158,11,.16);color:#fbbf24}
+.locked{display:flex;flex-wrap:wrap;gap:8px}
+.locked span{padding:8px 12px;border-radius:12px;background:#0a1120;border:1px dashed #33477a;color:var(--mut);font-weight:700;font-size:.88rem}
+.cta{display:block;text-align:center;text-decoration:none;color:#fff;font-weight:900;font-size:1.05rem;padding:16px;border-radius:16px;background:linear-gradient(120deg,var(--blue),var(--vio));box-shadow:0 0 22px rgba(99,102,241,.5);margin:14px 0 6px}
+.harga{text-align:center;color:var(--mut);font-size:.92rem;line-height:1.6}
+.harga b{color:var(--txt)}
+.note{color:var(--mut);font-size:.85rem;line-height:1.65}
+.jeda{background:rgba(245,158,11,.14);border:1px solid var(--amb);border-radius:12px;padding:10px 12px;color:#fcd34d;font-weight:700;font-size:.9rem;line-height:1.5}
+body.kedaluwarsa .sensitif{filter:blur(7px);pointer-events:none;user-select:none}
+#habis{display:none}
+body.kedaluwarsa #habis{display:block}
+footer{color:var(--mut);font-size:.82rem;line-height:1.7;text-align:center;margin-top:18px}
+.saham-card{border:1px solid var(--line);border-radius:14px;padding:13px;margin-bottom:10px;background:#0a1120;cursor:pointer}
+.saham-card:hover{border-color:var(--blue)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="logo"><img src="../my-tradeview/logo.png" alt="My TradeView by Pradana JP"></div>
+
+  <div class="banner">
+    <b>🎁 TRIAL GRATIS — tanpa login, tanpa kode akses</b>
+    <div class="sub">Versi coba terbatas: sinyal <b>XAUUSD (emas)</b> + <b>saham AS</b> saja, masa coba <b>14 hari</b> di perangkat ini.
+    Sinyal baru tampil penuh <b>15 menit</b> setelah terbit (versi penuh: langsung).
+    <span class="sisa" id="sisaTrial"></span></div>
+  </div>
+
+  <div class="card" id="habis" style="border-color:var(--amb);text-align:center">
+    <h2 style="color:var(--amb)">Masa trial 14 hari selesai</h2>
+    <p class="note">Terima kasih sudah mencoba. Sinyal hari ini dan semua pair/saham lain ada di versi penuh.</p>
+    <a class="cta" href="https://lynk.id/tokopradana/6nevqr79040x" target="_blank" rel="noopener">Lanjut ke Versi Penuh — Rp99.000 / 30 hari</a>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab aktif" id="tabEmas" type="button">Emas · XAUUSD<small>TRIAL · sinyal point</small></button>
+    <button class="tab" id="tabSaham" type="button">Saham AS<small>TRIAL · sinyal persen</small></button>
+  </div>
+
+  <div class="grid">
+    <div>
+      <div class="card">
+        <h2 id="chartJudul">Chart Live · XAUUSD (OANDA)</h2>
+        <div id="chart"><p class="note" style="padding:16px">Memuat chart TradingView…</p></div>
+      </div>
+      <div class="card sensitif" id="panelJurnal"></div>
+    </div>
+    <div>
+      <div class="card sensitif" id="panelSinyal"><p class="note">Memuat sinyal…</p></div>
+      <div class="card sensitif" id="panelProfit"></div>
+      <div class="card">
+        <h2>🔒 Hanya di versi penuh</h2>
+        <div class="locked">
+          <span>USDJPY</span><span>BTCUSD</span><span>USDCAD</span><span>GBPJPY</span>
+          <span>EURUSD</span><span>GBPUSD</span><span>AUDUSD</span><span>USDCHF</span>
+          <span>Saham Indonesia</span><span>Sinyal tanpa jeda</span><span>Backtest &amp; evaluasi lengkap</span>
+        </div>
+        <a class="cta" href="https://lynk.id/tokopradana/6nevqr79040x" target="_blank" rel="noopener">Buka Versi Penuh Sekarang</a>
+        <div class="harga"><b>Rp99.000</b> / 30 hari · <b>Rp249.000</b> / 90 hari · <b>Rp749.000</b> / 365 hari<br>
+        1 email boleh 2 perangkat (HP + laptop kantor)</div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <b>My TradeView by Pradana JP</b> · Chart oleh TradingView · Data sinyal sama dengan versi penuh.<br>
+    Probabilitas adalah hasil historis kondisi mirip, bukan jaminan hasil. Backtest bukan trading sungguhan.
+    Keputusan investasi sepenuhnya tanggung jawabmu sendiri (DYOR).<br>
+    <span id="dataInfo"></span>
+  </footer>
+</div>
+
+<script src="https://s3.tradingview.com/tv.js"></script>
+<script>
+"use strict";
+const LYNK = "https://lynk.id/tokopradana/6nevqr79040x";
+const JEDA_MENIT = 15;              /* jeda trial: sinyal penuh 15 menit setelah terbit */
+const TRIAL_HARI = 14;               /* masa coba per perangkat (localStorage) */
+let mode = "emas";                  /* "emas" | "saham" */
+let dataForex = null, dataSaham = null, hargaEmasLive = null, simbolChart = "OANDA:XAUUSD";
+
+/* ---------- masa trial ---------- */
+(function(){
+  const KEY = "mtv_trial_mulai_v1";
+  let mulai = Number(localStorage.getItem(KEY) || 0);
+  if(!mulai){ mulai = Date.now(); localStorage.setItem(KEY, String(mulai)); }
+  const habis = mulai + TRIAL_HARI*24*3600*1000;
+  const sisa = habis - Date.now();
+  const el = document.getElementById("sisaTrial");
+  if(sisa <= 0){ document.body.classList.add("kedaluwarsa"); el.textContent = "Masa trial di perangkat ini sudah selesai."; }
+  else{
+    const hari = Math.floor(sisa/86400000), jam = Math.floor(sisa%86400000/3600000);
+    el.textContent = "Sisa trialmu: " + (hari>0 ? hari+" hari " : "") + jam + " jam.";
+  }
+})();
+
+const fmt = (n,d=2)=> n==null||isNaN(n) ? "—" : Number(n).toLocaleString("id-ID",{minimumFractionDigits:d,maximumFractionDigits:d});
+const fmtInt = n => (n>0?"+":"") + Math.round(n).toLocaleString("id-ID");
+const kelas = n => n>0?"pos":(n<0?"neg":"nol");
+const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function tglIndo(iso){
+  if(!iso) return "—";
+  const d = new Date(iso+"T00:00:00+07:00");
+  return d.toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"Asia/Jakarta"});
+}
+/* jeda trial dari generated_at_wib "YYYY-MM-DD HH:MM WIB" */
+function jedaSisaMenit(generated){
+  const m = String(generated||"").match(/(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2})/);
+  if(!m) return 0;
+  const terbit = new Date(m[1]+"T"+m[2]+":00+07:00").getTime();
+  return Math.max(0, Math.ceil((terbit + JEDA_MENIT*60000 - Date.now())/60000));
+}
+const jedaHtml = sisa => sisa>0
+  ? '<p class="jeda">⏳ Sinyal baru terbit. Di trial, entry/TP/SL tampil penuh dalam ±'+sisa+' menit. Versi penuh langsung tanpa jeda.</p>' : "";
+
+/* ---------- chart ---------- */
+function muatChart(simbol, judul){
+  simbolChart = simbol;
+  document.getElementById("chartJudul").textContent = "Chart Live · " + judul;
+  const box = document.getElementById("chart");
+  box.innerHTML = "";
+  if(typeof TradingView === "undefined" || !TradingView.widget){
+    box.innerHTML = '<p class="note" style="padding:16px">Chart TradingView belum bisa dimuat (koneksi / pemblokir iklan). Sinyal &amp; jurnal tetap tampil.</p>';
+    return;
+  }
+  const holder = document.createElement("div");
+  holder.id = "tv_holder"; holder.style.height = "100%";
+  box.appendChild(holder);
+  new TradingView.widget({
+    container_id:"tv_holder", symbol:simbol, interval:"60", timezone:"Asia/Jakarta",
+    theme:"dark", style:"1", locale:"id", autosize:true, hide_side_toolbar:true,
+    allow_symbol_change:false, support_host:"https://www.tradingview.com"
+  });
+}
+
+/* ---------- emas ---------- */
+function emas(){ return (dataForex?.pairs||[]).find(p=>p.pair==="XAUUSD"); }
+function profitEmasBerjalan(){
+  const x = emas(); if(!x) return null;
+  const harga = hargaEmasLive ?? x.harga_terakhir;
+  let hariIni = 0, lama = 0; const rincian = [];
+  for(const j of x.jurnal.filter(j=>j.status==="terbuka" && j.entry!=null)){
+    let poin = (j.arah==="SELL" ? (j.entry-harga) : (harga-j.entry)) / (x.point||0.01);
+    poin = Math.max(-x.tp_sl_poin, Math.min(x.tp_sl_poin, poin));
+    if(j.tanggal === dataForex.tanggal_sinyal) hariIni += poin; else lama += poin;
+    rincian.push({...j, poin});
+  }
+  return {harga, hariIni, lama, total:hariIni+lama, rincian};
+}
+function renderEmas(){
+  const x = emas(); if(!x) return;
+  const s = x.sinyal, jeda = jedaSisaMenit(dataForex.generated_at_wib);
+  const arahKelas = s.arah==="BUY"?"buy":(s.arah==="SELL"?"sell":"netral");
+  const nilai = v => jeda>0 ? "•••" : fmt(v);
+  document.getElementById("panelSinyal").innerHTML =
+    '<span class="pill">Sinyal '+esc(tglIndo(s.tanggal))+' · TRIAL</span>'+
+    '<div class="arah '+arahKelas+'">'+esc(s.arah)+'</div>'+
+    (s.probabilitas_pct!=null ? '<div class="prob">Probabilitas historis '+fmt(s.probabilitas_pct,1)+'%'+(s.n_historis?' (n='+s.n_historis+')':'')+'</div>' : "")+
+    jedaHtml(jeda)+
+    (s.entry!=null ?
+      '<div class="kv"><div><span>ENTRY</span><b>'+nilai(s.entry)+'</b></div>'+
+      '<div><span>TP (+5.000 pt)</span><b class="pos">'+nilai(s.tp)+'</b></div>'+
+      '<div><span>SL (−5.000 pt)</span><b class="neg">'+nilai(s.sl)+'</b></div></div>'
+      : '<p class="note">Hari ini tidak ada entry — probabilitas tidak cukup kuat. Itu juga sinyal: jangan memaksakan entry.</p>')+
+    '<p class="alasan">'+esc(s.alasan)+'</p>'+
+    '<p class="note">Open hari ini '+fmt(x.open_hari_ini)+' · sumber '+esc(x.sumber_open||"chart")+' — sama dengan chart.</p>';
+  renderProfitEmas();
+  const rows = x.jurnal.slice(0,7).map(j=>{
+    const b = j.status==="TP"?"tp":(j.status==="SL"?"sl":(j.status==="terbuka"?"open":""));
+    const label = {terbuka:"RUNNING",no_trade:"NO TRADE",kedaluwarsa:"KEDALUWARSA",tidak_tertentukan:"BATAL"}[j.status]||j.status;
+    return '<tr><td>'+esc(j.tanggal)+'</td><td><b class="'+(j.arah==="BUY"?"buy":j.arah==="SELL"?"sell":"netral")+'">'+esc(j.arah)+'</b></td>'+
+      '<td>'+(j.entry!=null?fmt(j.entry):"—")+'</td><td><span class="badge '+b+'">'+esc(label)+'</span></td>'+
+      '<td class="'+kelas(j.profit_poin)+'"><b>'+(j.status==="terbuka"?"floating":fmtInt(j.profit_poin)+" pt")+'</b></td></tr>';
+  }).join("");
+  document.getElementById("panelJurnal").innerHTML =
+    '<h2>Jurnal XAUUSD · 7 sinyal terakhir</h2><table><tr><th>Tanggal</th><th>Arah</th><th>Entry</th><th>Status</th><th>Profit</th></tr>'+rows+'</table>'+
+    '<p class="note">Jurnal lengkap semua pair + backtest 2016–2026 ada di versi penuh.</p>';
+}
+function renderProfitEmas(){
+  if(mode!=="emas" || !dataForex) return;
+  const x = emas(), p = profitEmasBerjalan(); if(!x||!p) return;
+  document.getElementById("panelProfit").innerHTML =
+    '<h2>Profit berjalan · XAUUSD</h2>'+
+    '<div class="profit '+kelas(p.total)+'">'+fmtInt(p.total)+' point</div>'+
+    '<p class="note">Sinyal hari ini '+fmtInt(p.hariIni)+' pt + running lama '+fmtInt(p.lama)+' pt · harga live '+fmt(p.harga)+
+    (hargaEmasLive!=null?' (indeks spot OKX, ±2 detik)':' (harga terakhir data)')+'</p>'+
+    '<p class="note">Total jurnal tertutup XAUUSD: <b class="'+kelas(x.profit_total_poin)+'">'+fmtInt(x.profit_total_poin)+' point</b> '+
+    '('+x.ringkasan_hasil.tp.jumlah+' TP / '+x.ringkasan_hasil.sl.jumlah+' SL). Floating belum tertutup, bisa berubah.</p>';
+}
+
+/* ---------- saham AS ---------- */
+function renderSaham(){
+  const a = dataSaham?.pasar?.as; if(!a) return;
+  const jeda = jedaSisaMenit(dataSaham.generated_at_wib);
+  const aktif = [...(a.sinyal_hari_ini||[])];
+  for(const j of a.jurnal.filter(j=>j.status==="terbuka"))
+    if(!aktif.some(s=>s.ticker===j.ticker && s.entry_tgl===j.entry_tgl)) aktif.push(j);
+  const nilai = v => jeda>0 ? "•••" : fmt(v);
+  document.getElementById("panelSinyal").innerHTML =
+    '<span class="pill">Sinyal Saham AS · '+esc(tglIndo(dataSaham.tanggal_sinyal))+' · TRIAL</span>'+
+    jedaHtml(jeda)+
+    (aktif.length ? aktif.map(s=>{
+      const floatPct = s.harga_terakhir&&s.entry ? (s.harga_terakhir/s.entry-1)*100 : 0;
+      return '<div class="saham-card" data-tv="'+esc(s.tv_symbol)+'" data-nama="'+esc(s.ticker+" · "+s.nama)+'">'+
+        '<div class="arah buy" style="font-size:1.5rem">BUY '+esc(s.ticker)+'</div>'+
+        '<div class="prob">'+esc(s.nama)+' · probabilitas historis '+fmt(s.probabilitas_pct,1)+'% (n='+esc(s.n_historis)+')</div>'+
+        '<div class="kv"><div><span>ENTRY (US$)</span><b>'+nilai(s.entry)+'</b></div>'+
+        '<div><span>TP +'+fmt(s.tp_pct,0)+'%</span><b class="pos">'+nilai(s.tp)+'</b></div>'+
+        '<div><span>SL −'+fmt(s.sl_pct,0)+'%</span><b class="neg">'+nilai(s.sl)+'</b></div></div>'+
+        '<p class="alasan">'+esc(s.alasan)+'</p>'+
+        '<p class="note">Strategi '+esc(s.strategi_label||"")+' · floating <b class="'+kelas(floatPct)+'">'+(floatPct>0?"+":"")+fmt(floatPct,2)+'%</b> · tap kartu untuk lihat chart-nya.</p></div>';
+    }).join("")
+    : '<p class="note" style="margin-top:10px">Tidak ada sinyal Saham AS hari ini — tidak ada saham yang lolos syarat. Itu juga sinyal: jangan memaksakan entry.</p>');
+  document.querySelectorAll(".saham-card").forEach(c=>c.addEventListener("click",()=>muatChart(c.dataset.tv, c.dataset.nama)));
+  const pr = a.profit;
+  document.getElementById("panelProfit").innerHTML =
+    '<h2>Profit Saham AS · persen</h2>'+
+    '<div class="profit '+kelas(pr.tertutup_pct+pr.floating_pct)+'">'+fmt(pr.tertutup_pct+pr.floating_pct,2)+'%</div>'+
+    '<p class="note">Tertutup '+fmt(pr.tertutup_pct,2)+'% + floating '+fmt(pr.floating_pct,2)+'% · '+
+    pr.n_tp+' TP / '+pr.n_sl+' SL / '+pr.n_terbuka+' posisi terbuka. Satuan persen, terpisah dari point emas.</p>'+
+    '<p class="note">Backtest 20 tahun strategi ini: CAGR +16,61%/tahun, drawdown terburuk −32,8% (universe saham pemenang hari ini — hasil cenderung terlalu bagus, ditampilkan apa adanya).</p>';
+  const rows = [...a.jurnal].reverse().slice(0,7).map(j=>{
+    const b = j.status==="TP"?"tp":(j.status==="SL"?"sl":(j.status==="terbuka"?"open":""));
+    const pct = j.ret_net_pct ?? j.floating_pct ?? (j.harga_terakhir&&j.entry?(j.harga_terakhir/j.entry-1)*100:0);
+    return '<tr><td>'+esc(j.entry_tgl)+'</td><td><b>'+esc(j.ticker)+'</b> '+esc(j.nama)+'</td>'+
+      '<td>'+fmt(j.entry)+'</td><td><span class="badge '+b+'">'+esc(j.status==="terbuka"?"RUNNING":j.status)+'</span></td>'+
+      '<td class="'+kelas(pct)+'"><b>'+fmt(pct,2)+'%</b></td></tr>';
+  }).join("");
+  document.getElementById("panelJurnal").innerHTML =
+    '<h2>Jurnal Saham AS</h2>'+(rows
+      ? '<table><tr><th>Tanggal</th><th>Saham</th><th>Entry US$</th><th>Status</th><th>Profit</th></tr>'+rows+'</table>'
+      : '<p class="note">Belum ada posisi tercatat.</p>')+
+    '<p class="note">Saham yang muncul berganti-ganti: sistem memindai 20 perusahaan besar AS tiap pagi, yang lolos syarat tampil sebagai sinyal. Saham Indonesia hanya di versi penuh.</p>';
+  if(aktif.length) muatChart(aktif[0].tv_symbol, aktif[0].ticker+" · "+aktif[0].nama);
+}
+
+/* ---------- tab & data ---------- */
+function setMode(m){
+  mode = m;
+  document.getElementById("tabEmas").classList.toggle("aktif", m==="emas");
+  document.getElementById("tabSaham").classList.toggle("aktif", m==="saham");
+  if(m==="emas"){ muatChart("OANDA:XAUUSD","XAUUSD (OANDA)"); renderEmas(); }
+  else renderSaham();
+}
+document.getElementById("tabEmas").addEventListener("click",()=>setMode("emas"));
+document.getElementById("tabSaham").addEventListener("click",()=>setMode("saham"));
+
+async function ambil(path){
+  const r = await fetch(path+"?v="+Date.now(), {cache:"no-store"});
+  if(!r.ok) throw new Error(path+" "+r.status);
+  return r.json();
+}
+(async function(){
+  muatChart("OANDA:XAUUSD","XAUUSD (OANDA)");
+  try{
+    [dataForex, dataSaham] = await Promise.all([
+      ambil("../my-tradeview/data.json"), ambil("../my-tradeview/saham.json")]);
+    document.getElementById("dataInfo").textContent =
+      "Data forex diperbarui "+dataForex.generated_at_wib+" · data saham "+dataSaham.generated_at_wib+".";
+    if(mode==="emas") renderEmas(); else renderSaham();
+  }catch(e){
+    document.getElementById("panelSinyal").innerHTML =
+      '<p class="note">Data sinyal belum bisa dimuat. Coba refresh halaman ini.</p>';
+  }
+  /* harga emas live: indeks spot OKX, sama seperti versi penuh */
+  async function tick(){
+    try{
+      const r = await fetch("https://www.okx.com/api/v5/market/index-tickers?instId=XAU-USD",{cache:"no-store"});
+      const j = await r.json();
+      const px = parseFloat(j?.data?.[0]?.idxPx);
+      if(px>0){ hargaEmasLive = px; renderProfitEmas(); }
+    }catch(e){/* diam: pakai harga terakhir data */}
+  }
+  tick(); setInterval(tick, 2000);
+  setInterval(()=>{ if(mode==="emas") renderEmas(); else renderSaham(); }, 60000); /* jeda trial & tanggal tetap segar */
+})();
+</script>
+</body>
+</html>
