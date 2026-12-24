@@ -189,6 +189,24 @@
     scrollbar-width:thin;scrollbar-color:var(--border) transparent;
     -webkit-overflow-scrolling:touch;
   }
+
+  /* tab pasar: Forex / Saham IDX / Saham AS */
+  .pasar-bar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+  .pasar-btn{flex:1;min-width:110px;padding:12px 10px;border-radius:14px;cursor:pointer;
+    border:1px solid var(--border);background:rgba(255,255,255,.04);color:var(--muted);
+    font-weight:800;font-size:14px;letter-spacing:.3px}
+  .pasar-btn small{display:block;font-weight:700;font-size:10.5px;color:var(--amber);margin-top:2px}
+  .pasar-btn.active{color:#fff;border-color:transparent;
+    background:linear-gradient(135deg,#0ea5e9,#6366f1 55%,#a855f7);
+    box-shadow:0 6px 22px rgba(99,102,241,.45)}
+  .pasar-btn.active small{color:#ffe9b0}
+  body.pasar-saham .summary-total,body.pasar-saham [data-history-wrap="backtest_summary"]{display:none}
+  .saham-row{display:flex;justify-content:space-between;gap:10px;padding:10px 2px;
+    border-bottom:1px solid var(--border);font-size:13.5px}
+  .saham-row .sr-main{font-weight:800}
+  .saham-row .sr-sub{color:var(--muted);font-size:12px}
+  .pct-pos{color:#22c55e;font-weight:800}.pct-neg{color:#ef4444;font-weight:800}
+  .pct-zero{color:var(--muted);font-weight:800}
   .pair-chip{
     flex:0 0 auto;text-align:left;color:var(--text);
     border:1.5px solid transparent;border-radius:12px;
@@ -749,6 +767,11 @@
 </header>
 
 <main>
+  <nav class="pasar-bar" aria-label="Pilihan pasar">
+    <button type="button" class="pasar-btn active" data-pasar="forex">Forex &amp; Emas<small>sinyal point</small></button>
+    <button type="button" class="pasar-btn" data-pasar="idx">Saham Indonesia<small>dalam pengujian · persen</small></button>
+    <button type="button" class="pasar-btn" data-pasar="as">Saham AS<small>utama · persen</small></button>
+  </nav>
   <nav id="pair_bar" class="pair-bar" aria-label="Pilihan pair"></nav>
   <div id="masa_aktif" class="masa-aktif" role="status"></div>
 
@@ -852,7 +875,7 @@
     <b>Disclaimer — DYOR (Do Your Own Research).</b>
     History 2016–2026 adalah <b>backtest strategi, bukan trading sungguhan</b> dan bukan catatan akun nyata.
     Sinyal di My TradeView by Pradana JP adalah sinyal <b>probabilitas</b> berdasarkan data historis,
-    <b>bukan janji profit</b> dan bukan nasihat keuangan. Trading forex, emas, dan kripto berisiko tinggi;
+    <b>bukan janji profit</b> dan bukan nasihat keuangan. Trading forex, emas, kripto, dan saham berisiko tinggi;
     kamu bisa kehilangan sebagian atau seluruh modal. Setiap keputusan investasi adalah kesadaran dan
     tanggung jawabmu sendiri, dan seluruh risiko ditanggung sendiri. Selalu lakukan riset mandiri sebelum membuka posisi.
   </div>
@@ -2607,6 +2630,7 @@ function renderProfitLive(){
 
 /* ---------------- muat data ---------------- */
 function tampilkanSemua(){
+  if(state.pasar !== "forex"){ tampilkanSaham(); return; }
   renderPairBar();
   if(state.selected) renderChart(state.selected);
   renderProfitLive();
@@ -2747,7 +2771,7 @@ function bukaAkses(infoMasaAktif){
   mulaiFeedHarga();
   if(!dataSudahDimuat){
     dataSudahDimuat = true;
-    muatData(); muatEvaluasi(); muatBacktest();
+    muatData(); muatEvaluasi(); muatBacktest(); muatSaham();
   } else {
     tampilkanSemua();
   }
@@ -2758,7 +2782,7 @@ function kunciAkses(pesan, mode){
   aturLayarKunci(mode);
   document.body.classList.add("terkunci");
   hentiFeedHarga();
-  renderPairBar();
+  if(state.pasar !== "forex") tampilkanSaham(); else renderPairBar();
   if(pesan) pesanKunci(pesan, "gagal");
 }
 async function verifikasiKode(email, kode){
@@ -2927,6 +2951,303 @@ document.getElementById("btn_logout").addEventListener("click", function(){
   tampilkanUser(null);
   initGoogleLogin();
 });
+
+
+/* ---------------- Tab Saham IDX / AS ----------------
+   Profit satuan PERSEN, terpisah total dari point forex/emas.
+   IDX dalam pengujian, AS utama. Data saham.json hanya dimuat
+   sesudah akses terbuka (gerbang sama). Keranjang hanya saham
+   likuid besar + filter anti-gorengan (lihat saham.json). */
+state.pasar = "forex";
+state.saham = null;
+state.sahamError = null;
+state.sahamPilih = null;
+const SAHAM_ETALASE = {
+  idx: { ticker:"BBCA", nama:"Bank Central Asia", tv_symbol:"IDX:BBCA" },
+  as:  { ticker:"AAPL", nama:"Apple", tv_symbol:"NASDAQ:AAPL" }
+};
+function fmtUang(v, pasar){
+  if(!isNum(v)) return "—";
+  if(pasar === "idx"){
+    if(v >= 1e12) return "Rp" + (v/1e12).toFixed(2).replace(".",",") + " triliun";
+    if(v >= 1e9) return "Rp" + (v/1e9).toFixed(1).replace(".",",") + " miliar";
+    if(v >= 1e6) return "Rp" + (v/1e6).toFixed(0) + " juta";
+    return "Rp" + Math.round(v).toLocaleString("id-ID");
+  }
+  if(v >= 1e9) return "US$" + (v/1e9).toFixed(2).replace(".",",") + " miliar";
+  if(v >= 1e6) return "US$" + (v/1e6).toFixed(1).replace(".",",") + " juta";
+  return "US$" + Math.round(v).toLocaleString("id-ID");
+}
+function fmtHargaSaham(v, pasar){
+  if(!isNum(v)) return "—";
+  return pasar === "idx"
+    ? "Rp" + Math.round(v).toLocaleString("id-ID")
+    : "US$" + v.toLocaleString("id-ID",{minimumFractionDigits:2,maximumFractionDigits:2});
+}
+function fmtPctTanda(v){
+  if(!isNum(v)) return "—";
+  return (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(2).replace(".",",") + "%";
+}
+function pctClass(v){ return !isNum(v) || v === 0 ? "pct-zero" : (v > 0 ? "pct-pos" : "pct-neg"); }
+function dataPasarSaham(){
+  return state.saham && state.saham.pasar ? state.saham.pasar[state.pasar] : null;
+}
+function daftarSahamTampil(d){
+  /* sinyal hari ini + posisi terbuka lama, tanpa duplikat ticker */
+  const out = [], seen = {};
+  (d.sinyal_hari_ini || []).forEach(function(x){ out.push(x); seen[x.ticker] = 1; });
+  (d.jurnal || []).forEach(function(x){
+    if(x.status === "terbuka" && !seen[x.ticker]){ out.push(x); seen[x.ticker] = 1; }
+  });
+  return out;
+}
+function renderPairBarSaham(){
+  const bar = document.getElementById("pair_bar");
+  const d = dataPasarSaham();
+  if(!aksesTerbuka || !d){
+    const e = SAHAM_ETALASE[state.pasar];
+    bar.innerHTML = '<button type="button" class="pair-chip active">'
+      + '<span class="p-name"><span class="dir-dot no"></span>' + esc(e.ticker) + '</span>'
+      + '<span class="p-sub">' + esc(e.nama) + '</span><br>'
+      + '<span class="p-dir no">🔒 Terkunci</span><br>'
+      + '<span class="p-status">' + (state.pasar === "idx"
+          ? "Saham Indonesia · dalam pengujian" : "Saham AS · utama")
+      + ' · profit persen</span></button>';
+    return;
+  }
+  const daftar = daftarSahamTampil(d);
+  if(!daftar.length){
+    bar.innerHTML = '<div class="empty">Tidak ada sinyal '
+      + esc(d.label) + ' hari ini — tidak ada saham yang lolos syarat. '
+      + 'Itu juga sinyal: jangan memaksakan entry.</div>';
+    return;
+  }
+  if(!state.sahamPilih || !daftar.some(function(x){ return x.ticker === state.sahamPilih; })){
+    state.sahamPilih = daftar[0].ticker;
+  }
+  bar.innerHTML = daftar.map(function(x){
+    const aktif = x.ticker === state.sahamPilih;
+    return '<button type="button" class="pair-chip' + (aktif ? " active" : "")
+      + '" data-saham="' + esc(x.ticker) + '" aria-pressed="' + aktif + '">'
+      + '<span class="p-name"><span class="dir-dot buy"></span>' + esc(x.ticker) + '</span>'
+      + '<span class="p-sub">' + esc(x.nama || "") + '</span><br>'
+      + '<span class="p-dir buy">BUY · ' + fmtPct(x.probabilitas_pct) + '</span><br>'
+      + '<span class="p-status">' + esc(x.strategi_label || "") + '</span>'
+      + '</button>';
+  }).join("");
+  Array.prototype.forEach.call(bar.querySelectorAll("[data-saham]"), function(btn){
+    btn.addEventListener("click", function(){
+      state.sahamPilih = btn.getAttribute("data-saham");
+      tampilkanSaham();
+    });
+  });
+}
+function sahamTerpilih(d){
+  const daftar = daftarSahamTampil(d);
+  return daftar.find(function(x){ return x.ticker === state.sahamPilih; })
+      || daftar[0] || null;
+}
+function likuiditasHtml(x, pasar){
+  const L = x.likuiditas;
+  if(!L) return "";
+  return '<div class="reason-box"><h3>Kenapa saham ini aman dari gorengan?</h3><p>'
+    + esc(x.nama || x.ticker) + ' termasuk keranjang saham likuid besar. '
+    + 'Nilai transaksi rata-rata 20 hari ' + fmtUang(L.nilai_transaksi_20h, pasar)
+    + '/hari, harga terakhir ' + fmtHargaSaham(L.harga_terakhir, pasar)
+    + ', terdaftar ±' + String(L.terdaftar_tahun).replace(".", ",") + ' tahun. '
+    + 'Saham kecil antah-berantah yang sedang digoreng bandar tidak masuk '
+    + 'keranjang sama sekali.</p></div>';
+}
+function renderJurnalSaham(){
+  const el = document.getElementById("tab_jurnal");
+  const d = dataPasarSaham(), pasar = state.pasar;
+  if(state.sahamError){
+    el.innerHTML = '<div class="empty">Data saham belum bisa dimuat ('
+      + esc(state.sahamError) + '). Coba muat ulang halaman ini nanti.</div>';
+    return;
+  }
+  if(!d){ el.innerHTML = '<div class="empty">Memuat sinyal saham…</div>'; return; }
+  let html = '<div class="status-banner"><b>' + esc(d.label) + ' · '
+    + esc(d.status) + '</b><br>Profit satuan <b>persen</b>, terpisah dari '
+    + 'point forex/emas. Maks ' + d.slot_maks + ' posisi terbuka, satu posisi '
+    + 'per emiten. Sinyal ' + esc(fmtTanggalPanjang(state.saham.tanggal_sinyal))
+    + '.</div>';
+  if(d.filter_anti_gorengan){
+    html += '<div class="reason-box"><h3>Filter anti-gorengan</h3><p>'
+      + esc(d.filter_anti_gorengan) + '</p></div>';
+  }
+  const x = sahamTerpilih(d);
+  if(!x){
+    html += '<div class="empty">Tidak ada sinyal BUY hari ini dan tidak ada '
+      + 'posisi terbuka. Sistem memilih diam — itu bagian dari strateginya.</div>';
+  } else {
+    html += '<div class="signal-big buy"><div class="dir">BUY · '
+      + esc(x.ticker) + '</div>'
+      + '<div class="prob">' + esc(x.nama || "") + ' · Probabilitas <b>'
+      + fmtPct(x.probabilitas_pct) + '</b></div>'
+      + '<div class="n-hist">' + esc(x.strategi_label || "")
+      + ' · berdasarkan ' + Math.round(x.n_historis || 0).toLocaleString("id-ID")
+      + ' kejadian historis serupa</div></div>';
+    html += '<div class="levels">'
+      + '<div class="level entry"><div class="l-lbl">ENTRY MARKET PAGI</div>'
+      + '<div class="l-val">' + fmtHargaSaham(x.entry, pasar) + '</div></div>'
+      + '<div class="level tp"><div class="l-lbl">TP +' + x.tp_pct + '%</div>'
+      + '<div class="l-val">' + fmtHargaSaham(x.tp, pasar) + '</div></div>'
+      + '<div class="level sl"><div class="l-lbl">SL −' + x.sl_pct + '%</div>'
+      + '<div class="l-val">' + fmtHargaSaham(x.sl, pasar) + '</div></div></div>';
+    html += '<div class="tpsl-note">Entry: ' + esc(x.entry_jenis || "")
+      + ' · maks ' + x.maks_bar + ' hari bursa, sesudah itu ditutup manual '
+      + 'di harga terakhir · biaya transaksi ' + String(x.biaya_pct).replace(".", ",")
+      + '% sudah dikurangkan dari profit jurnal</div>';
+    if(x.alasan){
+      html += '<div class="reason-box"><h3>Kenapa BUY?</h3><p>'
+        + esc(x.alasan) + '</p></div>';
+    }
+    html += likuiditasHtml(x, pasar);
+  }
+  const terbuka = (d.jurnal || []).filter(function(e){ return e.status === "terbuka"; });
+  html += '<div class="reason-box"><h3>Posisi terbuka (' + terbuka.length
+    + ' dari maks ' + d.slot_maks + ')</h3>';
+  html += terbuka.length ? terbuka.map(function(e){
+    return '<div class="saham-row"><div><span class="sr-main">' + esc(e.ticker)
+      + '</span> <span class="sr-sub">' + esc(e.nama || "") + ' · entry '
+      + fmtHargaSaham(e.entry, pasar) + ' · TP +' + e.tp_pct + '% / SL −'
+      + e.sl_pct + '%</span></div>'
+      + '<span class="' + pctClass(e.floating_pct) + '">'
+      + fmtPctTanda(e.floating_pct) + '</span></div>';
+  }).join("") : '<p>Belum ada posisi terbuka.</p>';
+  html += '</div>';
+  const riwayat = (d.jurnal || []).slice().reverse().slice(0, 30);
+  html += '<div class="reason-box"><h3>Jurnal ' + esc(d.label)
+    + ' (terbaru dulu)</h3>';
+  html += riwayat.length ? riwayat.map(function(e){
+    const hasil = e.status === "terbuka"
+      ? '<span class="' + pctClass(e.floating_pct) + '">'
+        + fmtPctTanda(e.floating_pct) + ' floating</span>'
+      : '<span class="' + pctClass(e.ret_net_pct) + '">' + esc(e.status)
+        + ' ' + fmtPctTanda(e.ret_net_pct) + '</span>';
+    return '<div class="saham-row"><div><span class="sr-main">' + esc(e.ticker)
+      + '</span> <span class="sr-sub">' + esc(fmtTanggal(e.entry_tgl))
+      + ' · ' + esc(e.strategi_label || "") + '</span></div>' + hasil + '</div>';
+  }).join("") : '<p>Jurnal masih kosong — sinyal pertama akan tercatat di sini.</p>';
+  html += '</div>';
+  el.innerHTML = html;
+}
+function renderProfitSaham(){
+  const el = document.getElementById("tab_profit");
+  const d = dataPasarSaham();
+  if(!d){ el.innerHTML = '<div class="empty">Memuat profit saham…</div>'; return; }
+  const pr = d.profit || {};
+  const total = (pr.tertutup_pct || 0) + (pr.floating_pct || 0);
+  el.innerHTML = '<div class="status-banner"><b>Profit Total ' + esc(d.label)
+    + ' · satuan persen</b><br>Tidak dicampur dengan point forex/emas. '
+    + 'Sudah termasuk biaya transaksi ' + String(d.biaya_pct).replace(".", ",")
+    + '% per trade.</div>'
+    + '<div class="signal-big ' + (total >= 0 ? "buy" : "sell") + '">'
+    + '<div class="dir">' + fmtPctTanda(total) + '</div>'
+    + '<div class="prob">tertutup ' + fmtPctTanda(pr.tertutup_pct)
+    + ' · floating terbuka ' + fmtPctTanda(pr.floating_pct) + '</div>'
+    + '<div class="n-hist">TP ' + (pr.n_tp || 0) + ' · SL ' + (pr.n_sl || 0)
+    + ' · kedaluwarsa ' + (pr.n_kedaluwarsa || 0)
+    + ' · terbuka ' + (pr.n_terbuka || 0) + '</div></div>'
+    + '<div class="reason-box"><h3>Cara membaca angka persen ini</h3><p>'
+    + 'Profit persen adalah jumlah return bersih tiap posisi (bukan return '
+    + 'portofolio majemuk). Return portofolio historis dengan slot '
+    + d.slot_maks + ' posisi ada di tab Backtest 20 Tahun, lengkap dengan '
+    + 'drawdown-nya. Riwayat masa lalu tidak menjamin hasil di masa depan.</p></div>';
+}
+function renderBacktestSaham(){
+  const el = document.getElementById("tab_evaluasi");
+  const d = dataPasarSaham();
+  if(!d){ el.innerHTML = '<div class="empty">Memuat backtest saham…</div>'; return; }
+  let html = '<div class="status-banner"><b>Backtest 20 tahun '
+    + esc(d.label) + ' (2006–2026)</b><br>Bukan trading sungguhan. '
+    + 'Universe saham likuid yang dikenal hari ini — survivorship bias, '
+    + 'hasil cenderung terlalu bagus. Drawdown dan tahun negatif '
+    + 'ditampilkan apa adanya.</div>';
+  Object.keys(d.backtest || {}).forEach(function(kode){
+    const b = d.backtest[kode], sim = b.portofolio_slot5 || {};
+    html += '<div class="reason-box"><h3>' + esc(b.label)
+      + ' · TP +' + b.tp_pct + '% / SL −' + b.sl_pct + '%</h3><p>'
+      + 'Trade ' + (b.n_trade || 0).toLocaleString("id-ID")
+      + ' · TP ' + (b.n_tp || 0) + ' · SL ' + (b.n_sl || 0)
+      + ' · winrate ' + fmtPct(b.winrate_pct)
+      + ' · rata-rata ' + fmtPctTanda(b.rata_rata_pct_per_trade) + '/trade<br>'
+      + 'Portofolio maks ' + d.slot_maks + ' posisi: CAGR <b>'
+      + fmtPctTanda(sim.cagr_pct) + '/tahun</b> · drawdown terburuk <b>'
+      + fmtPctTanda(sim.maxdd_pct) + '</b> · tahun positif '
+      + esc(sim.tahun_positif || "—") + ' · modal jadi ±'
+      + String(sim.equity_akhir_x || "—").replace(".", ",") + '×</p>';
+    if(sim.per_tahun_pct){
+      html += Object.keys(sim.per_tahun_pct).sort().map(function(y){
+        const v = sim.per_tahun_pct[y];
+        return '<div class="saham-row"><span class="sr-main">' + y + '</span>'
+          + '<span class="' + pctClass(v) + '">' + fmtPctTanda(v)
+          + '</span></div>';
+      }).join("");
+    }
+    html += '</div>';
+  });
+  html += '<div class="reason-box"><h3>Kejujuran backtest</h3><p>'
+    + 'Belum termasuk slippage antrean, ARA/ARB, suspensi, pajak, dan '
+    + (state.pasar === "as" ? 'kurs/pajak dividen AS. ' : '')
+    + 'Tahun negatif pasti datang; drawdown di atas adalah yang pernah '
+    + 'terjadi, bukan batas terburuk yang mungkin. DYOR.</p></div>';
+  el.innerHTML = html;
+}
+function tampilkanSaham(){
+  renderPairBarSaham();
+  const d = dataPasarSaham();
+  const x = aksesTerbuka && d ? sahamTerpilih(d) : null;
+  const etalase = SAHAM_ETALASE[state.pasar];
+  renderChart(x
+    ? { pair:x.ticker, nama:x.nama, tv_symbol:x.tv_symbol }
+    : { pair:etalase.ticker, nama:etalase.nama, tv_symbol:etalase.tv_symbol });
+  document.getElementById("profit_live").hidden = true;
+  if(aksesTerbuka){
+    renderJurnalSaham(); renderProfitSaham(); renderBacktestSaham();
+  }
+}
+function muatSaham(){
+  fetch("saham.json?v=" + Date.now(), { cache:"no-store" })
+    .then(function(res){
+      if(!res.ok) throw new Error("HTTP " + res.status);
+      return res.json();
+    })
+    .then(function(data){
+      if(!data || !data.pasar) throw new Error("format saham.json tidak sesuai");
+      state.saham = data; state.sahamError = null;
+      if(state.pasar !== "forex") tampilkanSaham();
+    })
+    .catch(function(err){
+      state.sahamError = err.message;
+      if(state.pasar !== "forex") tampilkanSaham();
+    });
+}
+function setPasar(pasar){
+  state.pasar = pasar;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-pasar]"),
+    function(btn){
+      btn.classList.toggle("active", btn.getAttribute("data-pasar") === pasar);
+    });
+  document.body.classList.toggle("pasar-saham", pasar !== "forex");
+  document.getElementById("tabbtn_profit").textContent =
+    pasar === "forex" ? "Profit Total" : "Profit %";
+  document.getElementById("tabbtn_evaluasi").textContent =
+    pasar === "forex" ? "Evaluasi" : "Backtest 20 Tahun";
+  if(pasar === "forex"){
+    if(aksesTerbuka && state.data) tampilkanSemua();
+    else { renderPairBar(); if(state.selected) renderChart(state.selected); }
+  } else {
+    tampilkanSaham();
+  }
+}
+Array.prototype.forEach.call(document.querySelectorAll("[data-pasar]"),
+  function(btn){
+    btn.addEventListener("click", function(){
+      setPasar(btn.getAttribute("data-pasar"));
+    });
+  });
 
 /* ---------------- mulai ---------------- */
 syncHistoryToggles();

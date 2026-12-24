@@ -1,0 +1,761 @@
+{
+ "generated_at_wib": "2026-12-24 09:17 WIB",
+ "tanggal_sinyal": "2026-12-24",
+ "catatan": "Sinyal saham BUY / tidak ada sinyal. Profit satuan PERSEN, terpisah dari point forex/emas. Backtest 20 tahun bukan trading sungguhan; universe saham likuid yang dikenal hari ini (survivorship bias, hasil cenderung terlalu bagus). DYOR.",
+ "pasar": {
+  "idx": {
+   "label": "Saham Indonesia",
+   "status": "dalam pengujian",
+   "mata_uang": "IDR",
+   "slot_maks": 5,
+   "biaya_pct": 0.3,
+   "filter_anti_gorengan": "Keranjang hanya saham likuid besar (30 emiten kelas LQ45/IDX30). Tiap sinyal wajib lolos: nilai transaksi rata-rata 20 hari >= Rp5 miliar/hari, harga >= Rp500, terdaftar >= 3 tahun (bukan IPO baru), dan tidak suspensi. Saham kecil yang sedang digoreng tidak masuk keranjang sama sekali.",
+   "universe": [
+    {
+     "ticker": "BBCA",
+     "nama": "Bank Central Asia",
+     "tv_symbol": "IDX:BBCA",
+     "likuiditas": {
+      "nilai_transaksi_20h": 823083978375,
+      "harga_terakhir": 5950.0,
+      "terdaftar_tahun": 22.1
+     },
+     "lolos_filter": true
+    },
+    {
+     "ticker": "BBRI",
+     "nama": "Bank Rakyat Indonesia",
+     "tv_symbol": "IDX:BBRI",
+     "likuiditas": {
+      "nilai_transaksi_20h": 579269477100,
+      "harga_terakhir": 2990.0,
+      "terdaftar_tahun": 22.5
+     },
+     "lolos_filter": true
+    },
+    {
+     "ticker": "BMRI",
+     "nama": "Bank Mandiri",
+     "tv_symbol": "IDX:BMRI",
+     "likuiditas": {
+      "nilai_transaksi_20h": 458158747450,
+      "harga_terakhir": 3950.0,
+      "terdaftar_tahun": 22.5
+     },
+     "lolos_filter": true
+    },
+    {
+     "ticker": "BBNI",
+     "nama": "Bank Negara Indonesia",
+     "tv_symbol": "IDX:BBNI",
+     "likuiditas": {
+      "nilai_transaksi_20h": 124866085200,
+      "harga_terakhir": 3290.0,
+      "terdaftar_tahun": 22.5
+     },
+     "lolos_filter": true
+    },
+    {
+     "ticker": "TLKM",
+     "nama": "Telkom Indonesia",
+     "tv_symbol": "IDX:TLKM",
+     "likuiditas": {
+      "nilai_transaksi_20h": 272433879350,
+      "harga_terakhir": 2180.0,
+      "terdaftar_tahun": 21.7
+     },
+     "lolos_filter": true
+    },
+    {
+     "ticker": "ASII",
+     "nama": "Astra International",
+     "tv_symbol": "IDX:ASII",
+     "likuiditas": {
+      "nilai_transaksi_20h": 199092587875,
+      "harga_terakhir": 5650.0,
+      "terdaftar_tahun": 22.5
+     },
+     "lolos_filter": true
+    },
+    {
+     "ticker": "UNVR",
+     "nama": "Unilever Indonesia",
+     "tv_symbol": "IDX:UNVR",
+     "likuiditas": {
+      "nilai_transaksi_20h": 27606012175,
+      "harga_terakhir": 1380.0,
+      "terdaftar_tahun": 22.5
+     },
+     "lolos_filter": true
+    },
+    {
+     "ticker": "HMSP",
+     "nama": "HM Sampoerna",
+     "tv_symbol": "IDX:HMSP",
+     "likuiditas": {
+      "nilai_transaksi_20h": 9290801975,
+      "harga_terakhir": 670.0,
+      "terdaftar_tahun": 22.5
+     },
+     "lolos_filter": true
+    },
+    {
+     "ticker": "ICBP",
+     "nama": "Indofood CBP",
+     "tv_symbol": "IDX:ICBP",
+     "likuiditas": {
+      "nilai_transaksi_20h": 26665299125,
+      "harga_terakhir": 6925.0,
+      "terdaftar_tahun": 22.5
+     },
+     "lolos_filter": true
+    },
+    {
+     "ticker": "INDF",
+     "nama": "Indofood Sukses Makmur",
+     "tv_symbol": "IDX:INDF",
+     "likuiditas": {
+      "nilai_transaksi_20h": 39507751375,
+      "harga_terakhir": 7250.0,
+      "terdaftar_tahun": 22.5
+     },
+     "lolos_filter": true
+    },
+    {
+     "ticker": "KLBF",
+     "nama": "Kalbe Farma",
+     "tv_symbol": "IDX:KLBF",
+     "likuiditas": {
+      "nilai_transaksi_20h": 23067831525,
+      "harga_terakhir": 775.0,
+      "terdaftar_tahun": 22.2
+     },
+     "lolos_filter": true
+    },
+    {
+     "ticker": "ADRO",
+     "nama": "Adaro Energy",
+     "tv_symbol": "IDX:ADRO",
+     "likuiditas": {
+      "nilai_transaksi_20h": 86353434500,
+      "harga_terakhir": 2370.0,
+      "terdaftar_tahun": 18.0
+     },
+     "lolos_filter": true
+    },
+    {
+     "ticker": "PTBA",
+     "nama": "Bukit Asam",
+     "tv_symbol": "IDX:PTBA",
+     "likuiditas": {
+      "nilai_transaksi_20h": 39099295100,
+      "harga_terakhir": 2890.0,
+      "terdaftar_tahun": 22.5
+     },
+     "lolos_filter": true
+    },
+    {
+     "ticker": "ANTM",
+     "nama": "Aneka Tambang",
+     "tv_symbol": "IDX:ANTM",
+     "likuiditas": {
+      "nilai_transaksi_20h": 110065819500,
+      "harga_terakhir": 2530.0,
+      "terdaftar_tahun": 19.7
+     },
+     "lolos_filter": true
+    },
+    {
+     "ticker": "INCO",
+     "nama": "Vale Indonesia",
+     "tv_symbol": "IDX:INCO",
+     "likuiditas": {
+      "nilai_transaksi_20h": 35306481700,
+      "harga_terakhir": 3580.0,
+      "terdaftar_tahun": 20.7
+     },
+     "lolos_filter": true
+    },
+    {
+     "ticker": "MDKA",
+     "nama": "Merdeka Copper Gold",
+     "tv_symbol": "IDX:MDKA",
+     "likuiditas": {
+      "nilai_transaksi_20h": 55756948800,
+      "harga_terakhir": 1825.0,
+      "terdaftar_tahun": 11.2
+     },
+     "lolos_filter": true
+    },
+    {
+     "ticker": "BRPT",
+     "nama": "Barito Pacific",
+     "tv_symbol": "IDX:BRPT",
+     "likuiditas": {
+      "nilai_transaksi_20h": 353356149525,
+      "harga_terakhir": 665.0,
+      "terdaftar_tahun": 22.5
+     },
+     "lolos_filter": true
+    },
+    {
+     "ticker": "TPIA",
+     "nama": "Chandra Asri Pacific",
+     "tv_symbol": "IDX:TPIA",
+     "likuiditas": {
+      "nilai_transaksi_20h": 110336469250,
+      "harga_terakhir": 1300.0,
+      "terdaftar_tahun": 14.5
+     },
+     "lolos_filter": true
+    },
+    {
+     "ticker": "AMRT",
+     "nama": "Sumber Alfaria Trijaya",
+     "tv_symbol": "IDX:AMRT",
+     "likuiditas": {
+      "nilai_transaksi_20h": 33287145475,
+      "harga_terakhir": 1085.0,
+      "terdaftar_tahun": 17.5
+     },
+     "lolos_filter": true
+    },
+    {
+     "ticker": "CPIN",
+     "nama": "Charoen Pokphand",
+     "tv_symbol": "IDX:CPIN",
+     "likuiditas": {
+      "nilai_transaksi_20h": 35983185900,
+      "harga_terakhir": 2120.0,
+      "terdaftar_tahun": 20.7
+     },
+     "lolos_filter": true
+    },
+    {
+     "ticker": "EXCL",
+     "nama": "XL Axiata",
+     "tv_symbol": "IDX:EXCL",
+     "likuiditas": {
+      "nilai_transaksi_20h": 24659518150,
+      "harga_terakhir": 1815.0,
+      "terdaftar_tahun": 20.7
+     },
+     "lolos_filter": true
+    },
+    {
+     "ticker": "ISAT",
+     "nama": "Indosat Ooredoo Hutchison",
+     "tv_symbol": "IDX:ISAT",
+     "likuiditas": {
+      "nilai_transaksi_20h": 52619088000,
+      "harga_terakhir": 1340.0,
+      "terdaftar_tahun": 22.3
+     },
+     "lolos_filter": true
+    },
+    {
+     "ticker": "PGAS",
+     "nama": "Perusahaan Gas Negara",
+     "tv_symbol": "IDX:PGAS",
+     "likuiditas": {
+      "nilai_transaksi_20h": 37938017375,
+      "harga_terakhir": 1565.0,
+      "terdaftar_tahun": 22.5
+     },
+     "lolos_filter": true
+    },
+    {
+     "ticker": "JSMR",
+     "nama": "Jasa Marga",
+     "tv_symbol": "IDX:JSMR",
+     "likuiditas": {
+      "nilai_transaksi_20h": 21958658950,
+      "harga_terakhir": 2800.0,
+      "terdaftar_tahun": 18.6
+     },
+     "lolos_filter": true
+    },
+    {
+     "ticker": "SMGR",
+     "nama": "Semen Indonesia",
+     "tv_symbol": "IDX:SMGR",
+     "likuiditas": {
+      "nilai_transaksi_20h": 11066126800,
+      "harga_terakhir": 1395.0,
+      "terdaftar_tahun": 20.7
+     },
+     "lolos_filter": true
+    },
+    {
+     "ticker": "UNTR",
+     "nama": "United Tractors",
+     "tv_symbol": "IDX:UNTR",
+     "likuiditas": {
+      "nilai_transaksi_20h": 62528763125,
+      "harga_terakhir": 24975.0,
+      "terdaftar_tahun": 22.5
+     },
+     "lolos_filter": true
+    },
+    {
+     "ticker": "AKRA",
+     "nama": "AKR Corporindo",
+     "tv_symbol": "IDX:AKRA",
+     "likuiditas": {
+      "nilai_transaksi_20h": 24810949425,
+      "harga_terakhir": 1200.0,
+      "terdaftar_tahun": 20.7
+     },
+     "lolos_filter": true
+    },
+    {
+     "ticker": "MAPI",
+     "nama": "Mitra Adiperkasa",
+     "tv_symbol": "IDX:MAPI",
+     "likuiditas": {
+      "nilai_transaksi_20h": 8343004050,
+      "harga_terakhir": 895.0,
+      "terdaftar_tahun": 21.6
+     },
+     "lolos_filter": true
+    },
+    {
+     "ticker": "BBTN",
+     "nama": "Bank Tabungan Negara",
+     "tv_symbol": "IDX:BBTN",
+     "likuiditas": {
+      "nilai_transaksi_20h": 10983136975,
+      "harga_terakhir": 905.0,
+      "terdaftar_tahun": 16.6
+     },
+     "lolos_filter": true
+    },
+    {
+     "ticker": "INTP",
+     "nama": "Indocement",
+     "tv_symbol": "IDX:INTP",
+     "likuiditas": {
+      "nilai_transaksi_20h": 5254588750,
+      "harga_terakhir": 5900.0,
+      "terdaftar_tahun": 22.5
+     },
+     "lolos_filter": true
+    }
+   ],
+   "sinyal_hari_ini": [],
+   "sinyal_dilewati_slot_penuh": [],
+   "jurnal": [],
+   "profit": {
+    "tertutup_pct": 0,
+    "floating_pct": 0,
+    "n_tp": 0,
+    "n_sl": 0,
+    "n_kedaluwarsa": 0,
+    "n_terbuka": 0
+   },
+   "backtest": {
+    "breakout_volume": {
+     "label": "Breakout 20 hari + volume",
+     "tp_pct": 30.0,
+     "sl_pct": 10.0,
+     "maks_bar": 60,
+     "gerbang_pct": 40.0,
+     "n_trade": 456,
+     "n_tp": 101,
+     "n_sl": 210,
+     "winrate_pct": 32.5,
+     "rata_rata_pct_per_trade": 4.07,
+     "portofolio_slot5": {
+      "cagr_pct": 13.66,
+      "equity_akhir_x": 14.65,
+      "maxdd_pct": -25.6,
+      "trade_diambil": 392,
+      "sinyal_dilewati_slot_penuh": 64,
+      "tahun_positif": "13/21",
+      "per_tahun_pct": {
+       "2006": 44.2,
+       "2007": 58.7,
+       "2008": -14.2,
+       "2009": 92.8,
+       "2010": 57.4,
+       "2011": -6.4,
+       "2012": 11.2,
+       "2013": -4.6,
+       "2014": 8.1,
+       "2015": -8.3,
+       "2016": 55.5,
+       "2017": -5.9,
+       "2018": 5.5,
+       "2019": 26.0,
+       "2020": 10.4,
+       "2021": -10.5,
+       "2022": -2.2,
+       "2023": 20.8,
+       "2024": -15.3,
+       "2025": 24.8,
+       "2026": 4.0
+      }
+     }
+    },
+    "rsi_meanrev": {
+     "label": "RSI14 < 30 (mean-reversion)",
+     "tp_pct": 10.0,
+     "sl_pct": 10.0,
+     "maks_bar": 20,
+     "gerbang_pct": 50.0,
+     "n_trade": 1028,
+     "n_tp": 414,
+     "n_sl": 324,
+     "winrate_pct": 56.1,
+     "rata_rata_pct_per_trade": 0.69,
+     "portofolio_slot5": {
+      "cagr_pct": 1.83,
+      "equity_akhir_x": 1.46,
+      "maxdd_pct": -56.1,
+      "trade_diambil": 803,
+      "sinyal_dilewati_slot_penuh": 225,
+      "tahun_positif": "16/21",
+      "per_tahun_pct": {
+       "2006": 6.1,
+       "2007": 18.0,
+       "2008": -49.4,
+       "2009": 7.3,
+       "2010": 22.6,
+       "2011": 1.8,
+       "2012": 2.5,
+       "2013": 9.4,
+       "2014": 9.9,
+       "2015": -0.9,
+       "2016": 7.1,
+       "2017": 1.5,
+       "2018": 0.7,
+       "2019": 8.7,
+       "2020": -20.8,
+       "2021": 17.5,
+       "2022": 4.6,
+       "2023": 16.3,
+       "2024": -3.0,
+       "2025": 10.7,
+       "2026": -2.3
+      }
+     }
+    }
+   }
+  },
+  "as": {
+   "label": "Saham AS",
+   "status": "utama",
+   "mata_uang": "USD",
+   "slot_maks": 5,
+   "biaya_pct": 0.1,
+   "filter_anti_gorengan": "Keranjang hanya saham likuid besar (20 perusahaan besar AS). Tiap sinyal wajib lolos: nilai transaksi rata-rata 20 hari >= US$20 juta/hari, harga >= US$10, terdaftar >= 3 tahun (bukan IPO baru), dan tidak suspensi. Saham kecil yang sedang digoreng tidak masuk keranjang sama sekali.",
+   "universe": [
+    {
+     "ticker": "AAPL",
+     "nama": "Apple",
+     "tv_symbol": "NASDAQ:AAPL",
+     "likuiditas": {
+      "nilai_transaksi_20h": 15798698927,
+      "harga_terakhir": 341.54,
+      "terdaftar_tahun": 22.9
+     },
+     "lolos_filter": true
+    },
+    {
+     "ticker": "MSFT",
+     "nama": "Microsoft",
+     "tv_symbol": "NASDAQ:MSFT",
+     "likuiditas": {
+      "nilai_transaksi_20h": 13097456027,
+      "harga_terakhir": 458.91,
+      "terdaftar_tahun": 22.9
+     },
+     "lolos_filter": true
+    },
+    {
+     "ticker": "NVDA",
+     "nama": "NVIDIA",
+     "tv_symbol": "NASDAQ:NVDA",
+     "likuiditas": {
+      "nilai_transaksi_20h": 39536957549,
+      "harga_terakhir": 134.93,
+      "terdaftar_tahun": 22.9
+     },
+     "lolos_filter": true
+    },
+    {
+     "ticker": "AMZN",
+     "nama": "Amazon",
+     "tv_symbol": "NASDAQ:AMZN",
+     "likuiditas": {
+      "nilai_transaksi_20h": 11102400648,
+      "harga_terakhir": 272.83,
+      "terdaftar_tahun": 22.9
+     },
+     "lolos_filter": true
+    },
+    {
+     "ticker": "GOOGL",
+     "nama": "Alphabet",
+     "tv_symbol": "NASDAQ:GOOGL",
+     "likuiditas": {
+      "nilai_transaksi_20h": 10233647479,
+      "harga_terakhir": 289.92,
+      "terdaftar_tahun": 22.3
+     },
+     "lolos_filter": true
+    },
+    {
+     "ticker": "META",
+     "nama": "Meta Platforms",
+     "tv_symbol": "NASDAQ:META",
+     "likuiditas": {
+      "nilai_transaksi_20h": 9879134945,
+      "harga_terakhir": 732.04,
+      "terdaftar_tahun": 14.6
+     },
+     "lolos_filter": true
+    },
+    {
+     "ticker": "JPM",
+     "nama": "JPMorgan Chase",
+     "tv_symbol": "NYSE:JPM",
+     "likuiditas": {
+      "nilai_transaksi_20h": 2690983210,
+      "harga_terakhir": 307.5,
+      "terdaftar_tahun": 22.9
+     },
+     "lolos_filter": true
+    },
+    {
+     "ticker": "XOM",
+     "nama": "Exxon Mobil",
+     "tv_symbol": "NYSE:XOM",
+     "likuiditas": {
+      "nilai_transaksi_20h": 2358871022,
+      "harga_terakhir": 158.67,
+      "terdaftar_tahun": 22.9
+     },
+     "lolos_filter": true
+    },
+    {
+     "ticker": "UNH",
+     "nama": "UnitedHealth",
+     "tv_symbol": "NYSE:UNH",
+     "likuiditas": {
+      "nilai_transaksi_20h": 2242149946,
+      "harga_terakhir": 344.11,
+      "terdaftar_tahun": 22.9
+     },
+     "lolos_filter": true
+    },
+    {
+     "ticker": "HD",
+     "nama": "Home Depot",
+     "tv_symbol": "NYSE:HD",
+     "likuiditas": {
+      "nilai_transaksi_20h": 1590350119,
+      "harga_terakhir": 330.44,
+      "terdaftar_tahun": 22.9
+     },
+     "lolos_filter": true
+    },
+    {
+     "ticker": "PG",
+     "nama": "Procter & Gamble",
+     "tv_symbol": "NYSE:PG",
+     "likuiditas": {
+      "nilai_transaksi_20h": 1625800802,
+      "harga_terakhir": 173.94,
+      "terdaftar_tahun": 22.9
+     },
+     "lolos_filter": true
+    },
+    {
+     "ticker": "MA",
+     "nama": "Mastercard",
+     "tv_symbol": "NYSE:MA",
+     "likuiditas": {
+      "nilai_transaksi_20h": 2017777671,
+      "harga_terakhir": 669.88,
+      "terdaftar_tahun": 20.5
+     },
+     "lolos_filter": true
+    },
+    {
+     "ticker": "V",
+     "nama": "Visa",
+     "tv_symbol": "NYSE:V",
+     "likuiditas": {
+      "nilai_transaksi_20h": 2831548068,
+      "harga_terakhir": 438.72,
+      "terdaftar_tahun": 18.7
+     },
+     "lolos_filter": true
+    },
+    {
+     "ticker": "COST",
+     "nama": "Costco",
+     "tv_symbol": "NASDAQ:COST",
+     "likuiditas": {
+      "nilai_transaksi_20h": 2627679676,
+      "harga_terakhir": 1047.7,
+      "terdaftar_tahun": 22.9
+     },
+     "lolos_filter": true
+    },
+    {
+     "ticker": "AVGO",
+     "nama": "Broadcom",
+     "tv_symbol": "NASDAQ:AVGO",
+     "likuiditas": {
+      "nilai_transaksi_20h": 12372382566,
+      "harga_terakhir": 388.94,
+      "terdaftar_tahun": 17.3
+     },
+     "lolos_filter": true
+    },
+    {
+     "ticker": "NFLX",
+     "nama": "Netflix",
+     "tv_symbol": "NASDAQ:NFLX",
+     "likuiditas": {
+      "nilai_transaksi_20h": 2519476628,
+      "harga_terakhir": 63.2,
+      "terdaftar_tahun": 22.9
+     },
+     "lolos_filter": true
+    },
+    {
+     "ticker": "AMD",
+     "nama": "AMD",
+     "tv_symbol": "NASDAQ:AMD",
+     "likuiditas": {
+      "nilai_transaksi_20h": 12696473105,
+      "harga_terakhir": 475.64,
+      "terdaftar_tahun": 22.9
+     },
+     "lolos_filter": true
+    },
+    {
+     "ticker": "CRM",
+     "nama": "Salesforce",
+     "tv_symbol": "NYSE:CRM",
+     "likuiditas": {
+      "nilai_transaksi_20h": 1814930452,
+      "harga_terakhir": 154.69,
+      "terdaftar_tahun": 22.5
+     },
+     "lolos_filter": true
+    },
+    {
+     "ticker": "ORCL",
+     "nama": "Oracle",
+     "tv_symbol": "NYSE:ORCL",
+     "likuiditas": {
+      "nilai_transaksi_20h": 4164477425,
+      "harga_terakhir": 118.06,
+      "terdaftar_tahun": 22.9
+     },
+     "lolos_filter": true
+    },
+    {
+     "ticker": "WMT",
+     "nama": "Walmart",
+     "tv_symbol": "NYSE:WMT",
+     "likuiditas": {
+      "nilai_transaksi_20h": 3056342353,
+      "harga_terakhir": 122.94,
+      "terdaftar_tahun": 22.9
+     },
+     "lolos_filter": true
+    }
+   ],
+   "sinyal_hari_ini": [],
+   "sinyal_dilewati_slot_penuh": [],
+   "jurnal": [
+    {
+     "ticker": "AVGO",
+     "nama": "Broadcom",
+     "tv_symbol": "NASDAQ:AVGO",
+     "strategi": "ema_tren",
+     "strategi_label": "Tren EMA20 > EMA50",
+     "arah": "BUY",
+     "sinyal_tgl": "2026-12-22",
+     "entry_tgl": "2026-12-24",
+     "entry": 388.94,
+     "entry_jenis": "acuan close terakhir — klik market saat pasar buka",
+     "tp": 466.728,
+     "sl": 350.046,
+     "tp_pct": 20.0,
+     "sl_pct": 10.0,
+     "maks_bar": 60,
+     "probabilitas_pct": 49.5,
+     "n_historis": 196,
+     "biaya_pct": 0.1,
+     "alasan": "Tren naik: EMA20 352.59 > EMA50 344.48, close 388.94 di atas EMA20. Probabilitas historis TP 49.5% (n=196) untuk target +20% lawan SL -10%.",
+     "status": "terbuka",
+     "harga_terakhir": 388.94,
+     "likuiditas": {
+      "nilai_transaksi_20h": 12372382566,
+      "harga_terakhir": 388.94,
+      "terdaftar_tahun": 17.3
+     }
+    }
+   ],
+   "profit": {
+    "tertutup_pct": 0,
+    "floating_pct": 0,
+    "n_tp": 0,
+    "n_sl": 0,
+    "n_kedaluwarsa": 0,
+    "n_terbuka": 1
+   },
+   "backtest": {
+    "ema_tren": {
+     "label": "Tren EMA20 > EMA50",
+     "tp_pct": 20.0,
+     "sl_pct": 10.0,
+     "maks_bar": 60,
+     "gerbang_pct": 40.0,
+     "n_trade": 747,
+     "n_tp": 208,
+     "n_sl": 327,
+     "winrate_pct": 38.9,
+     "rata_rata_pct_per_trade": 2.71,
+     "portofolio_slot5": {
+      "cagr_pct": 16.61,
+      "equity_akhir_x": 25.08,
+      "maxdd_pct": -32.8,
+      "trade_diambil": 592,
+      "sinyal_dilewati_slot_penuh": 155,
+      "tahun_positif": "17/21",
+      "per_tahun_pct": {
+       "2006": 11.6,
+       "2007": 31.4,
+       "2008": -20.4,
+       "2009": 33.9,
+       "2010": 42.6,
+       "2011": -9.6,
+       "2012": 3.1,
+       "2013": 70.7,
+       "2014": 5.9,
+       "2015": 24.8,
+       "2016": 46.3,
+       "2017": 37.7,
+       "2018": 3.2,
+       "2019": 8.0,
+       "2020": 24.7,
+       "2021": 23.5,
+       "2022": -18.8,
+       "2023": 29.0,
+       "2024": 42.8,
+       "2025": 10.5,
+       "2026": -6.3
+      }
+     }
+    }
+   }
+  }
+ }
+}
