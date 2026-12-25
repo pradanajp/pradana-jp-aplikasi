@@ -2,7 +2,7 @@
   "generated_at_wib": "2026-12-25 06:15 WIB",
   "tanggal_sinyal": "2026-12-25",
   "sesi_run": "pagi",
-  "catatan_data": "Sumber data sinkron chart sejak 2026-12-24 (keputusan Pradana: sumber data sinyal harus sama dengan chartnya, chart OANDA/TradingView dipertahankan karena mirip MetaTrader): open/high/low/close bar hari berjalan diambil dari simbol chart yang sama (mis. OANDA:XAUUSD) lewat TradingView, jadi open sinyal = open chart. Riwayat ±2 tahun untuk arah/EMA/RSI/probabilitas dan backtest tetap Yahoo Finance; jurnal/backtest lama tidak dirombak. Bila TradingView gagal dihubungi, open hari itu jatuh kembali ke Yahoo dan dicatat apa adanya di data (sumber_open). Arah/EMA/RSI dihitung dari bar selesai terakhir. Probabilitas adalah hasil simulasi historis kondisi mirip (rezim EMA cepat vs EMA lambat dan posisi harga terhadap EMA cepat sama; parameter EMA dari strategi.json, v1 = EMA20/50): entry searah di open hari berikutnya (XAUUSD entry market di harga saat sinyal terbit ±06:15 WIB sejak 2026-12-24, didekati open harian offset 0 di backtest; pair pending lain berjarak offset per pair dan harus terpicu dalam 1 hari bursa), lalu balapan TP vs SL maksimal 10 hari bursa memakai high/low harian; kasus TP dan SL kena di bar yang sama (urutan intraday tidak diketahui) dan kasus tidak terpicu/tidak selesai tidak dihitung. Ini angka historis, bukan jaminan hasil. Profit jurnal memakai point pasar sebenarnya per pair: TP = +jarak TP/SL point, SL = -jarak TP/SL point (XAUUSD +/-5.000 point; forex +/-500 point = +/-50 pips; BTCUSD +/-500 point), bukan konversi poin Traders Family. Total gabungan semua pair dijumlahkan dalam point. Trade terpicu yang TP/SL-nya tidak kena dalam 10 hari bursa (240 bar jam untuk entry New York) berstatus kedaluwarsa dan ditutup di harga close bar terakhir jendela itu: profit/loss floating-nya dicatat apa adanya, bukan 0 point (keputusan Pradana 2026-12-23); kedaluwarsa tidak masuk ember probabilitas dan tidak dihitung winrate. Status pair sejak 2026-12-23: XAUUSD aktif entry pagi market di harga saat sinyal terbit ±06:15 WIB (langsung entry, bukan pending); USDJPY aktif entry di harga open bar 10:00 ET (sinyal terbit ±20:30 WIB, probabilitas dari simulasi entry New York data jam-jaman Yahoo ±730 hari, balapan TP/SL maksimal 240 bar jam); BTCUSD dalam pengujian entry pagi; USDCAD dalam pengujian entry New York; GBPJPY dan AUDUSD dalam pengujian strategi khusus RSI14 cross 50, EURUSD Bollinger breakout, GBPUSD MACD cross, USDCHF RSI14 mean-reversion 30/70 — semuanya entry pagi pending searah dari open, NO TRADE di hari tanpa kondisi strateginya; probabilitas yang tampil adalah winrate historis kondisi yang sama, bukan gerbang keputusan.",
+  "catatan_data": "Sumber data sinkron chart sejak 2026-12-24 (keputusan Pradana: sumber data sinyal harus sama dengan chartnya, chart OANDA/TradingView dipertahankan karena mirip MetaTrader): open/high/low/close bar hari berjalan diambil dari simbol chart yang sama (mis. OANDA:XAUUSD) lewat TradingView, jadi open sinyal = open chart. Riwayat ±2 tahun untuk arah/EMA/RSI/probabilitas dan backtest tetap Yahoo Finance; jurnal/backtest lama tidak dirombak. Bila TradingView gagal dihubungi, open hari itu jatuh kembali ke Yahoo dan dicatat apa adanya di data (sumber_open). Arah/EMA/RSI dihitung dari bar selesai terakhir. Probabilitas adalah hasil simulasi historis kondisi mirip (rezim EMA cepat vs EMA lambat dan posisi harga terhadap EMA cepat sama; parameter EMA dari strategi.json, v1 = EMA20/50): entry searah di open hari berikutnya (XAUUSD entry market di harga saat sinyal terbit ±06:15 WIB sejak 2026-12-24, didekati open harian offset 0 di backtest; pair pending lain berjarak offset per pair dan harus terpicu dalam 1 hari bursa), lalu balapan TP vs SL maksimal 10 hari bursa memakai high/low harian. Sejak 2026-12-25 XAUUSD TP 5.000 : SL 10.000, AUDUSD TP 500 : SL 1.000, USDCHF TP 1.000 : SL 2.000 (SL dobel keputusan Pradana sesudah backtest; pair lain tetap 1:1). Probabilitas tampil pair SL dobel dikalibrasi jujur: peluang TP/SL/kedaluwarsa dari semua trade terpicu historis kondisi mirip + nilai harapan point/trade, bukan winrate TP vs SL saja yang menyesatkan (emas median lama 93,8% padahal TP sungguhan ±37,6%). Sinyal emas mengikuti arah rezim EMA tanpa gerbang probabilitas karena backtest walk-forward 2016-2026 gerbang lama/EV justru memotong profit (tanpa gerbang +1.492.690 point bersih sesudah spread 30). Ini angka historis, bukan jaminan hasil. Profit jurnal memakai point pasar sebenarnya per pair: TP = +tp_poin, SL = -sl_poin (XAUUSD +5.000/-10.000; AUDUSD +500/-1.000; USDCHF +1.000/-2.000), entri lama dinilai jarak aslinya, bukan konversi poin Traders Family. Total gabungan semua pair dijumlahkan dalam point. Trade terpicu yang TP/SL-nya tidak kena dalam 10 hari bursa (240 bar jam untuk entry New York) berstatus kedaluwarsa dan ditutup di harga close bar terakhir jendela itu: profit/loss floating-nya dicatat apa adanya, bukan 0 point (keputusan Pradana 2026-12-23); kedaluwarsa tidak dihitung winrate TP/(TP+SL) tetapi dihitung di peluang tampil pair SL dobel. Status pair sejak 2026-12-23: XAUUSD aktif entry pagi market di harga saat sinyal terbit ±06:15 WIB (langsung entry, bukan pending); USDJPY aktif entry di harga open bar 10:00 ET (sinyal terbit ±20:30 WIB, probabilitas dari simulasi entry New York data jam-jaman Yahoo ±730 hari, balapan TP/SL maksimal 240 bar jam); BTCUSD dalam pengujian entry pagi; USDCAD dalam pengujian entry New York; GBPJPY dan AUDUSD dalam pengujian strategi khusus RSI14 cross 50, EURUSD Bollinger breakout, GBPUSD MACD cross, USDCHF RSI14 mean-reversion 30/70 — semuanya entry pagi pending searah dari open, NO TRADE di hari tanpa kondisi strateginya; probabilitas yang tampil adalah konteks historis kondisi yang sama (pair SL dobel: peluang dari semua trade terpicu), bukan gerbang keputusan.",
   "strategi": {
     "versi": "v1",
     "nama": "EMA20/50 + probabilitas historis kondisi mirip",
@@ -38,7 +38,7 @@
       "point_per_pip": null,
       "status_pair": "aktif",
       "label_status": "Aktif · entry pagi",
-      "keterangan_status": "Pair aktif. Entry pagi market di harga saat sinyal terbit ±06:15 WIB — langsung klik entry, bukan pending dan bukan menunggu open (keputusan Pradana 2026-12-24), TP/SL 5.000 point. Backtest 2016–2026 mendekati entry itu dengan open harian (offset 0): +949.580 point (winrate 58,5%, max drawdown -201.840 point) lawan +874.370 pending 500 point; profit lebih besar, drawdown lebih dalam. Entry pagi terbukti lebih bagus daripada entry New York untuk emas.",
+      "keterangan_status": "Pair aktif. Entry pagi market di harga saat sinyal terbit ±06:15 WIB — langsung klik entry, bukan pending dan bukan menunggu open (keputusan Pradana 2026-12-24), TP 5.000 : SL 10.000 point (SL dobel sejak 2026-12-25, keputusan Pradana sesudah backtest). Backtest 2016–2026 entry open harian (offset 0) bersih sesudah spread 30 point: +1.459.840 point lawan +884.790 pada TP/SL 5.000:5.000, profit factor 1,33, 7/11 tahun positif, max drawdown -270.140 point. Risikonya dobel: satu SL = -10.000 point (±$100 lot 0,01), modal disarankan naik ke ±$4.750. Peluang TP sungguhan historis hanya ±37,6% trade (54,6% kedaluwarsa), jadi probabilitas yang tampil dikalibrasi dari semua trade terpicu, bukan winrate TP vs SL saja.",
       "mode_entry": "pagi",
       "dapat_diklik": true,
       "harga_terakhir": 3646.7,
@@ -54,7 +54,7 @@
         "entry": 3646.7,
         "tp": 3596.7,
         "sl": 3696.7,
-        "alasan": "Tren turun: EMA20 3703.71 < EMA50 3837.91; harga close terakhir 3646.70 di bawah EMA20; RSI14 42.9. Probabilitas historis kondisi mirip 56.9% (n=116: 66 TP, 50 SL), di atas 50%, jadi SELL — langsung entry market di harga saat sinyal terbit (±06:15 WIB), bukan pending, TP/SL 5.000 point dari entry. Backtest mendekati entry ini dengan open harian (offset 0). [Strategi v1: EMA20/50 + probabilitas historis kondisi mirip]",
+        "alasan": "Tren turun: EMA20 3703.71 < EMA50 3837.91; harga close terakhir 3646.70 di bawah EMA20; RSI14 42.9. Probabilitas historis kondisi mirip 56.9% (n=116: 66 TP, 50 SL), di atas 50%, jadi SELL — langsung entry market di harga saat sinyal terbit (±06:15 WIB), bukan pending, TP/SL 5.000 point dari entry. Backtest mendekati entry ini dengan open harian (offset 0). [Strategi v1: EMA20/50 + probabilitas historis kondisi mirip] Catatan transisi 2026-12-25 malam: setting SL dobel diaktifkan sesudah sinyal hari ini terbit, jadi sinyal hari ini tetap memakai jarak aslinya; setting baru berlaku mulai sinyal berikutnya.",
         "sesi": "pagi",
         "status_pair": "aktif",
         "label_status": "Aktif · entry pagi"
@@ -196,7 +196,9 @@
           "profit_poin": 0
         },
         "total_profit_poin": 5000
-      }
+      },
+      "tp_poin": 5000,
+      "sl_poin": 10000
     },
     {
       "pair": "EURUSD",
@@ -283,7 +285,9 @@
           "profit_poin": 0
         },
         "total_profit_poin": 0
-      }
+      },
+      "tp_poin": 1500,
+      "sl_poin": 1500
     },
     {
       "pair": "GBPUSD",
@@ -370,7 +374,9 @@
           "profit_poin": 0
         },
         "total_profit_poin": 0
-      }
+      },
+      "tp_poin": 1000,
+      "sl_poin": 1000
     },
     {
       "pair": "USDJPY",
@@ -458,7 +464,9 @@
           "profit_poin": 0
         },
         "total_profit_poin": 0
-      }
+      },
+      "tp_poin": 500,
+      "sl_poin": 500
     },
     {
       "pair": "AUDUSD",
@@ -471,7 +479,7 @@
       "point_per_pip": 10,
       "status_pair": "pengujian",
       "label_status": "Dalam pengujian · RSI14 cross 50",
-      "keterangan_status": "Dalam pengujian dengan strategi khusus RSI14 cross 50 (bukan mesin EMA): sinyal pagi hanya bila RSI14 close kemarin menembus 50 — tembus naik BUY, tembus turun SELL, tanpa penembusan NO TRADE. Pending stop 200 point (20 pips) searah dari open, TP/SL 500/500 point (50 pips), kedaluwarsa 10 hari tutup harga terakhir. Uji 2016–2026 bersih sesudah spread 15 point: +13.540 point, 164 trade, winrate 60,1%, 8/11 tahun positif — kandidat pengujian, belum terbukti kokoh.",
+      "keterangan_status": "Dalam pengujian dengan strategi khusus RSI14 cross 50 (bukan mesin EMA): sinyal pagi hanya bila RSI14 close kemarin menembus 50 — tembus naik BUY, tembus turun SELL, tanpa penembusan NO TRADE. Pending stop 200 point (20 pips) searah dari open, TP 500 : SL 1.000 point (50 : 100 pips; SL dobel sejak 2026-12-25, keputusan Pradana sesudah backtest), kedaluwarsa 10 hari tutup harga terakhir. Uji 2016–2026 bersih sesudah spread 15 point: +20.031 point lawan +13.540 pada 500:500, 164 trade, profit factor 1,51, 11/11 tahun positif, drawdown terburuk -3.135 point. Risiko per trade dobel (±$10 lot 0,01) — kandidat pengujian, belum terbukti kokoh.",
       "mode_entry": "pagi",
       "dapat_diklik": true,
       "harga_terakhir": 0.65181,
@@ -487,7 +495,7 @@
         "entry": null,
         "tp": null,
         "sl": null,
-        "alasan": "RSI14 close terakhir 40.7 (sebelumnya 38.7) tidak menembus garis 50, jadi NO TRADE. Strategi AUDUSD hanya trade pada hari penembusan RSI14 melewati 50; hari tanpa penembusan memang mayoritas.. Winrate historis kondisi dua arah ±2 tahun terakhir 60.9% (n=23: 14 TP, 9 SL) — konteks historis, bukan gerbang keputusan. Pair ini dalam pengujian (strategi khusus RSI14 cross 50, belum terbukti kokoh). [Strategi AUDUSD: RSI14 cross 50]",
+        "alasan": "RSI14 close terakhir 40.7 (sebelumnya 38.7) tidak menembus garis 50, jadi NO TRADE. Strategi AUDUSD hanya trade pada hari penembusan RSI14 melewati 50; hari tanpa penembusan memang mayoritas.. Winrate historis kondisi dua arah ±2 tahun terakhir 60.9% (n=23: 14 TP, 9 SL) — konteks historis, bukan gerbang keputusan. Pair ini dalam pengujian (strategi khusus RSI14 cross 50, belum terbukti kokoh). [Strategi AUDUSD: RSI14 cross 50] Catatan transisi 2026-12-25 malam: setting SL dobel diaktifkan sesudah sinyal hari ini terbit, jadi sinyal hari ini tetap memakai jarak aslinya; setting baru berlaku mulai sinyal berikutnya.",
         "sesi": "pagi",
         "status_pair": "pengujian",
         "label_status": "Dalam pengujian · RSI14 cross 50"
@@ -545,7 +553,9 @@
           "profit_poin": 0
         },
         "total_profit_poin": 0
-      }
+      },
+      "tp_poin": 500,
+      "sl_poin": 1000
     },
     {
       "pair": "USDCAD",
@@ -633,7 +643,9 @@
           "profit_poin": 0
         },
         "total_profit_poin": -500
-      }
+      },
+      "tp_poin": 500,
+      "sl_poin": 500
     },
     {
       "pair": "GBPJPY",
@@ -720,7 +732,9 @@
           "profit_poin": 0
         },
         "total_profit_poin": 0
-      }
+      },
+      "tp_poin": 2000,
+      "sl_poin": 2000
     },
     {
       "pair": "USDCHF",
@@ -733,7 +747,7 @@
       "point_per_pip": 10,
       "status_pair": "pengujian",
       "label_status": "Dalam pengujian · RSI14 mean-reversion",
-      "keterangan_status": "Dalam pengujian dengan strategi khusus RSI14 mean-reversion (bukan mesin EMA): sinyal pagi hanya bila RSI14 close kemarin ekstrem — di bawah 30 BUY (oversold), di atas 70 SELL (overbought), di tengah NO TRADE. Pending stop 100 point (10 pips) searah dari open, TP/SL 1.000/1.000 point (100 pips), kedaluwarsa 10 hari tutup harga terakhir. Uji 2016–2026 bersih sesudah spread 20 point: +23.936 point, 166 trade, winrate 60,6%, 8/11 tahun positif — kandidat pengujian, belum terbukti kokoh.",
+      "keterangan_status": "Dalam pengujian dengan strategi khusus RSI14 mean-reversion (bukan mesin EMA): sinyal pagi hanya bila RSI14 close kemarin ekstrem — di bawah 30 BUY (oversold), di atas 70 SELL (overbought), di tengah NO TRADE. Pending stop 100 point (10 pips) searah dari open, TP 1.000 : SL 2.000 point (100 : 200 pips; SL dobel sejak 2026-12-25, keputusan Pradana sesudah backtest), kedaluwarsa 10 hari tutup harga terakhir. Uji 2016–2026 bersih sesudah spread 20 point: +29.532 point lawan +24.916 pada 1.000:1.000, 167 trade, profit factor 1,48, 9/11 tahun positif. Risiko per trade dobel (±$22 lot 0,01), modal disarankan ±$300 — kandidat pengujian, belum terbukti kokoh.",
       "mode_entry": "pagi",
       "dapat_diklik": true,
       "harga_terakhir": 0.86215,
@@ -749,7 +763,7 @@
         "entry": null,
         "tp": null,
         "sl": null,
-        "alasan": "RSI14 close terakhir 59.9 tidak ekstrem (di antara 30 dan 70), jadi NO TRADE. Strategi USDCHF hanya trade saat RSI14 oversold (<30, BUY) atau overbought (>70, SELL).. Winrate historis kondisi dua arah ±2 tahun terakhir 65.0% (n=20: 13 TP, 7 SL) — konteks historis, bukan gerbang keputusan. Pair ini dalam pengujian (strategi khusus RSI14 mean-reversion 30/70, belum terbukti kokoh). [Strategi USDCHF: RSI14 mean-reversion 30/70]",
+        "alasan": "RSI14 close terakhir 59.9 tidak ekstrem (di antara 30 dan 70), jadi NO TRADE. Strategi USDCHF hanya trade saat RSI14 oversold (<30, BUY) atau overbought (>70, SELL).. Winrate historis kondisi dua arah ±2 tahun terakhir 65.0% (n=20: 13 TP, 7 SL) — konteks historis, bukan gerbang keputusan. Pair ini dalam pengujian (strategi khusus RSI14 mean-reversion 30/70, belum terbukti kokoh). [Strategi USDCHF: RSI14 mean-reversion 30/70] Catatan transisi 2026-12-25 malam: setting SL dobel diaktifkan sesudah sinyal hari ini terbit, jadi sinyal hari ini tetap memakai jarak aslinya; setting baru berlaku mulai sinyal berikutnya.",
         "sesi": "pagi",
         "status_pair": "pengujian",
         "label_status": "Dalam pengujian · RSI14 mean-reversion"
@@ -807,7 +821,9 @@
           "profit_poin": 0
         },
         "total_profit_poin": 0
-      }
+      },
+      "tp_poin": 1000,
+      "sl_poin": 2000
     },
     {
       "pair": "BTCUSD",
@@ -894,7 +910,9 @@
           "profit_poin": 0
         },
         "total_profit_poin": 0
-      }
+      },
+      "tp_poin": 500,
+      "sl_poin": 500
     }
   ]
 }

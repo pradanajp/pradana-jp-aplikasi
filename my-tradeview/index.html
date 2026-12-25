@@ -1278,13 +1278,13 @@ function ringkasanHasilHtml(r, pairObj){
 }
 
 
-/* Modal disarankan (XAUUSD dihitung ulang 2026-12-24 sesudah entry
-   diganti di open, dari backtest 2016-2026): XAUUSD lot 0,01 = 1 oz,
-   1 point +- $0,01. Drawdown terburuk historis entry di open
-   201.840 point = +- $2.018. Posisi terbuka bersamaan maksimum
-   historis 10 posisi; margin kasar leverage 1:100 pada harga emas
-   +- $3.622 = +- $36/posisi, jadi +- $362 untuk 10 posisi. Bantalan
-   floating/spread/slippage sisanya +- $870. Total: $3.250.
+/* Modal disarankan (XAUUSD dihitung ulang 2026-12-25 sesudah SL
+   dobel TP 5.000 : SL 10.000, dari backtest 2016-2026): XAUUSD
+   lot 0,01 = 1 oz, 1 point +- $0,01, satu SL penuh +- $100.
+   Drawdown floating terburuk historis 285.870 point = +- $2.859;
+   modal $4.750 = drawdown x bantalan +-1,6 dibulatkan ke atas.
+   AUDUSD TP500:SL1000 modal tetap $100; USDCHF TP1000:SL2000
+   modal naik $250 -> $300.
    USDJPY lot 0,01: drawdown terburuk historis 16.000 point
    (1 point +- $0,0067) = +- $107; maks 5 posisi bersamaan, margin
    kasar +- $50; dibulatkan $250. Angka historis, bukan jaminan. */
@@ -1292,7 +1292,7 @@ function modalDisarankanHtml(){
   return '<div class="reason-box"><h3>Modal Disarankan · Lot 0,01</h3>'
     + '<div class="ev-stats modal-stats">'
     + '<div class="ev-stat"><div class="es-lbl">XAUUSD (emas)</div>'
-    + '<div class="es-val pos" style="font-size:20px">$3.250</div></div>'
+    + '<div class="es-val pos" style="font-size:20px">$4.750</div></div>'
     + '<div class="ev-stat"><div class="es-lbl">USDJPY</div>'
     + '<div class="es-val pos" style="font-size:20px">$250</div></div>'
     + '<div class="ev-stat"><div class="es-lbl">GBPJPY (pengujian)</div>'
@@ -1304,15 +1304,16 @@ function modalDisarankanHtml(){
     + '<div class="ev-stat"><div class="es-lbl">AUDUSD (pengujian)</div>'
     + '<div class="es-val pos" style="font-size:20px">$100</div></div>'
     + '<div class="ev-stat"><div class="es-lbl">USDCHF (pengujian)</div>'
-    + '<div class="es-val pos" style="font-size:20px">$250</div></div>'
-    + '</div>'     + '<p>Kenapa segitu? Emas lot 0,01 bergerak \u00b1$0,01 per point. '
-    + 'Drawdown terburuk backtest 2016\u20132026 entry di open adalah '
-    + '201.840 point (\u00b1$2.018), dan pernah ada 10 posisi terbuka '
-    + 'bersamaan (margin kasarnya \u00b1$362 pada leverage 1:100). '
-    + '$3.250 = drawdown terburuk + margin posisi tumpang tindih + '
-    + 'bantalan floating/spread \u00b1$870. Modal $2.000 tidak cukup: '
-    + 'drawdown seburuk historis saja sudah melewatinya, rawan '
-    + 'margin call. USDJPY lot 0,01: drawdown terburuk '
+    + '<div class="es-val pos" style="font-size:20px">$300</div></div>'
+    + '</div>'     + '<p>Kenapa segitu? Emas lot 0,01 bergerak \u00b1$0,01 per point; '
+    + 'sejak 2026-12-25 TP 5.000 : SL 10.000 point, jadi satu SL '
+    + 'penuh \u00b1$100. Drawdown floating terburuk backtest '
+    + '2016\u20132026 setting ini 285.870 point (\u00b1$2.859), dan '
+    + 'posisi bisa tumpang tindih sampai 10 bersamaan. '
+    + '$4.750 = drawdown terburuk \u00d7 bantalan \u00b11,6 (margin + '
+    + 'floating/spread), dibulatkan ke atas. Modal $3.250 yang lama '
+    + 'tidak lagi cukup untuk SL dobel ini, rawan margin call. '
+    + 'USDJPY lot 0,01: drawdown terburuk '
     + 'historis 16.000 point (\u00b1$107), maks 5 posisi bersamaan, '
     + 'jadi $250 cukup sebagai bantalan. GBPJPY (dalam pengujian) '
     + 'lot 0,01: 1 point \u00b1$0,0065, drawdown terburuk historis '
@@ -1322,11 +1323,13 @@ function modalDisarankanHtml(){
     + '\u00b1$0,011): EURUSD drawdown terburuk historis 17.737 '
     + 'point (\u00b1$177) jadi $300, SL sekali kena \u00b1$15; '
     + 'GBPUSD 6.150 point (\u00b1$62) jadi $150, SL \u00b1$10; '
-    + 'AUDUSD 3.800 point (\u00b1$38) jadi $100, SL \u00b1$5; '
-    + 'USDCHF 13.743 point (\u00b1$158) jadi $250, SL '
-    + '\u00b1$11.</p>'     + '<p>Ini hitungan dari masa lalu, <b>bukan jaminan</b> drawdown '
+    + 'AUDUSD TP 500 : SL 1.000 sejak 2026-12-25, drawdown terburuk '
+    + '3.135 point (\u00b1$31) jadi tetap $100, SL penuh \u00b1$10; '
+    + 'USDCHF TP 1.000 : SL 2.000 sejak 2026-12-25, drawdown '
+    + 'terburuk 15.896 point (\u00b1$175) jadi $300, SL penuh '
+    + '\u00b1$22.</p>'     + '<p>Ini hitungan dari masa lalu, <b>bukan jaminan</b> drawdown '
     + 'berikutnya tidak lebih dalam. Lot lebih besar = modal naik '
-    + 'sebanding (lot 0,02 emas \u2192 \u00b1$6.500). '
+    + 'sebanding (lot 0,02 emas \u2192 \u00b1$9.500). '
     + '<b>DYOR</b> \u2014 sesuaikan dengan kemampuan menanggung rugi.</p></div>';
 }
 
@@ -1516,7 +1519,9 @@ function statsBt(t){
   return '<div class="ev-stats">'
     + '<div class="ev-stat"><div class="es-lbl">Trade</div><div class="es-val">' + fmtInt(t.trade) + '</div></div>'
     + '<div class="ev-stat"><div class="es-lbl">TP / SL</div><div class="es-val"><span class="pos">' + fmtInt(t.tp) + '</span> / <span class="neg">' + fmtInt(t.sl) + '</span></div></div>'
-    + '<div class="ev-stat"><div class="es-lbl">Winrate</div><div class="es-val">' + fmtPct(t.winrate_pct) + '</div></div>'
+    + '<div class="ev-stat"><div class="es-lbl">Winrate TP/(TP+SL)</div><div class="es-val">' + fmtPct(t.winrate_pct) + '</div></div>'
+    + '<div class="ev-stat"><div class="es-lbl">TP dari Semua Terpicu</div><div class="es-val">'
+    + fmtPct((t.tp + t.sl + t.kedaluwarsa + t.ambigu) > 0 ? t.tp / (t.tp + t.sl + t.kedaluwarsa + t.ambigu) * 100 : null) + '</div></div>'
     + '<div class="ev-stat"><div class="es-lbl">No Trade</div><div class="es-val">' + fmtInt(t.no_trade) + '</div></div>'
     + '<div class="ev-stat"><div class="es-lbl">Tidak Terpicu</div><div class="es-val">' + fmtInt(t.tidak_terpicu) + '</div></div>'
     + '<div class="ev-stat"><div class="es-lbl">Ambigu / Kedaluwarsa</div><div class="es-val">' + fmtInt(t.ambigu) + ' / ' + fmtInt(t.kedaluwarsa) + '</div></div>'
@@ -1601,7 +1606,7 @@ function renderBacktestProfit(p){
     html += '<div class="profit-hero"><div class="ph-lbl">Total Backtest · ' + esc(p.pair) + '</div>'
       + '<div class="ph-val ' + poinClass(bp.total.profit_poin) + '">' + fmtPoin(bp.total.profit_poin) + '</div>'
       + '<div class="ph-unit">' + satuanPoint(p, bp.total.profit_poin) + ' · ' + fmtInt(bp.total.tp) + ' TP / '
-      + fmtInt(bp.total.sl) + ' SL · winrate ' + fmtPct(bp.total.winrate_pct) + '</div></div>';
+      + fmtInt(bp.total.sl) + ' SL · winrate TP/(TP+SL) ' + fmtPct(bp.total.winrate_pct) + '</div></div>';
   }
   html += '<div class="profit-list">';
   (state.backtest.pairs || []).forEach(function(x){
@@ -1733,8 +1738,14 @@ function renderJurnal(){
     }
     html += '<div class="signal-big ' + ai.key + '">'
       + '<div class="dir">' + ai.label + '</div>'
-      + '<div class="prob">Probabilitas <b>' + fmtPct(s.probabilitas_pct) + '</b></div>'
+      + '<div class="prob">' + esc(s.probabilitas_label || "Probabilitas") + ' <b>' + fmtPct(s.probabilitas_pct) + '</b></div>'
       + (prob !== null ? '<div class="prob-bar"><div class="prob-fill" style="width:' + prob + '%"></div></div>' : "")
+      + (isNum(s.peluang_sl_pct) ? '<div class="n-hist">Peluang SL ' + fmtPct(s.peluang_sl_pct)
+          + ' · kedaluwarsa ' + fmtPct(s.peluang_kedaluwarsa_pct)
+          + (isNum(s.ev_poin_per_trade) ? ' · nilai harapan historis '
+             + (s.ev_poin_per_trade > 0 ? '+' : '') + Math.round(s.ev_poin_per_trade).toLocaleString("id-ID")
+             + ' point/trade sesudah spread' : '')
+          + ' — frekuensi historis, bukan jaminan</div>' : "")
       + (isNum(s.n_historis) ? '<div class="n-hist">berdasarkan ' + Math.round(s.n_historis).toLocaleString("id-ID") + ' kejadian historis serupa</div>' : "")
       + '</div>';
 
@@ -1750,11 +1761,18 @@ function renderJurnal(){
         + (p.sumber_open ? ' · sumber ' + esc(p.sumber_open) + ' — sama dengan chart' : '')
         + '</div>';
     }
-    if(isNum(p.tp_sl_poin)){
-      const n = Math.round(p.tp_sl_poin).toLocaleString("id-ID");
+    if(isNum(p.tp_poin) || isNum(p.tp_sl_poin)){
+      const tpN = Math.round(isNum(s.entry) && isNum(s.tp) && isNum(p.point) && p.point > 0
+        ? Math.abs(s.tp - s.entry) / p.point
+        : (isNum(p.tp_poin) ? p.tp_poin : p.tp_sl_poin));
+      const slN = Math.round(isNum(s.entry) && isNum(s.sl) && isNum(p.point) && p.point > 0
+        ? Math.abs(s.sl - s.entry) / p.point
+        : (isNum(p.sl_poin) ? p.sl_poin : p.tp_sl_poin));
       const ppp = pointPerPip(p);
-      const pips = ppp ? ' (' + Math.round(p.tp_sl_poin / ppp).toLocaleString("id-ID") + ' pips)' : '';
-      html += '<div class="tpsl-note">TP ' + n + ' : SL ' + n + ' point' + pips + '</div>';
+      const pips = ppp ? ' (' + Math.round(tpN / ppp).toLocaleString("id-ID") + ' : '
+        + Math.round(slN / ppp).toLocaleString("id-ID") + ' pips)' : '';
+      html += '<div class="tpsl-note">TP ' + tpN.toLocaleString("id-ID")
+        + ' : SL ' + slN.toLocaleString("id-ID") + ' point' + pips + '</div>';
     }
 
     if(s.alasan){
@@ -2460,11 +2478,16 @@ function posisiLive(p){
   const s = p.sinyal;
   const arah = String(s.arah || "").toUpperCase().trim();
   if(arah !== "BUY" && arah !== "SELL") return { jenis:"no_trade", profit:0, arah:arah };
-  const tpSl = isNum(p.tp_sl_poin) ? p.tp_sl_poin : null;
+  const tpPoin = isNum(s.tp) && isNum(s.entry) && isNum(p.point) && p.point > 0
+    ? Math.abs(s.tp - s.entry) / p.point
+    : (isNum(p.tp_poin) ? p.tp_poin : (isNum(p.tp_sl_poin) ? p.tp_sl_poin : null));
+  const slPoin = isNum(s.sl) && isNum(s.entry) && isNum(p.point) && p.point > 0
+    ? Math.abs(s.sl - s.entry) / p.point
+    : (isNum(p.sl_poin) ? p.sl_poin : (isNum(p.tp_sl_poin) ? p.tp_sl_poin : null));
   const j = (p.jurnal || []).find(function(e){ return e.tanggal === s.tanggal; });
   const jStatus = j ? String(j.status || "").toLowerCase() : "";
-  if(jStatus === "tp" && tpSl) return { jenis:"tp", profit:tpSl, arah:arah };
-  if(jStatus === "sl" && tpSl) return { jenis:"sl", profit:-tpSl, arah:arah };
+  if(jStatus === "tp" && tpPoin) return { jenis:"tp", profit:tpPoin, arah:arah };
+  if(jStatus === "sl" && slPoin) return { jenis:"sl", profit:-slPoin, arah:arah };
   if(!isNum(s.entry) || !isNum(p.point) || p.point <= 0){
     return { jenis:"menunggu_entry", profit:0, arah:arah, jarak:null };
   }
@@ -2497,10 +2520,8 @@ function posisiLive(p){
     || (isNum(p.entry_offset_poin) && p.entry_offset_poin === 0);
   if(!terpicu) return { jenis:"menunggu_entry", profit:0, arah:arah, jarak:Math.abs(mentah), harga:h.harga };
   let profit = mentah, jenis = "terbuka";
-  if(tpSl){
-    if(profit >= tpSl){ profit = tpSl; jenis = "tp"; }
-    else if(profit <= -tpSl){ profit = -tpSl; jenis = "sl"; }
-  }
+  if(tpPoin && profit >= tpPoin){ profit = tpPoin; jenis = "tp"; }
+  else if(slPoin && profit <= -slPoin){ profit = -slPoin; jenis = "sl"; }
   return { jenis:jenis, profit:profit, arah:arah, harga:h.harga };
 }
 function renderProfitLive(){
