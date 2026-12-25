@@ -1,5 +1,5 @@
 {
-  "generated_at_wib": "2026-12-25 20:29 WIB",
+  "generated_at_wib": "2026-12-25 20:37 WIB",
   "tanggal_sinyal": "2026-12-25",
   "sesi_run": "new_york",
   "pasar": {
@@ -871,7 +871,7 @@
       "keterangan_status": "Dalam pengujian. Tetap entry pagi pending 200 poin dari open, TP/SL 500 point. Backtest harian 2016–2026 +6.453 point, tetapi uji ±2 tahun terakhir entry pagi maupun New York sama-sama loss, jadi belum terbukti kokoh.",
       "mode_entry": "pagi",
       "dapat_diklik": true,
-      "harga_terakhir": 49560.0,
+      "harga_terakhir": 49623.0,
       "open_hari_ini": null,
       "sumber_open": "libur_pasar",
       "high_hari_ini": null,
