@@ -84,6 +84,14 @@
   }
   .live-dot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 1.8s infinite}
   @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(22,199,132,.55)}70%{box-shadow:0 0 0 8px rgba(22,199,132,0)}100%{box-shadow:0 0 0 0 rgba(22,199,132,0)}}
+  .pasar-status{display:none;margin:0 0 14px;padding:13px 16px;border-radius:16px;
+    border:1.5px solid rgba(240,185,11,.55);color:#fde9a8;font-size:14px;line-height:1.55;
+    background:linear-gradient(180deg,rgba(52,40,8,.92),rgba(38,29,6,.92));
+    box-shadow:0 0 18px rgba(240,185,11,.16)}
+  .pasar-status.show{display:block}
+  .pasar-status b{color:#fff}
+  .live-badge.libur{color:#fde9a8}
+  .live-badge.libur .live-dot{background:#f0b90b;animation:none}
   .countdown-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
   .countdown-pill{
     display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;
@@ -772,6 +780,7 @@
 </header>
 
 <main>
+  <div id="pasar_status" class="pasar-status" role="status"></div>
   <nav class="pasar-bar" aria-label="Pilihan pasar">
     <button type="button" class="pasar-btn active" data-pasar="forex">Forex &amp; Emas<small>sinyal point</small></button>
     <button type="button" class="pasar-btn" data-pasar="idx">Saham Indonesia<small>dalam pengujian · persen</small></button>
@@ -964,15 +973,83 @@ function bagianTanggalJakarta(sekarang){
   bagian.forEach(function(b){ nilai[b.type] = Number(b.value); });
   return nilai;
 }
+/* Kalender hari libur pasar — sama persis dengan update_sinyal.py
+   (keputusan Pradana 2026-12-25: sinyal tidak terbit selama libur).
+   Ubah dua-duanya. Tanggal di sini tanggal kalender WIB. */
+function paskahUTC(tahun){
+  const a = tahun % 19, b = Math.floor(tahun / 100), c = tahun % 100;
+  const d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25);
+  const g = Math.floor((b - f + 1) / 3);
+  const h = (19 * a + b - d - g + 15) % 30;
+  const i = Math.floor(c / 4), k = c % 4;
+  const l = (32 + 2 * e + 2 * i - h - k) % 7;
+  const m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const bulan = Math.floor((h + l - 7 * m + 114) / 31);
+  const hari = (h + l - 7 * m + 114) % 31 + 1;
+  return Date.UTC(tahun, bulan - 1, hari);
+}
+function liburPasarUTC(msHari){
+  /* msHari = Date.UTC(tahun, bulan-1, tanggal). Nama libur atau null. */
+  const d = new Date(msHari);
+  const tahun = d.getUTCFullYear();
+  const tetap = [[0,1,"Tahun Baru"],[11,25,"Natal"],[11,26,"Boxing Day"]];
+  for(let y = tahun - 1; y <= tahun + 1; y++){
+    for(let j = 0; j < tetap.length; j++){
+      const t = Date.UTC(y, tetap[j][0], tetap[j][1]);
+      if(t === msHari) return tetap[j][2];
+      const wd = new Date(t).getUTCDay(); /* 0=Minggu ... 6=Sabtu */
+      if(wd === 6 && msHari === t - 86400000) return tetap[j][2] + " (libur teramati)";
+      if(wd === 0 && msHari === t + 86400000) return tetap[j][2] + " (libur teramati)";
+    }
+  }
+  if(msHari === paskahUTC(tahun) - 2 * 86400000) return "Jumat Agung";
+  const nov1 = Date.UTC(tahun, 10, 1);
+  const kamisPertama = nov1 + ((4 - new Date(nov1).getUTCDay() + 7) % 7) * 86400000;
+  if(msHari === kamisPertama + 21 * 86400000) return "Thanksgiving AS";
+  return null;
+}
+function namaLiburUTC(msHari){
+  const nama = liburPasarUTC(msHari);
+  if(nama) return nama;
+  const wd = new Date(msHari).getUTCDay();
+  return (wd === 0 || wd === 6) ? "Akhir pekan" : null;
+}
+function hariBursaUTC(msHari){ return namaLiburUTC(msHari) === null; }
+function liburHariIniWIB(sekarang){
+  const tgl = bagianTanggalJakarta(sekarang || new Date());
+  return namaLiburUTC(Date.UTC(tgl.year, tgl.month - 1, tgl.day));
+}
+function pasarTutupSekarang(){ return liburHariIniWIB() !== null; }
+let statusPasarTerakhir = null;
+function renderStatusPasar(){
+  const el = document.getElementById("pasar_status");
+  if(!el) return;
+  const nama = liburHariIniWIB();
+  const kunci = nama || "";
+  if(kunci === statusPasarTerakhir) return;
+  statusPasarTerakhir = kunci;
+  const badge = document.querySelector(".live-badge");
+  if(badge){
+    badge.classList.toggle("libur", !!nama);
+    badge.innerHTML = '<span class="live-dot"></span>' + (nama ? "PASAR LIBUR" : "CHART LIVE");
+  }
+  if(!nama){ el.className = "pasar-status"; el.innerHTML = ""; return; }
+  const target = sinyalBerikutnya("pagi", new Date());
+  el.className = "pasar-status show";
+  el.innerHTML = "🏖 <b>Libur pasar — " + esc(nama) + ".</b> Pasar forex &amp; emas tutup, "
+    + "sinyal tidak terbit hari ini dan tidak ada entry yang bisa dieksekusi. "
+    + "Harga yang masih bergerak di bursa kripto (OKX) <b>bukan harga eksekusi</b> "
+    + "forex/emas dan tidak dipakai menghitung profit. "
+    + (target ? "Sinyal pagi berikutnya <b>" + esc(formatTargetSinyal(target)) + "</b>." : "");
+}
 function sinyalBerikutnya(sesi, sekarang){
   const jadwal = JADWAL_SINYAL[sesi];
   if(!jadwal) return null;
   const kini = sekarang || new Date();
   const tgl = bagianTanggalJakarta(kini);
-  for(let tambah = 0; tambah < 8; tambah++){
+  for(let tambah = 0; tambah < 14; tambah++){
     const hari = new Date(Date.UTC(tgl.year, tgl.month - 1, tgl.day + tambah));
-    const hariKerja = hari.getUTCDay();
-    if(hariKerja === 0 || hariKerja === 6) continue;
+    if(!hariBursaUTC(hari.getTime())) continue;
     /* Asia/Jakarta = UTC+7 sepanjang tahun, tanpa daylight saving. */
     const target = new Date(Date.UTC(
       hari.getUTCFullYear(), hari.getUTCMonth(), hari.getUTCDate(),
@@ -1001,6 +1078,7 @@ function formatTargetSinyal(target){
   }).format(target).replace(/\./g, ":") + " WIB";
 }
 function perbaruiCountdown(){
+  renderStatusPasar();
   const kini = new Date();
   document.querySelectorAll("[data-countdown-sesi]").forEach(function(el){
     const sesi = el.getAttribute("data-countdown-sesi");
@@ -1201,6 +1279,7 @@ function statusInfo(status){
   if(s === "MENUNGGU_ENTRY") return { key:"open", label:"Menunggu Entry" };
   if(s === "AMBIGU") return { key:"no", label:"Ambigu" };
   if(s === "KEDALUWARSA") return { key:"exp", label:"Kedaluwarsa" };
+  if(s === "LIBUR") return { key:"no", label:"Libur Pasar · Tidak Berlaku" };
   return { key:"open", label:"Terbuka" };
 }
 function profitPair(p){
@@ -1736,9 +1815,13 @@ function renderJurnal(){
         + (infoTgl.penanda ? '<div><span class="st-penanda">' + esc(infoTgl.penanda) + '</span></div>' : "")
         + '</div>';
     }
+    const liburSinyal = s.sesi === "libur" || !!s.libur_pasar;
     html += '<div class="signal-big ' + ai.key + '">'
-      + '<div class="dir">' + ai.label + '</div>'
-      + '<div class="prob">' + esc(s.probabilitas_label || "Probabilitas") + ' <b>' + fmtPct(s.probabilitas_pct) + '</b></div>'
+      + '<div class="dir">' + (liburSinyal ? "LIBUR PASAR" : ai.label) + '</div>'
+      + (liburSinyal
+        ? '<div class="prob">' + esc(s.libur_pasar || "Pasar tutup")
+          + ' — sinyal tidak terbit hari ini</div>'
+        : '<div class="prob">' + esc(s.probabilitas_label || "Probabilitas") + ' <b>' + fmtPct(s.probabilitas_pct) + '</b></div>')
       + (prob !== null ? '<div class="prob-bar"><div class="prob-fill" style="width:' + prob + '%"></div></div>' : "")
       + (isNum(s.peluang_sl_pct) ? '<div class="n-hist">Peluang SL ' + fmtPct(s.peluang_sl_pct)
           + ' · kedaluwarsa ' + fmtPct(s.peluang_kedaluwarsa_pct)
@@ -1746,7 +1829,7 @@ function renderJurnal(){
              + (s.ev_poin_per_trade > 0 ? '+' : '') + Math.round(s.ev_poin_per_trade).toLocaleString("id-ID")
              + ' point/trade sesudah spread' : '')
           + ' — frekuensi historis, bukan jaminan</div>' : "")
-      + (isNum(s.n_historis) ? '<div class="n-hist">berdasarkan ' + Math.round(s.n_historis).toLocaleString("id-ID") + ' kejadian historis serupa</div>' : "")
+      + (isNum(s.n_historis) && s.n_historis > 0 ? '<div class="n-hist">berdasarkan ' + Math.round(s.n_historis).toLocaleString("id-ID") + ' kejadian historis serupa</div>' : "")
       + '</div>';
 
     html += '<div class="levels">'
@@ -1776,7 +1859,7 @@ function renderJurnal(){
     }
 
     if(s.alasan){
-      const judul = ai.key === "buy" ? "Kenapa BUY?" : (ai.key === "sell" ? "Kenapa SELL?" : "Kenapa NO TRADE?");
+      const judul = liburSinyal ? "Kenapa libur?" : (ai.key === "buy" ? "Kenapa BUY?" : (ai.key === "sell" ? "Kenapa SELL?" : "Kenapa NO TRADE?"));
       html += '<div class="reason-box"><h3>' + judul + '</h3><p>' + esc(s.alasan) + '</p></div>';
     }
   }
@@ -2340,6 +2423,10 @@ function hitungProfitRunning(arah, entry, tp, sl, point, harga){
 }
 function posisiRunning(p, j){
   const arah = String(j.arah || "").toUpperCase().trim();
+  /* Pasar tutup: harga OKX bukan harga eksekusi, profit live
+     tidak dihitung/ditampilkan sampai pasar buka lagi. */
+  if(pasarTutupSekarang())
+    return { jenis:"libur", profit:null, arah:arah, harga:null };
   const h = hargaLive[p.pair];
   if(!h) return { jenis:"menunggu_harga", profit:null, arah:arah, harga:null };
   const hasil = hitungProfitRunning(arah, j.entry, j.tp, j.sl, p.point, h.harga);
@@ -2387,6 +2474,7 @@ function labelUmurSinyal(tanggal){
   return "";
 }
 function statusRunningTeks(hasil){
+  if(hasil.jenis === "libur") return "Pasar libur — profit live menunggu pasar buka (harga OKX bukan harga eksekusi)";
   if(hasil.jenis === "menunggu_harga") return "Menghubungkan harga live…";
   if(hasil.jenis === "tp") return "TP tercapai (perkiraan dari harga live) — menunggu jurnal resmi menutupnya";
   if(hasil.jenis === "sl") return "SL tercapai (perkiraan dari harga live) — menunggu jurnal resmi menutupnya";
@@ -2405,8 +2493,13 @@ function runningSectionHtml(){
     return html;
   }
   html += '<div class="running-note">Posisi dari sinyal sebelumnya yang belum '
-    + 'TP/SL/kedaluwarsa. Profit live tiap sinyal di bawah bergerak mengikuti '
-    + 'harga live dan ikut terhitung di total profit berjalan hari ini.</div>';
+    + 'TP/SL/kedaluwarsa. '
+    + (pasarTutupSekarang()
+      ? 'Pasar sedang libur: profit live tidak dihitung dari harga OKX '
+        + '(bukan harga eksekusi) dan menunggu pasar buka lagi.'
+      : 'Profit live tiap sinyal di bawah bergerak mengikuti '
+        + 'harga live dan ikut terhitung di total profit berjalan hari ini.')
+    + '</div>';
   daftar.forEach(function(r){
     const p = r.p, j = r.j, hasil = r.hasil;
     const ai = arahInfo(j.arah);
@@ -2434,7 +2527,7 @@ function runningSectionHtml(){
   html += '<div class="running-total"><span>Total profit live sinyal running:</span>'
     + '<span class="r-val ' + poinClass(tot.ada ? tot.total : null) + '" data-running-total="1">'
     + (tot.ada ? esc(fmtPoin(tot.total)) + ' point' : '—') + '</span>'
-    + '<span data-running-total-note="1">' + (tot.belumHarga ? '(sebagian menunggu harga live)' : '') + '</span></div>';
+    + '<span data-running-total-note="1">' + (pasarTutupSekarang() ? '(pasar libur)' : (tot.belumHarga ? '(sebagian menunggu harga live)' : '')) + '</span></div>';
   html += '</div>';
   return html;
 }
@@ -2467,7 +2560,8 @@ function perbaruiRunningLive(){
     el.className = "r-val " + poinClass(tot.ada ? tot.total : null);
   });
   Array.prototype.forEach.call(document.querySelectorAll("[data-running-total-note]"), function(el){
-    el.textContent = tot.belumHarga ? "(sebagian menunggu harga live)" : "";
+    el.textContent = pasarTutupSekarang() ? "(pasar libur)"
+      : (tot.belumHarga ? "(sebagian menunggu harga live)" : "");
   });
 }
 
@@ -2476,6 +2570,8 @@ function perbaruiRunningLive(){
 function posisiLive(p){
   if(!p || p.status_pair === "soon" || !p.sinyal) return null;
   const s = p.sinyal;
+  if(s.sesi === "libur" || s.libur_pasar)
+    return { jenis:"libur", profit:null, arah:"", libur:s.libur_pasar || "Pasar tutup" };
   const arah = String(s.arah || "").toUpperCase().trim();
   if(arah !== "BUY" && arah !== "SELL") return { jenis:"no_trade", profit:0, arah:arah };
   const tpPoin = isNum(s.tp) && isNum(s.entry) && isNum(p.point) && p.point > 0
@@ -2552,14 +2648,18 @@ function renderProfitLive(){
   } else if(elTgl){
     elTgl.hidden = true;
   }
-  document.getElementById("pl_label").textContent =
-    "Profit berjalan hari ini · " + p.pair + (pos.arah ? " · " + pos.arah : "");
+  document.getElementById("pl_label").textContent = pos.jenis === "libur"
+    ? "Libur pasar · " + p.pair
+    : "Profit berjalan hari ini · " + p.pair + (pos.arah ? " · " + pos.arah : "");
   const angka = document.getElementById("pl_angka");
-  angka.textContent = isNum(pos.profit) ? fmtPoin(pos.profit) + " point" : "—";
+  angka.textContent = pos.jenis === "libur" ? "Libur Pasar"
+    : (isNum(pos.profit) ? fmtPoin(pos.profit) + " point" : "—");
   angka.className = "pl-angka " + poinClass(pos.profit);
 
   let status = "";
-  if(pos.jenis === "no_trade") status = "NO TRADE hari ini — tidak ada posisi";
+  if(pos.jenis === "libur") status = "Pasar forex & emas tutup (" + (pos.libur || "libur")
+    + ") — sinyal tidak terbit hari ini, tidak ada posisi baru";
+  else if(pos.jenis === "no_trade") status = "NO TRADE hari ini — tidak ada posisi";
   else if(pos.jenis === "menunggu_harga") status = "Menghubungkan harga live…";
   else if(pos.jenis === "menunggu_entry"){
     status = "Menunggu entry terpicu — belum ada posisi"
@@ -2589,12 +2689,12 @@ function renderProfitLive(){
     const q = posisiLive(x);
     if(!q) return;
     if(isNum(q.profit)){ totalHariIni += q.profit; adaTotal = true; }
-    else belumHarga = true;
+    else if(q.jenis !== "libur") belumHarga = true;
   });
   const daftarRun = daftarRunning();
   const totRun = totalRunning(daftarRun);
   if(totRun.ada) adaTotal = true;
-  if(totRun.belumHarga) belumHarga = true;
+  if(totRun.belumHarga && !pasarTutupSekarang()) belumHarga = true;
   const total = totalHariIni + (totRun.ada ? totRun.total : 0);
   const elTotal = document.getElementById("pl_total");
   if(adaTotal){
@@ -2606,6 +2706,10 @@ function renderProfitLive(){
           + (totRun.ada ? esc(fmtPoin(totRun.total)) : "—") + "</b>)"
         : "")
       + (belumHarga ? " (sebagian menunggu harga live)" : "");
+  } else if(pos.jenis === "libur"){
+    elTotal.textContent = daftarRun.length
+      ? "Posisi lama yang masih running menunggu pasar buka — profit live tidak dihitung dari harga OKX."
+      : "";
   } else {
     elTotal.textContent = "";
   }
@@ -2618,12 +2722,12 @@ function renderProfitLive(){
       elRun.innerHTML = "";
     } else {
       elRun.innerHTML = '<span class="plr-judul">Sinyal masih running (' + daftarRun.length
-        + ') — ikut terhitung di total</span>'
+        + (pasarTutupSekarang() ? ') — pasar libur, profit menunggu pasar buka' : ') — ikut terhitung di total') + '</span>'
         + daftarRun.map(function(r){
             const ai = arahInfo(r.j.arah);
             const profitTeks = isNum(r.hasil.profit)
               ? '<b class="' + poinClass(r.hasil.profit) + '">' + esc(fmtPoin(r.hasil.profit)) + ' point</b>'
-              : 'menunggu harga live…';
+              : (r.hasil.jenis === "libur" ? 'pasar libur' : 'menunggu harga live…');
             const capTeks = r.hasil.jenis === "tp" ? ' (TP tercapai)'
               : r.hasil.jenis === "sl" ? ' (SL tercapai)' : '';
             return '<div><span class="plr-pair">' + esc(r.p.pair) + ' ' + ai.label + '</span>'
@@ -2654,6 +2758,9 @@ function renderProfitLive(){
       + " · cadangan, bisa beda dari chart OANDA";
   }
   if(h && Date.now() - h.ts > 30000) sumber += " · harga terakhir mungkin tertunda";
+  if(pasarTutupSekarang())
+    sumber = "Pasar forex & emas tutup. Harga OKX/bursa kripto yang masih "
+      + "bergerak bukan harga eksekusi dan tidak dipakai menghitung profit.";
   document.getElementById("pl_sumber").textContent = sumber;
 }
 
