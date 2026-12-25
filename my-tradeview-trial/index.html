@@ -186,7 +186,9 @@ function profitEmasBerjalan(){
   let hariIni = 0, lama = 0; const rincian = [];
   for(const j of x.jurnal.filter(j=>j.status==="terbuka" && j.entry!=null)){
     let poin = (j.arah==="SELL" ? (j.entry-harga) : (harga-j.entry)) / (x.point||0.01);
-    poin = Math.max(-x.tp_sl_poin, Math.min(x.tp_sl_poin, poin));
+    const tpPt = (j.tp!=null ? Math.abs(j.tp-j.entry)/(x.point||0.01) : (x.tp_poin ?? x.tp_sl_poin));
+    const slPt = (j.sl!=null ? Math.abs(j.sl-j.entry)/(x.point||0.01) : (x.sl_poin ?? x.tp_sl_poin));
+    poin = Math.max(-slPt, Math.min(tpPt, poin));
     if(j.tanggal === dataForex.tanggal_sinyal) hariIni += poin; else lama += poin;
     rincian.push({...j, poin});
   }
@@ -200,13 +202,13 @@ function renderEmas(){
   document.getElementById("panelSinyal").innerHTML =
     '<span class="pill">Sinyal '+esc(tglIndo(s.tanggal))+' · TRIAL</span>'+
     '<div class="arah '+arahKelas+'">'+esc(s.arah)+'</div>'+
-    (s.probabilitas_pct!=null ? '<div class="prob">Probabilitas historis '+fmt(s.probabilitas_pct,1)+'%'+(s.n_historis?' (n='+s.n_historis+')':'')+'</div>' : "")+
+    (s.probabilitas_pct!=null ? '<div class="prob">Peluang TP historis (semua trade terpicu) '+fmt(s.probabilitas_pct,1)+'%'+(s.n_historis?' (n='+s.n_historis+')':'')+'</div>' : "")+
     jedaHtml(jeda)+
     (s.entry!=null ?
       '<div class="kv"><div><span>ENTRY</span><b>'+nilai(s.entry)+'</b></div>'+
       '<div><span>TP (+5.000 pt)</span><b class="pos">'+nilai(s.tp)+'</b></div>'+
-      '<div><span>SL (−5.000 pt)</span><b class="neg">'+nilai(s.sl)+'</b></div></div>'
-      : '<p class="note">Hari ini tidak ada entry — probabilitas tidak cukup kuat. Itu juga sinyal: jangan memaksakan entry.</p>')+
+      '<div><span>SL (−10.000 pt)</span><b class="neg">'+nilai(s.sl)+'</b></div></div>'
+      : '<p class="note">Hari ini tidak ada entry.</p>')+
     '<p class="alasan">'+esc(s.alasan)+'</p>'+
     '<p class="note">Open hari ini '+fmt(x.open_hari_ini)+' · sumber '+esc(x.sumber_open||"chart")+' — sama dengan chart.</p>';
   renderProfitEmas();
