@@ -180,6 +180,15 @@ function muatChart(simbol, judul){
 
 /* ---------- emas ---------- */
 function emas(){ return (dataForex?.pairs||[]).find(p=>p.pair==="XAUUSD"); }
+/* Libur pasar dari data versi penuh (kalender di update_sinyal.py):
+   sinyal tidak terbit, harga OKX bukan harga eksekusi. */
+function liburPasarTrial(){
+  const x = emas();
+  if(x?.sinyal?.sesi === "libur" || x?.sinyal?.libur_pasar)
+    return x.sinyal.libur_pasar || "Pasar tutup";
+  if(dataForex?.pasar?.libur) return dataForex.pasar.nama_libur || "Pasar tutup";
+  return null;
+}
 function profitEmasBerjalan(){
   const x = emas(); if(!x) return null;
   const harga = hargaEmasLive ?? x.harga_terakhir;
@@ -197,11 +206,13 @@ function profitEmasBerjalan(){
 function renderEmas(){
   const x = emas(); if(!x) return;
   const s = x.sinyal, jeda = jedaSisaMenit(dataForex.generated_at_wib);
+  const libur = liburPasarTrial();
   const arahKelas = s.arah==="BUY"?"buy":(s.arah==="SELL"?"sell":"netral");
   const nilai = v => jeda>0 ? "•••" : fmt(v);
   document.getElementById("panelSinyal").innerHTML =
     '<span class="pill">Sinyal '+esc(tglIndo(s.tanggal))+' · TRIAL</span>'+
-    '<div class="arah '+arahKelas+'">'+esc(s.arah)+'</div>'+
+    '<div class="arah '+(libur?"netral":arahKelas)+'">'+esc(libur?"LIBUR PASAR":s.arah)+'</div>'+
+    (libur ? '<div class="prob">🏖 '+esc(libur)+' — pasar forex &amp; emas tutup, sinyal tidak terbit hari ini.</div>' : "")+
     (s.probabilitas_pct!=null ? '<div class="prob">Peluang TP historis (semua trade terpicu) '+fmt(s.probabilitas_pct,1)+'%'+(s.n_historis?' (n='+s.n_historis+')':'')+'</div>' : "")+
     jedaHtml(jeda)+
     (s.entry!=null ?
@@ -210,11 +221,12 @@ function renderEmas(){
       '<div><span>SL (−10.000 pt)</span><b class="neg">'+nilai(s.sl)+'</b></div></div>'
       : '<p class="note">Hari ini tidak ada entry.</p>')+
     '<p class="alasan">'+esc(s.alasan)+'</p>'+
-    '<p class="note">Open hari ini '+fmt(x.open_hari_ini)+' · sumber '+esc(x.sumber_open||"chart")+' — sama dengan chart.</p>';
+    (libur ? '<p class="note">Harga OKX yang masih bergerak bukan harga eksekusi emas saat pasar tutup.</p>'
+           : '<p class="note">Open hari ini '+fmt(x.open_hari_ini)+' · sumber '+esc(x.sumber_open||"chart")+' — sama dengan chart.</p>');
   renderProfitEmas();
   const rows = x.jurnal.slice(0,7).map(j=>{
     const b = j.status==="TP"?"tp":(j.status==="SL"?"sl":(j.status==="terbuka"?"open":""));
-    const label = {terbuka:"RUNNING",no_trade:"NO TRADE",kedaluwarsa:"KEDALUWARSA",tidak_tertentukan:"BATAL"}[j.status]||j.status;
+    const label = {terbuka:"RUNNING",no_trade:"NO TRADE",kedaluwarsa:"KEDALUWARSA",tidak_tertentukan:"BATAL",libur:"LIBUR · TIDAK BERLAKU"}[j.status]||j.status;
     return '<tr><td>'+esc(j.tanggal)+'</td><td><b class="'+(j.arah==="BUY"?"buy":j.arah==="SELL"?"sell":"netral")+'">'+esc(j.arah)+'</b></td>'+
       '<td>'+(j.entry!=null?fmt(j.entry):"—")+'</td><td><span class="badge '+b+'">'+esc(label)+'</span></td>'+
       '<td class="'+kelas(j.profit_poin)+'"><b>'+(j.status==="terbuka"?"floating":fmtInt(j.profit_poin)+" pt")+'</b></td></tr>';
@@ -226,6 +238,16 @@ function renderEmas(){
 function renderProfitEmas(){
   if(mode!=="emas" || !dataForex) return;
   const x = emas(), p = profitEmasBerjalan(); if(!x||!p) return;
+  const libur = liburPasarTrial();
+  if(libur){
+    document.getElementById("panelProfit").innerHTML =
+      '<h2>Profit berjalan · XAUUSD</h2>'+
+      '<div class="profit nol">Libur Pasar</div>'+
+      '<p class="note">🏖 '+esc(libur)+' — pasar emas tutup. Profit live tidak dihitung dari harga OKX (bukan harga eksekusi) dan menunggu pasar buka lagi.</p>'+
+      '<p class="note">Total jurnal tertutup XAUUSD: <b class="'+kelas(x.profit_total_poin)+'">'+fmtInt(x.profit_total_poin)+' point</b> '+
+      '('+x.ringkasan_hasil.tp.jumlah+' TP / '+x.ringkasan_hasil.sl.jumlah+' SL).</p>';
+    return;
+  }
   document.getElementById("panelProfit").innerHTML =
     '<h2>Profit berjalan · XAUUSD</h2>'+
     '<div class="profit '+kelas(p.total)+'">'+fmtInt(p.total)+' point</div>'+
