@@ -888,7 +888,7 @@
   <div class="footer-disclaimer">
     <b>Disclaimer — DYOR (Do Your Own Research).</b>
     History 2016–2026 adalah <b>backtest strategi, bukan trading sungguhan</b> dan bukan catatan akun nyata.
-    Sinyal di My TradeView by Pradana JP adalah sinyal <b>probabilitas</b> berdasarkan data historis,
+    Sinyal di My TradeView by Pradana JP adalah sinyal <b>probabilitas</b> dari <b>dapur TradeView</b>: data dihitung akurat dan presisi, dievaluasi tiap minggu, yang dibuka hasilnya bukan resepnya, dan tetap <b>bukan jaminan profit</b> —
     <b>bukan janji profit</b> dan bukan nasihat keuangan. Trading forex, emas, kripto, dan saham berisiko tinggi;
     kamu bisa kehilangan sebagian atau seluruh modal. Setiap keputusan investasi adalah kesadaran dan
     tanggung jawabmu sendiri, dan seluruh risiko ditanggung sendiri. Selalu lakukan riset mandiri sebelum membuka posisi.
@@ -933,11 +933,11 @@ const FALLBACK_PAIRS = [
   { pair:"USDJPY", nama:"Dolar AS / Yen Jepang", tv_symbol:"OANDA:USDJPY", status_pair:"aktif", label_status:"Aktif · entry New York", dapat_diklik:true },
   { pair:"BTCUSD", nama:"Bitcoin / Dolar AS", tv_symbol:"BITSTAMP:BTCUSD", status_pair:"pengujian", label_status:"Dalam pengujian · entry pagi", dapat_diklik:true },
   { pair:"USDCAD", nama:"Dolar AS / Dolar Kanada", tv_symbol:"OANDA:USDCAD", status_pair:"pengujian", label_status:"Dalam pengujian · entry New York", dapat_diklik:true },
-  { pair:"GBPJPY", nama:"Poundsterling / Yen Jepang", tv_symbol:"OANDA:GBPJPY", status_pair:"pengujian", label_status:"Dalam pengujian · RSI14 cross 50", dapat_diklik:true },
-  { pair:"EURUSD", nama:"Euro / Dolar AS", tv_symbol:"OANDA:EURUSD", status_pair:"pengujian", label_status:"Dalam pengujian · Bollinger breakout", dapat_diklik:true },
-  { pair:"GBPUSD", nama:"Pound / Dolar AS", tv_symbol:"OANDA:GBPUSD", status_pair:"pengujian", label_status:"Dalam pengujian · MACD cross", dapat_diklik:true },
-  { pair:"AUDUSD", nama:"Dolar Australia / Dolar AS", tv_symbol:"OANDA:AUDUSD", status_pair:"pengujian", label_status:"Dalam pengujian · RSI14 cross 50", dapat_diklik:true },
-  { pair:"USDCHF", nama:"Dolar AS / Franc Swiss", tv_symbol:"OANDA:USDCHF", status_pair:"pengujian", label_status:"Dalam pengujian · RSI14 mean-reversion", dapat_diklik:true }
+  { pair:"GBPJPY", nama:"Poundsterling / Yen Jepang", tv_symbol:"OANDA:GBPJPY", status_pair:"pengujian", label_status:"Dalam pengujian · entry pagi", dapat_diklik:true },
+  { pair:"EURUSD", nama:"Euro / Dolar AS", tv_symbol:"OANDA:EURUSD", status_pair:"pengujian", label_status:"Dalam pengujian · entry pagi", dapat_diklik:true },
+  { pair:"GBPUSD", nama:"Pound / Dolar AS", tv_symbol:"OANDA:GBPUSD", status_pair:"pengujian", label_status:"Dalam pengujian · entry pagi", dapat_diklik:true },
+  { pair:"AUDUSD", nama:"Dolar Australia / Dolar AS", tv_symbol:"OANDA:AUDUSD", status_pair:"pengujian", label_status:"Dalam pengujian · entry pagi", dapat_diklik:true },
+  { pair:"USDCHF", nama:"Dolar AS / Franc Swiss", tv_symbol:"OANDA:USDCHF", status_pair:"pengujian", label_status:"Dalam pengujian · entry pagi", dapat_diklik:true }
 ];
 
 const state = { data:null, pairs:[], selected:null, tab:"jurnal", dataError:null,
@@ -1642,7 +1642,7 @@ function renderBacktestJurnal(p){
   let html = "";
   const t = bp.total || {};
   html += '<div class="bt-label"><b>Backtest strategi, bukan trading sungguhan.</b><br>'
-    + 'Simulasi walk-forward ' + fmtTanggal(bp.sinyal_pertama) + ' – ' + fmtTanggal(bp.sinyal_terakhir)
+    + 'Simulasi historis dapur TradeView ' + fmtTanggal(bp.sinyal_pertama) + ' – ' + fmtTanggal(bp.sinyal_terakhir)
     + '. Loss ditulis apa adanya; hasil masa lalu tidak menjamin hasil berikutnya.'
     + (bp.keterangan_status ? '<br>' + esc(bp.keterangan_status) : "") + '</div>';
   html += '<div class="ev-box"><div class="ev-periode">Total Backtest ' + esc(p.pair) + '</div>'
@@ -1666,7 +1666,7 @@ function renderBacktestJurnal(p){
   html += '<details class="bt-details" style="margin-top:12px"><summary>Detail Awal Januari 2016</summary>'
     + detailHarianBt(bp.detail_awal, p) + '</details>';
   if(state.backtest.metode){
-    html += '<details class="bt-details"><summary>Metode Backtest &amp; Batas Jujur</summary>'
+    html += '<details class="bt-details"><summary>Catatan Backtest &amp; Batas Jujur</summary>'
       + '<div class="bt-method">' + esc(state.backtest.metode) + '</div></details>';
   }
   return historySectionHtml(kunciBt, judulBt, "History Backtest 2016–2026 " + p.pair, html, "margin-top:22px");
@@ -1724,7 +1724,7 @@ function renderBacktestSummary(){
   const t = bt.total_semua_pair || {};
   const gab = bt.gabungan || {};
   let html = '<div class="bt-label"><b>Backtest strategi, bukan trading sungguhan.</b> '
-    + 'Walk-forward sejak ' + fmtTanggal(bt.mulai_jurnal) + ' sampai sinyal terakhir '
+    + 'Simulasi historis sejak ' + fmtTanggal(bt.mulai_jurnal) + ' sampai sinyal terakhir '
     + fmtTanggal(bt.sinyal_terakhir) + '; probabilitas tiap hari hanya memakai data sebelum hari itu. '
     + 'Loss, no trade, tidak terpicu, dan ambigu dicatat apa adanya; kedaluwarsa ditutup manual di harga terakhir bar ke-10 dengan profit/loss floating apa adanya.</div>';
   html += '<div class="sum-hero ' + poinClass(t.profit_poin) + '">' + fmtPoin(t.profit_poin)
@@ -2091,8 +2091,8 @@ function renderEvaluasi(){
   const ev = state.evaluasi;
   if(state.evaluasiError || !ev){
     el.innerHTML = '<div class="empty"><b>Evaluasi pertama belum terbit.</b><br><br>'
-      + 'Di sini nanti tampil hasil evaluasi mingguan &amp; bulanan, strategi yang sedang dipakai, '
-      + 'dan riwayat perubahan strategi secara transparan. Data evaluasinya (evaluasi.json) '
+      + 'Di sini nanti tampil hasil evaluasi mingguan &amp; bulanan dan hasil dapur TradeView yang sedang dipakai, '
+      + 'secara transparan — yang dibuka hasilnya, bukan resepnya. Data evaluasinya (evaluasi.json) '
       + 'belum tersedia saat halaman ini dimuat — tab My Jurnal &amp; Profit Total tetap bisa dipakai seperti biasa.</div>'
       + '<p class="disclaimer-mini"><b>DYOR.</b> Evaluasi adalah catatan hasil masa lalu, bukan janji profit.</p>';
     return;
@@ -2123,9 +2123,6 @@ function renderEvaluasi(){
       + (sa.versi ? '<span class="ev-badge">versi ' + esc(sa.versi) + '</span>' : "") + '</div>';
     const meta = [];
     if(sa.sejak) meta.push('sejak <b>' + fmtTanggal(sa.sejak) + '</b>');
-    if(isNum(sa.ema_cepat) || isNum(sa.ema_lambat)){
-      meta.push('EMA <b>' + fmtInt(sa.ema_cepat) + ' / ' + fmtInt(sa.ema_lambat) + '</b>');
-    }
     if(meta.length) html += '<div class="ev-meta">' + meta.join(" · ") + '</div>';
     if(sa.deskripsi) html += '<div class="ev-desc">' + esc(sa.deskripsi) + '</div>';
     html += '</div>';
@@ -2185,7 +2182,7 @@ function renderEvaluasi(){
     "Backtest Varian Terakhir", btVarianHtml);
 
   html += '<p class="disclaimer-mini"><b>DYOR.</b> Evaluasi &amp; backtest adalah catatan hasil masa lalu, '
-        + 'bukan janji profit. Perubahan strategi dicatat apa adanya di sini; keputusan investasi tetap '
+        + 'bukan janji profit. Hasil evaluasi dicatat apa adanya di sini; keputusan investasi tetap '
         + 'kesadaranmu sendiri dan risikonya ditanggung sendiri.</p>';
   el.innerHTML = html;
 }
@@ -3177,7 +3174,7 @@ function renderPairBarSaham(){
       + '<span class="p-name"><span class="dir-dot buy"></span>' + esc(x.ticker) + '</span>'
       + '<span class="p-sub">' + esc(x.nama || "") + '</span><br>'
       + '<span class="p-dir buy">BUY · ' + fmtPct(x.probabilitas_pct) + '</span><br>'
-      + '<span class="p-status">' + esc(x.strategi_label || "") + '</span>'
+      + '<span class="p-status">' + esc(x.strategi_label || "Dapur TradeView") + '</span>'
       + '</button>';
   }).join("");
   Array.prototype.forEach.call(bar.querySelectorAll("[data-saham]"), function(btn){
@@ -3230,7 +3227,7 @@ function renderJurnalSaham(){
       + esc(x.ticker) + '</div>'
       + '<div class="prob">' + esc(x.nama || "") + ' · Probabilitas <b>'
       + fmtPct(x.probabilitas_pct) + '</b></div>'
-      + '<div class="n-hist">' + esc(x.strategi_label || "")
+      + '<div class="n-hist">' + esc(x.strategi_label || "Dapur TradeView")
       + ' · berdasarkan ' + Math.round(x.n_historis || 0).toLocaleString("id-ID")
       + ' kejadian historis serupa</div></div>';
     html += '<div class="levels">'

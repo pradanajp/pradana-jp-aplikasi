@@ -1,951 +1,947 @@
 {
-  "generated_at_wib": "2026-12-27 06:15 WIB",
-  "tanggal_sinyal": "2026-12-27",
-  "sesi_run": "pagi",
-  "pasar": {
+ "generated_at_wib": "2026-12-27 06:15 WIB",
+ "tanggal_sinyal": "2026-12-27",
+ "sesi_run": "pagi",
+ "pasar": {
+  "tanggal": "2026-12-27",
+  "hari_bursa": false,
+  "libur": true,
+  "nama_libur": "Akhir pekan",
+  "hari_bursa_berikutnya": "2026-12-28",
+  "keterangan": "Libur pasar — Akhir pekan. Pasar forex & emas tutup, sinyal tidak terbit hari ini. Sinyal berikutnya hari bursa 2026-12-28."
+ },
+ "catatan_data": "Sinyal dan probabilitas dihitung dapur TradeView secara akurat dan presisi dari data historis, dievaluasi tiap minggu, dan tetap bukan jaminan profit. Detail metodenya dapur TradeView — yang dibuka hasilnya, bukan resepnya. Probabilitas adalah frekuensi historis kondisi serupa pada masa lalu, hanya memakai data sebelum hari sinyal, bukan jaminan hasil. XAUUSD: entry market di harga saat sinyal terbit ±06:15 WIB (bukan pending), TP 5.000 : SL 10.000 point. USDJPY: entry di harga open sesi New York, sinyal terbit ±20:30 WIB, TP/SL 500 point. Pair lain entry pending searah dari open sesuai jarak yang tampil di sinyal dan harus terpicu hari itu; di luar syaratnya tampil NO TRADE. AUDUSD TP 500 : SL 1.000 dan USDCHF TP 1.000 : SL 2.000 point; pair lain sesuai TP/SL yang tampil. Trade yang TP/SL-nya tidak kena dalam 10 hari bursa berstatus kedaluwarsa dan ditutup di harga terakhir jendela itu; profit/loss floating-nya dicatat apa adanya. Profit jurnal memakai point pasar sebenarnya per pair, belum termasuk spread, slippage, swap, dan komisi broker kamu. Pair berlabel dalam pengujian belum terbukti kokoh. Hari libur pasar dan akhir pekan sinyal tidak terbit; harga yang masih bergerak di bursa kripto bukan harga eksekusi forex/emas dan tidak dipakai menghitung profit. Ini alat bantu probabilitas, bukan janji profit — DYOR.",
+ "strategi": {
+  "versi": "v1",
+  "nama": "Dapur TradeView"
+ },
+ "ringkasan_hasil_semua_pair": {
+  "tp": {
+   "jumlah": 5,
+   "profit_poin": 25000
+  },
+  "sl": {
+   "jumlah": 5,
+   "profit_poin": -20500
+  },
+  "kedaluwarsa": {
+   "jumlah": 0,
+   "profit_poin": 0
+  },
+  "total_profit_poin": 4500
+ },
+ "pairs": [
+  {
+   "pair": "XAUUSD",
+   "nama": "Emas / Dolar AS",
+   "tv_symbol": "OANDA:XAUUSD",
+   "point": 0.01,
+   "desimal": 2,
+   "tp_sl_poin": 5000,
+   "tp_poin": 5000,
+   "sl_poin": 10000,
+   "entry_offset_poin": 0,
+   "point_per_pip": null,
+   "status_pair": "aktif",
+   "label_status": "Aktif · entry pagi",
+   "keterangan_status": "Pair aktif. Entry pagi market di harga saat sinyal terbit ±06:15 WIB — langsung klik entry, bukan pending dan bukan menunggu open (keputusan Pradana 2026-12-24), TP 5.000 : SL 10.000 point (SL dobel sejak 2026-12-25, keputusan Pradana sesudah backtest). Backtest 2016–2026 entry open harian (offset 0) bersih sesudah spread 30 point: +1.459.840 point lawan +884.790 pada TP/SL 5.000:5.000, profit factor 1,33, 7/11 tahun positif, max drawdown -270.140 point. Risikonya dobel: satu SL = -10.000 point (±$100 lot 0,01), modal disarankan naik ke ±$4.750. Peluang TP sungguhan historis hanya ±37,6% trade (54,6% kedaluwarsa), jadi probabilitas yang tampil dikalibrasi dari semua trade terpicu, bukan winrate TP vs SL saja.",
+   "mode_entry": "pagi",
+   "dapat_diklik": true,
+   "harga_terakhir": 3646.7,
+   "open_hari_ini": null,
+   "sumber_open": "libur_pasar",
+   "high_hari_ini": null,
+   "low_hari_ini": null,
+   "sinyal": {
     "tanggal": "2026-12-27",
-    "hari_bursa": false,
-    "libur": true,
-    "nama_libur": "Akhir pekan",
+    "arah": "NO TRADE",
+    "probabilitas_pct": null,
+    "n_historis": 0,
+    "entry": null,
+    "tp": null,
+    "sl": null,
+    "alasan": "Libur pasar — Akhir pekan. Pasar forex & emas tutup, jadi tidak ada sinyal XAUUSD hari ini dan tidak ada entry yang bisa dieksekusi. Harga yang masih bergerak di bursa kripto (OKX) bukan harga eksekusi forex/emas. Sinyal berikutnya terbit hari bursa berikutnya, 2026-12-28, sesuai jadwal sesi pair ini.",
+    "sesi": "libur",
+    "libur_pasar": "Akhir pekan",
     "hari_bursa_berikutnya": "2026-12-28",
-    "keterangan": "Libur pasar — Akhir pekan. Pasar forex & emas tutup, sinyal tidak terbit hari ini. Sinyal berikutnya hari bursa 2026-12-28."
-  },
-  "catatan_data": "Sumber data sinkron chart sejak 2026-12-24 (keputusan Pradana: sumber data sinyal harus sama dengan chartnya, chart OANDA/TradingView dipertahankan karena mirip MetaTrader): open/high/low/close bar hari berjalan diambil dari simbol chart yang sama (mis. OANDA:XAUUSD) lewat TradingView, jadi open sinyal = open chart. Riwayat ±2 tahun untuk arah/EMA/RSI/probabilitas dan backtest tetap Yahoo Finance; jurnal/backtest lama tidak dirombak. Bila TradingView gagal dihubungi, open hari itu jatuh kembali ke Yahoo dan dicatat apa adanya di data (sumber_open). Arah/EMA/RSI dihitung dari bar selesai terakhir. Probabilitas adalah hasil simulasi historis kondisi mirip (rezim EMA cepat vs EMA lambat dan posisi harga terhadap EMA cepat sama; parameter EMA dari strategi.json, v1 = EMA20/50): entry searah di open hari berikutnya (XAUUSD entry market di harga saat sinyal terbit ±06:15 WIB sejak 2026-12-24, didekati open harian offset 0 di backtest; pair pending lain berjarak offset per pair dan harus terpicu dalam 1 hari bursa), lalu balapan TP vs SL maksimal 10 hari bursa memakai high/low harian. Sejak 2026-12-25 XAUUSD TP 5.000 : SL 10.000, AUDUSD TP 500 : SL 1.000, USDCHF TP 1.000 : SL 2.000 (SL dobel keputusan Pradana sesudah backtest; pair lain tetap 1:1). Probabilitas tampil pair SL dobel dikalibrasi jujur: peluang TP/SL/kedaluwarsa dari semua trade terpicu historis kondisi mirip + nilai harapan point/trade, bukan winrate TP vs SL saja yang menyesatkan (emas median lama 93,8% padahal TP sungguhan ±37,6%). Sinyal emas mengikuti arah rezim EMA tanpa gerbang probabilitas karena backtest walk-forward 2016-2026 gerbang lama/EV justru memotong profit (tanpa gerbang +1.492.690 point bersih sesudah spread 30). Ini angka historis, bukan jaminan hasil. Profit jurnal memakai point pasar sebenarnya per pair: TP = +tp_poin, SL = -sl_poin (XAUUSD +5.000/-10.000; AUDUSD +500/-1.000; USDCHF +1.000/-2.000), entri lama dinilai jarak aslinya, bukan konversi poin Traders Family. Total gabungan semua pair dijumlahkan dalam point. Trade terpicu yang TP/SL-nya tidak kena dalam 10 hari bursa (240 bar jam untuk entry New York) berstatus kedaluwarsa dan ditutup di harga close bar terakhir jendela itu: profit/loss floating-nya dicatat apa adanya, bukan 0 point (keputusan Pradana 2026-12-23); kedaluwarsa tidak dihitung winrate TP/(TP+SL) tetapi dihitung di peluang tampil pair SL dobel. Status pair sejak 2026-12-23: XAUUSD aktif entry pagi market di harga saat sinyal terbit ±06:15 WIB (langsung entry, bukan pending); USDJPY aktif entry di harga open bar 10:00 ET (sinyal terbit ±20:30 WIB, probabilitas dari simulasi entry New York data jam-jaman Yahoo ±730 hari, balapan TP/SL maksimal 240 bar jam); BTCUSD dalam pengujian entry pagi; USDCAD dalam pengujian entry New York; GBPJPY dan AUDUSD dalam pengujian strategi khusus RSI14 cross 50, EURUSD Bollinger breakout, GBPUSD MACD cross, USDCHF RSI14 mean-reversion 30/70 — semuanya entry pagi pending searah dari open, NO TRADE di hari tanpa kondisi strateginya; probabilitas yang tampil adalah konteks historis kondisi yang sama (pair SL dobel: peluang dari semua trade terpicu), bukan gerbang keputusan. Hari libur pasar (keputusan Pradana 2026-12-25): sinyal tidak terbit di hari libur pasar (Tahun Baru, Natal, Boxing Day, Jumat Agung, Thanksgiving AS, termasuk libur teramati) dan akhir pekan; aplikasi menampilkan status libur dan hitung mundur ke hari bursa berikutnya. Harga indeks OKX yang tetap bergerak saat pasar tutup bukan harga eksekusi forex/emas dan tidak dipakai menghitung profit. Sinyal Natal 2026-12-25 yang terlanjur terbit ditandai libur/tidak berlaku di jurnal dan tidak dihitung profit.",
-  "strategi": {
-    "versi": "v1",
-    "nama": "EMA20/50 + probabilitas historis kondisi mirip",
-    "ema_cepat": 20,
-    "ema_lambat": 50,
-    "balik_arah": false,
-    "sejak": "2026-12-23"
-  },
-  "ringkasan_hasil_semua_pair": {
+    "status_pair": "aktif",
+    "label_status": "Aktif · entry pagi",
+    "entry_label": "Libur pasar"
+   },
+   "jurnal": [
+    {
+     "tanggal": "2026-12-25",
+     "arah": "SELL",
+     "probabilitas_pct": 56.9,
+     "entry": 3646.7,
+     "tp": 3596.7,
+     "sl": 3696.7,
+     "status": "libur",
+     "profit_poin": 0,
+     "catatan": "LIBUR PASAR (Natal): sinyal 2026-12-25 terbit sebelum kalender hari libur diterapkan, padahal pasar forex & emas tutup — sinyal ini tidak berlaku, tidak bisa dieksekusi, dan tidak dihitung profit jurnal. Semula: SELL entry 3646.7. Entry market di harga saat sinyal terbit ±06:15 WIB (langsung klik entry, bukan pending; keputusan Pradana 2026-12-24); TP/SL 5.000 point dari entry. Strategi v1 (dapur TradeView + probabilitas historis kondisi serupa).",
+     "jenis_entry": "market"
+    },
+    {
+     "tanggal": "2026-12-24",
+     "arah": "SELL",
+     "probabilitas_pct": 57.4,
+     "entry": 3618.79,
+     "tp": 3568.79,
+     "sl": 3668.79,
+     "status": "SL",
+     "profit_poin": -5000,
+     "catatan": "Entry market di harga saat sinyal terbit ±06:15 WIB (langsung klik entry, bukan pending; keputusan Pradana 2026-12-24); TP/SL 5.000 point dari entry. Strategi v1 (dapur TradeView + probabilitas historis kondisi serupa). Entri hari berjalan ini dikoreksi dari pending 500 point mengikuti keputusan entry market saat sinyal terbit; backtest mendekatinya dengan open harian offset 0.",
+     "jenis_entry": "market"
+    },
+    {
+     "tanggal": "2026-12-23",
+     "arah": "SELL",
+     "probabilitas_pct": 52,
+     "entry": 3615.8,
+     "tp": 3565.8,
+     "sl": 3665.8,
+     "status": "SL",
+     "profit_poin": -5000,
+     "catatan": "Catatan awal jurnal; entry di harga keputusan, bukan pending offset.",
+     "jenis_entry": "harga_keputusan"
+    },
+    {
+     "tanggal": "2026-12-22",
+     "arah": "SELL",
+     "probabilitas_pct": 53,
+     "entry": 3634.6,
+     "tp": 3584.6,
+     "sl": 3684.6,
+     "status": "TP",
+     "profit_poin": 5000,
+     "catatan": "Catatan awal jurnal; entry di harga keputusan, bukan pending offset. Dinilai 2026-12-23 pagi dari data jam-jaman GC=F: SELL @3634,6, TP 3584,6 kena 2026-12-22 ±20:00 WIB (low jam itu 3583,9); high pasca-keputusan 3646,4 < SL 3684,6.",
+     "jenis_entry": "harga_keputusan"
+    },
+    {
+     "tanggal": "2026-12-21",
+     "arah": "SELL",
+     "probabilitas_pct": 53,
+     "entry": 3677.9,
+     "tp": 3627.9,
+     "sl": 3727.9,
+     "status": "TP",
+     "profit_poin": 5000,
+     "catatan": "Catatan awal jurnal; entry di harga keputusan, bukan pending offset. Dinilai 2026-12-23 pagi dari data jam-jaman GC=F: SELL @3677,9, TP 3627,9 kena 2026-12-22 ±07:00 WIB (low jam itu 3627,8); high pasca-keputusan 3708,0 < SL 3727,9.",
+     "jenis_entry": "harga_keputusan"
+    },
+    {
+     "tanggal": "2026-12-18",
+     "arah": "SELL",
+     "probabilitas_pct": 52,
+     "entry": 3714.2,
+     "tp": 3664.2,
+     "sl": 3764.2,
+     "status": "TP",
+     "profit_poin": 5000,
+     "catatan": "Catatan awal jurnal; entry di harga keputusan, bukan pending offset. Dinilai 2026-12-21 pagi dari data jam-jaman GC=F: SELL @3714,2, TP 3664,2 kena 2026-12-18 ±17:00 WIB (low jam itu 3661,0, lanjut 3644,2); high pasca-keputusan 3731,8 < SL 3764,2.",
+     "jenis_entry": "harga_keputusan"
+    },
+    {
+     "tanggal": "2026-12-17",
+     "arah": "SELL",
+     "probabilitas_pct": 53,
+     "entry": 3676.5,
+     "tp": 3626.5,
+     "sl": 3726.5,
+     "status": "SL",
+     "profit_poin": -5000,
+     "catatan": "Catatan awal jurnal; entry di harga keputusan, bukan pending offset. Dinilai 2026-12-18 pagi dari data jam-jaman GC=F: SELL @3676,5, low pasca-keputusan 3671,0 (TP 3626,5 tidak kena), SL 3726,5 tembus 2026-12-18 ±00:00 WIB (high jam itu 3730,7).",
+     "jenis_entry": "harga_keputusan"
+    },
+    {
+     "tanggal": "2026-12-16",
+     "arah": "SELL",
+     "probabilitas_pct": 53,
+     "entry": 3724.9,
+     "tp": 3674.9,
+     "sl": 3774.9,
+     "status": "TP",
+     "profit_poin": 5000,
+     "catatan": "Catatan awal jurnal; entry di harga keputusan, bukan pending offset. Dinilai 2026-12-17 pagi dari data jam-jaman GC=F: SELL @3724,9, TP 3674,9 kena 2026-12-16 ±16:00 WIB (low hari itu 3632,7); high sejak keputusan 3715,3 < SL 3774,9.",
+     "jenis_entry": "harga_keputusan"
+    },
+    {
+     "tanggal": "2026-12-15",
+     "arah": "SELL",
+     "probabilitas_pct": 53,
+     "entry": 3686.5,
+     "tp": 3636.5,
+     "sl": 3736.5,
+     "status": "SL",
+     "profit_poin": -5000,
+     "catatan": "Catatan awal jurnal; entry di harga keputusan, bukan pending offset. Hasil aktual dari screenshot Pradana 2026-12-16 04:38 WIB; keputusan pagi 2026-12-15 SELL probabilitas 53%.",
+     "jenis_entry": "harga_keputusan"
+    },
+    {
+     "tanggal": "2026-12-14",
+     "arah": "SELL",
+     "probabilitas_pct": 54,
+     "entry": 3715,
+     "tp": 3665.0,
+     "sl": 3765.0,
+     "status": "TP",
+     "profit_poin": 5000,
+     "catatan": "Catatan awal jurnal; entry di harga keputusan, bukan pending offset. Dinilai 2026-12-17 pagi dari data jam-jaman GC=F: SELL @3715, TP 3665 kena 2026-12-16 ±20:00 WIB; high pasca-keputusan 3748,2 < SL 3765.",
+     "jenis_entry": "harga_keputusan"
+    }
+   ],
+   "profit_total_poin": 5000,
+   "ringkasan_hasil": {
     "tp": {
-      "jumlah": 5,
-      "profit_poin": 25000
+     "jumlah": 5,
+     "profit_poin": 25000
     },
     "sl": {
-      "jumlah": 5,
-      "profit_poin": -20500
+     "jumlah": 4,
+     "profit_poin": -20000
     },
     "kedaluwarsa": {
-      "jumlah": 0,
-      "profit_poin": 0
+     "jumlah": 0,
+     "profit_poin": 0
     },
-    "total_profit_poin": 4500
+    "total_profit_poin": 5000
+   }
   },
-  "pairs": [
+  {
+   "pair": "EURUSD",
+   "nama": "Euro / Dolar AS",
+   "tv_symbol": "OANDA:EURUSD",
+   "point": 1e-05,
+   "desimal": 5,
+   "tp_sl_poin": 1500,
+   "tp_poin": 1500,
+   "sl_poin": 1500,
+   "entry_offset_poin": 200,
+   "point_per_pip": 10,
+   "status_pair": "pengujian",
+   "label_status": "Dalam pengujian · entry pagi",
+   "keterangan_status": "Dalam pengujian dengan dapur TradeView khusus pair ini: sinyal pagi hanya pada hari syarat internal terpenuhi, di luar itu NO TRADE. Detail metodenya dapur TradeView. Pending stop 200 point (20 pips) searah dari open, TP/SL 1.500/1.500 point (150 pips), kedaluwarsa 10 hari tutup harga terakhir. Uji 2016–2026 bersih sesudah spread 10 point: +23.720 point, 206 trade, winrate 57,1%, 8/11 tahun positif — kandidat pengujian, belum terbukti kokoh.",
+   "mode_entry": "pagi",
+   "dapat_diklik": true,
+   "harga_terakhir": 1.06746,
+   "open_hari_ini": null,
+   "sumber_open": "libur_pasar",
+   "high_hari_ini": null,
+   "low_hari_ini": null,
+   "sinyal": {
+    "tanggal": "2026-12-27",
+    "arah": "NO TRADE",
+    "probabilitas_pct": null,
+    "n_historis": 0,
+    "entry": null,
+    "tp": null,
+    "sl": null,
+    "alasan": "Libur pasar — Akhir pekan. Pasar forex & emas tutup, jadi tidak ada sinyal EURUSD hari ini dan tidak ada entry yang bisa dieksekusi. Harga yang masih bergerak di bursa kripto (OKX) bukan harga eksekusi forex/emas. Sinyal berikutnya terbit hari bursa berikutnya, 2026-12-28, sesuai jadwal sesi pair ini.",
+    "sesi": "libur",
+    "libur_pasar": "Akhir pekan",
+    "hari_bursa_berikutnya": "2026-12-28",
+    "status_pair": "pengujian",
+    "label_status": "Dalam pengujian · entry pagi",
+    "entry_label": "Libur pasar"
+   },
+   "jurnal": [
     {
-      "pair": "XAUUSD",
-      "nama": "Emas / Dolar AS",
-      "tv_symbol": "OANDA:XAUUSD",
-      "point": 0.01,
-      "desimal": 2,
-      "tp_sl_poin": 5000,
-      "tp_poin": 5000,
-      "sl_poin": 10000,
-      "entry_offset_poin": 0,
-      "point_per_pip": null,
-      "status_pair": "aktif",
-      "label_status": "Aktif · entry pagi",
-      "keterangan_status": "Pair aktif. Entry pagi market di harga saat sinyal terbit ±06:15 WIB — langsung klik entry, bukan pending dan bukan menunggu open (keputusan Pradana 2026-12-24), TP 5.000 : SL 10.000 point (SL dobel sejak 2026-12-25, keputusan Pradana sesudah backtest). Backtest 2016–2026 entry open harian (offset 0) bersih sesudah spread 30 point: +1.459.840 point lawan +884.790 pada TP/SL 5.000:5.000, profit factor 1,33, 7/11 tahun positif, max drawdown -270.140 point. Risikonya dobel: satu SL = -10.000 point (±$100 lot 0,01), modal disarankan naik ke ±$4.750. Peluang TP sungguhan historis hanya ±37,6% trade (54,6% kedaluwarsa), jadi probabilitas yang tampil dikalibrasi dari semua trade terpicu, bukan winrate TP vs SL saja.",
-      "mode_entry": "pagi",
-      "dapat_diklik": true,
-      "harga_terakhir": 3646.7,
-      "open_hari_ini": null,
-      "sumber_open": "libur_pasar",
-      "high_hari_ini": null,
-      "low_hari_ini": null,
-      "sinyal": {
-        "tanggal": "2026-12-27",
-        "arah": "NO TRADE",
-        "probabilitas_pct": null,
-        "n_historis": 0,
-        "entry": null,
-        "tp": null,
-        "sl": null,
-        "alasan": "Libur pasar — Akhir pekan. Pasar forex & emas tutup, jadi tidak ada sinyal XAUUSD hari ini dan tidak ada entry yang bisa dieksekusi. Harga yang masih bergerak di bursa kripto (OKX) bukan harga eksekusi forex/emas. Sinyal berikutnya terbit hari bursa berikutnya, 2026-12-28, sesuai jadwal sesi pair ini.",
-        "sesi": "libur",
-        "libur_pasar": "Akhir pekan",
-        "hari_bursa_berikutnya": "2026-12-28",
-        "status_pair": "aktif",
-        "label_status": "Aktif · entry pagi",
-        "entry_label": "Libur pasar"
-      },
-      "jurnal": [
-        {
-          "tanggal": "2026-12-25",
-          "arah": "SELL",
-          "probabilitas_pct": 56.9,
-          "entry": 3646.7,
-          "tp": 3596.7,
-          "sl": 3696.7,
-          "status": "libur",
-          "profit_poin": 0,
-          "catatan": "LIBUR PASAR (Natal): sinyal 2026-12-25 terbit sebelum kalender hari libur diterapkan, padahal pasar forex & emas tutup — sinyal ini tidak berlaku, tidak bisa dieksekusi, dan tidak dihitung profit jurnal. Semula: SELL entry 3646.7. Entry market di harga saat sinyal terbit ±06:15 WIB (langsung klik entry, bukan pending; keputusan Pradana 2026-12-24); TP/SL 5.000 point dari entry. Strategi v1 (EMA20/50 + probabilitas historis kondisi mirip).",
-          "jenis_entry": "market"
-        },
-        {
-          "tanggal": "2026-12-24",
-          "arah": "SELL",
-          "probabilitas_pct": 57.4,
-          "entry": 3618.79,
-          "tp": 3568.79,
-          "sl": 3668.79,
-          "status": "SL",
-          "profit_poin": -5000,
-          "catatan": "Entry market di harga saat sinyal terbit ±06:15 WIB (langsung klik entry, bukan pending; keputusan Pradana 2026-12-24); TP/SL 5.000 point dari entry. Strategi v1 (EMA20/50 + probabilitas historis kondisi mirip). Entri hari berjalan ini dikoreksi dari pending 500 point mengikuti keputusan entry market saat sinyal terbit; backtest mendekatinya dengan open harian offset 0.",
-          "jenis_entry": "market"
-        },
-        {
-          "tanggal": "2026-12-23",
-          "arah": "SELL",
-          "probabilitas_pct": 52,
-          "entry": 3615.8,
-          "tp": 3565.8,
-          "sl": 3665.8,
-          "status": "SL",
-          "profit_poin": -5000,
-          "catatan": "Catatan awal jurnal; entry di harga keputusan, bukan pending offset.",
-          "jenis_entry": "harga_keputusan"
-        },
-        {
-          "tanggal": "2026-12-22",
-          "arah": "SELL",
-          "probabilitas_pct": 53,
-          "entry": 3634.6,
-          "tp": 3584.6,
-          "sl": 3684.6,
-          "status": "TP",
-          "profit_poin": 5000,
-          "catatan": "Catatan awal jurnal; entry di harga keputusan, bukan pending offset. Dinilai 2026-12-23 pagi dari data jam-jaman GC=F: SELL @3634,6, TP 3584,6 kena 2026-12-22 ±20:00 WIB (low jam itu 3583,9); high pasca-keputusan 3646,4 < SL 3684,6.",
-          "jenis_entry": "harga_keputusan"
-        },
-        {
-          "tanggal": "2026-12-21",
-          "arah": "SELL",
-          "probabilitas_pct": 53,
-          "entry": 3677.9,
-          "tp": 3627.9,
-          "sl": 3727.9,
-          "status": "TP",
-          "profit_poin": 5000,
-          "catatan": "Catatan awal jurnal; entry di harga keputusan, bukan pending offset. Dinilai 2026-12-23 pagi dari data jam-jaman GC=F: SELL @3677,9, TP 3627,9 kena 2026-12-22 ±07:00 WIB (low jam itu 3627,8); high pasca-keputusan 3708,0 < SL 3727,9.",
-          "jenis_entry": "harga_keputusan"
-        },
-        {
-          "tanggal": "2026-12-18",
-          "arah": "SELL",
-          "probabilitas_pct": 52,
-          "entry": 3714.2,
-          "tp": 3664.2,
-          "sl": 3764.2,
-          "status": "TP",
-          "profit_poin": 5000,
-          "catatan": "Catatan awal jurnal; entry di harga keputusan, bukan pending offset. Dinilai 2026-12-21 pagi dari data jam-jaman GC=F: SELL @3714,2, TP 3664,2 kena 2026-12-18 ±17:00 WIB (low jam itu 3661,0, lanjut 3644,2); high pasca-keputusan 3731,8 < SL 3764,2.",
-          "jenis_entry": "harga_keputusan"
-        },
-        {
-          "tanggal": "2026-12-17",
-          "arah": "SELL",
-          "probabilitas_pct": 53,
-          "entry": 3676.5,
-          "tp": 3626.5,
-          "sl": 3726.5,
-          "status": "SL",
-          "profit_poin": -5000,
-          "catatan": "Catatan awal jurnal; entry di harga keputusan, bukan pending offset. Dinilai 2026-12-18 pagi dari data jam-jaman GC=F: SELL @3676,5, low pasca-keputusan 3671,0 (TP 3626,5 tidak kena), SL 3726,5 tembus 2026-12-18 ±00:00 WIB (high jam itu 3730,7).",
-          "jenis_entry": "harga_keputusan"
-        },
-        {
-          "tanggal": "2026-12-16",
-          "arah": "SELL",
-          "probabilitas_pct": 53,
-          "entry": 3724.9,
-          "tp": 3674.9,
-          "sl": 3774.9,
-          "status": "TP",
-          "profit_poin": 5000,
-          "catatan": "Catatan awal jurnal; entry di harga keputusan, bukan pending offset. Dinilai 2026-12-17 pagi dari data jam-jaman GC=F: SELL @3724,9, TP 3674,9 kena 2026-12-16 ±16:00 WIB (low hari itu 3632,7); high sejak keputusan 3715,3 < SL 3774,9.",
-          "jenis_entry": "harga_keputusan"
-        },
-        {
-          "tanggal": "2026-12-15",
-          "arah": "SELL",
-          "probabilitas_pct": 53,
-          "entry": 3686.5,
-          "tp": 3636.5,
-          "sl": 3736.5,
-          "status": "SL",
-          "profit_poin": -5000,
-          "catatan": "Catatan awal jurnal; entry di harga keputusan, bukan pending offset. Hasil aktual dari screenshot Pradana 2026-12-16 04:38 WIB; keputusan pagi 2026-12-15 SELL probabilitas 53%.",
-          "jenis_entry": "harga_keputusan"
-        },
-        {
-          "tanggal": "2026-12-14",
-          "arah": "SELL",
-          "probabilitas_pct": 54,
-          "entry": 3715,
-          "tp": 3665.0,
-          "sl": 3765.0,
-          "status": "TP",
-          "profit_poin": 5000,
-          "catatan": "Catatan awal jurnal; entry di harga keputusan, bukan pending offset. Dinilai 2026-12-17 pagi dari data jam-jaman GC=F: SELL @3715, TP 3665 kena 2026-12-16 ±20:00 WIB; high pasca-keputusan 3748,2 < SL 3765.",
-          "jenis_entry": "harga_keputusan"
-        }
-      ],
-      "profit_total_poin": 5000,
-      "ringkasan_hasil": {
-        "tp": {
-          "jumlah": 5,
-          "profit_poin": 25000
-        },
-        "sl": {
-          "jumlah": 4,
-          "profit_poin": -20000
-        },
-        "kedaluwarsa": {
-          "jumlah": 0,
-          "profit_poin": 0
-        },
-        "total_profit_poin": 5000
-      }
+     "tanggal": "2026-12-25",
+     "arah": "NO TRADE",
+     "probabilitas_pct": 57.9,
+     "entry": null,
+     "tp": null,
+     "sl": null,
+     "status": "libur",
+     "profit_poin": 0,
+     "catatan": "LIBUR PASAR (Natal): sinyal 2026-12-25 terbit sebelum kalender hari libur diterapkan, padahal pasar forex & emas tutup — sinyal ini tidak berlaku, tidak bisa dieksekusi, dan tidak dihitung profit jurnal. Semula: NO TRADE. Detail metodenya dapur TradeView.",
+     "jenis_entry": "pending"
     },
     {
-      "pair": "EURUSD",
-      "nama": "Euro / Dolar AS",
-      "tv_symbol": "OANDA:EURUSD",
-      "point": 1e-05,
-      "desimal": 5,
-      "tp_sl_poin": 1500,
-      "tp_poin": 1500,
-      "sl_poin": 1500,
-      "entry_offset_poin": 200,
-      "point_per_pip": 10,
-      "status_pair": "pengujian",
-      "label_status": "Dalam pengujian · Bollinger breakout",
-      "keterangan_status": "Dalam pengujian dengan strategi khusus Bollinger breakout (bukan mesin EMA): sinyal pagi hanya bila close kemarin menembus pita Bollinger(20,2) — di atas pita atas BUY, di bawah pita bawah SELL, di dalam pita NO TRADE. Pending stop 200 point (20 pips) searah dari open, TP/SL 1.500/1.500 point (150 pips), kedaluwarsa 10 hari tutup harga terakhir. Uji 2016–2026 bersih sesudah spread 10 point: +23.720 point, 206 trade, winrate 57,1%, 8/11 tahun positif — kandidat pengujian, belum terbukti kokoh.",
-      "mode_entry": "pagi",
-      "dapat_diklik": true,
-      "harga_terakhir": 1.06746,
-      "open_hari_ini": null,
-      "sumber_open": "libur_pasar",
-      "high_hari_ini": null,
-      "low_hari_ini": null,
-      "sinyal": {
-        "tanggal": "2026-12-27",
-        "arah": "NO TRADE",
-        "probabilitas_pct": null,
-        "n_historis": 0,
-        "entry": null,
-        "tp": null,
-        "sl": null,
-        "alasan": "Libur pasar — Akhir pekan. Pasar forex & emas tutup, jadi tidak ada sinyal EURUSD hari ini dan tidak ada entry yang bisa dieksekusi. Harga yang masih bergerak di bursa kripto (OKX) bukan harga eksekusi forex/emas. Sinyal berikutnya terbit hari bursa berikutnya, 2026-12-28, sesuai jadwal sesi pair ini.",
-        "sesi": "libur",
-        "libur_pasar": "Akhir pekan",
-        "hari_bursa_berikutnya": "2026-12-28",
-        "status_pair": "pengujian",
-        "label_status": "Dalam pengujian · Bollinger breakout",
-        "entry_label": "Libur pasar"
-      },
-      "jurnal": [
-        {
-          "tanggal": "2026-12-25",
-          "arah": "NO TRADE",
-          "probabilitas_pct": 57.9,
-          "entry": null,
-          "tp": null,
-          "sl": null,
-          "status": "libur",
-          "profit_poin": 0,
-          "catatan": "LIBUR PASAR (Natal): sinyal 2026-12-25 terbit sebelum kalender hari libur diterapkan, padahal pasar forex & emas tutup — sinyal ini tidak berlaku, tidak bisa dieksekusi, dan tidak dihitung profit jurnal. Semula: NO TRADE. NO TRADE: Close terakhir 1.06998 masih di dalam pita Bollinger(20,2) (1.06275–1.09722), jadi NO TRADE. Strategi EURUSD hanya trade saat close menembus keluar pita.. Winrate historis kondisi dua arah ±2 tahun terakhir 57.9% (n=19: 11 TP, 8 SL) — konteks historis, bukan gerbang keputusan. Pair ini dalam pengujian (strategi khusus Bollinger breakout, belum terbukti kokoh). [Strategi EURUSD: Bollinger breakout]",
-          "jenis_entry": "pending"
-        },
-        {
-          "tanggal": "2026-12-24",
-          "arah": "NO TRADE",
-          "probabilitas_pct": 57.9,
-          "entry": null,
-          "tp": null,
-          "sl": null,
-          "status": "no_trade",
-          "profit_poin": 0,
-          "catatan": "NO TRADE: Close terakhir 1.06769 masih di dalam pita Bollinger(20,2) (1.06276–1.09965), jadi NO TRADE. Strategi EURUSD hanya trade saat close menembus keluar pita.. Winrate historis kondisi dua arah ±2 tahun terakhir 57.9% (n=19: 11 TP, 8 SL) — konteks historis, bukan gerbang keputusan. Pair ini dalam pengujian (strategi khusus Bollinger breakout, belum terbukti kokoh). [Strategi EURUSD: Bollinger breakout]",
-          "jenis_entry": "pending"
-        },
-        {
-          "tanggal": "2026-12-23",
-          "arah": "SELL",
-          "probabilitas_pct": 55.1,
-          "entry": 1.06843,
-          "tp": 1.06343,
-          "sl": 1.07343,
-          "status": "tidak_tertentukan",
-          "profit_poin": 0,
-          "catatan": "Pending entry searah sinyal, 200 point (20 pips) dari open; TP/SL 500 point (50 pips) dari entry. Dibatalkan 2026-12-23: pair tampil sebagai Soon (belum aktif, strategi sedang dicari), sinyal tidak dijalankan dan tidak dinilai.",
-          "jenis_entry": "pending"
-        }
-      ],
-      "profit_total_poin": 0,
-      "ringkasan_hasil": {
-        "tp": {
-          "jumlah": 0,
-          "profit_poin": 0
-        },
-        "sl": {
-          "jumlah": 0,
-          "profit_poin": 0
-        },
-        "kedaluwarsa": {
-          "jumlah": 0,
-          "profit_poin": 0
-        },
-        "total_profit_poin": 0
-      }
+     "tanggal": "2026-12-24",
+     "arah": "NO TRADE",
+     "probabilitas_pct": 57.9,
+     "entry": null,
+     "tp": null,
+     "sl": null,
+     "status": "no_trade",
+     "profit_poin": 0,
+     "catatan": "NO TRADE: syarat dapur TradeView tidak terpenuhi hari itu. Detail metodenya dapur TradeView.",
+     "jenis_entry": "pending"
     },
     {
-      "pair": "GBPUSD",
-      "nama": "Poundsterling / Dolar AS",
-      "tv_symbol": "OANDA:GBPUSD",
-      "point": 1e-05,
-      "desimal": 5,
-      "tp_sl_poin": 1000,
-      "tp_poin": 1000,
-      "sl_poin": 1000,
-      "entry_offset_poin": 100,
-      "point_per_pip": 10,
-      "status_pair": "pengujian",
-      "label_status": "Dalam pengujian · MACD cross",
-      "keterangan_status": "Dalam pengujian dengan strategi khusus MACD cross (bukan mesin EMA): sinyal pagi hanya bila histogram MACD(12,26,9) close kemarin menembus 0 — tembus naik BUY, tembus turun SELL, tanpa penembusan NO TRADE. Pending stop 100 point (10 pips) searah dari open, TP/SL 1.000/1.000 point (100 pips), kedaluwarsa 10 hari tutup harga terakhir. Uji 2016–2026 bersih sesudah spread 15 point: +22.414 point, 185 trade, winrate 56,9%, 9/11 tahun positif — kandidat pengujian, belum terbukti kokoh.",
-      "mode_entry": "pagi",
-      "dapat_diklik": true,
-      "harga_terakhir": 1.27964,
-      "open_hari_ini": null,
-      "sumber_open": "libur_pasar",
-      "high_hari_ini": null,
-      "low_hari_ini": null,
-      "sinyal": {
-        "tanggal": "2026-12-27",
-        "arah": "NO TRADE",
-        "probabilitas_pct": null,
-        "n_historis": 0,
-        "entry": null,
-        "tp": null,
-        "sl": null,
-        "alasan": "Libur pasar — Akhir pekan. Pasar forex & emas tutup, jadi tidak ada sinyal GBPUSD hari ini dan tidak ada entry yang bisa dieksekusi. Harga yang masih bergerak di bursa kripto (OKX) bukan harga eksekusi forex/emas. Sinyal berikutnya terbit hari bursa berikutnya, 2026-12-28, sesuai jadwal sesi pair ini.",
-        "sesi": "libur",
-        "libur_pasar": "Akhir pekan",
-        "hari_bursa_berikutnya": "2026-12-28",
-        "status_pair": "pengujian",
-        "label_status": "Dalam pengujian · MACD cross",
-        "entry_label": "Libur pasar"
-      },
-      "jurnal": [
-        {
-          "tanggal": "2026-12-25",
-          "arah": "NO TRADE",
-          "probabilitas_pct": 51.6,
-          "entry": null,
-          "tp": null,
-          "sl": null,
-          "status": "libur",
-          "profit_poin": 0,
-          "catatan": "LIBUR PASAR (Natal): sinyal 2026-12-25 terbit sebelum kalender hari libur diterapkan, padahal pasar forex & emas tutup — sinyal ini tidak berlaku, tidak bisa dieksekusi, dan tidak dihitung profit jurnal. Semula: NO TRADE. NO TRADE: Histogram MACD(12,26,9) close terakhir tidak menembus garis 0, jadi NO TRADE. Strategi GBPUSD hanya trade pada hari penembusan histogram MACD melewati 0.. Winrate historis kondisi dua arah ±2 tahun terakhir 51.6% (n=31: 16 TP, 15 SL) — konteks historis, bukan gerbang keputusan. Pair ini dalam pengujian (strategi khusus MACD cross, belum terbukti kokoh). [Strategi GBPUSD: MACD cross]",
-          "jenis_entry": "pending"
-        },
-        {
-          "tanggal": "2026-12-24",
-          "arah": "NO TRADE",
-          "probabilitas_pct": 51.6,
-          "entry": null,
-          "tp": null,
-          "sl": null,
-          "status": "no_trade",
-          "profit_poin": 0,
-          "catatan": "NO TRADE: Histogram MACD(12,26,9) close terakhir tidak menembus garis 0, jadi NO TRADE. Strategi GBPUSD hanya trade pada hari penembusan histogram MACD melewati 0.. Winrate historis kondisi dua arah ±2 tahun terakhir 51.6% (n=31: 16 TP, 15 SL) — konteks historis, bukan gerbang keputusan. Pair ini dalam pengujian (strategi khusus MACD cross, belum terbukti kokoh). [Strategi GBPUSD: MACD cross]",
-          "jenis_entry": "pending"
-        },
-        {
-          "tanggal": "2026-12-23",
-          "arah": "NO TRADE",
-          "probabilitas_pct": 46.3,
-          "entry": null,
-          "tp": null,
-          "sl": null,
-          "status": "no_trade",
-          "profit_poin": 0,
-          "catatan": "NO TRADE: Tren turun: EMA20 1.29417 < EMA50 1.31000; harga close terakhir 1.27781 di bawah EMA20; RSI14 27.1. Probabilitas historis kondisi mirip 46.3% (n=82: 38 TP, 44 SL), tidak di atas 50%, jadi NO TRADE (arah tren SELL tidak diambil).",
-          "jenis_entry": "pending"
-        }
-      ],
-      "profit_total_poin": 0,
-      "ringkasan_hasil": {
-        "tp": {
-          "jumlah": 0,
-          "profit_poin": 0
-        },
-        "sl": {
-          "jumlah": 0,
-          "profit_poin": 0
-        },
-        "kedaluwarsa": {
-          "jumlah": 0,
-          "profit_poin": 0
-        },
-        "total_profit_poin": 0
-      }
-    },
-    {
-      "pair": "USDJPY",
-      "nama": "Dolar AS / Yen Jepang",
-      "tv_symbol": "OANDA:USDJPY",
-      "point": 0.001,
-      "desimal": 3,
-      "tp_sl_poin": 500,
-      "tp_poin": 500,
-      "sl_poin": 500,
-      "entry_offset_poin": 0,
-      "point_per_pip": 10,
-      "status_pair": "aktif",
-      "label_status": "Aktif · entry New York",
-      "keterangan_status": "Pair aktif, entry di harga open bar 10:00 ET (jam pertama sesudah buka New York), TP/SL 500 point (50 pips), sinyal terbit menjelang sesi New York ±20:30 WIB. Bukti uji entry New York ±2,8 tahun: +25.265 point bersih sesudah spread (winrate 56,2%, 549 trade) lawan −915 entry pagi pada periode sama.",
-      "mode_entry": "new_york",
-      "dapat_diklik": true,
-      "harga_terakhir": 161.809,
-      "open_hari_ini": null,
-      "sumber_open": "libur_pasar",
-      "high_hari_ini": null,
-      "low_hari_ini": null,
-      "sinyal": {
-        "tanggal": "2026-12-27",
-        "arah": "NO TRADE",
-        "probabilitas_pct": null,
-        "n_historis": 0,
-        "entry": null,
-        "tp": null,
-        "sl": null,
-        "alasan": "Libur pasar — Akhir pekan. Pasar forex & emas tutup, jadi tidak ada sinyal USDJPY hari ini dan tidak ada entry yang bisa dieksekusi. Harga yang masih bergerak di bursa kripto (OKX) bukan harga eksekusi forex/emas. Sinyal berikutnya terbit hari bursa berikutnya, 2026-12-28, sesuai jadwal sesi pair ini.",
-        "sesi": "libur",
-        "libur_pasar": "Akhir pekan",
-        "hari_bursa_berikutnya": "2026-12-28",
-        "status_pair": "aktif",
-        "label_status": "Aktif · entry New York",
-        "entry_label": "Libur pasar"
-      },
-      "jurnal": [
-        {
-          "tanggal": "2026-12-24",
-          "arah": "BUY",
-          "probabilitas_pct": 55.4,
-          "entry": 161.869,
-          "tp": 162.369,
-          "sl": 161.369,
-          "status": "terbuka",
-          "profit_poin": 0,
-          "catatan": "Entry di harga open bar 10:00 ET sesi New York; TP/SL 500 point (50 pips) dari entry. Strategi v1 (EMA20/50 + probabilitas historis kondisi mirip).",
-          "jenis_entry": "new_york"
-        },
-        {
-          "tanggal": "2026-12-23",
-          "arah": "BUY",
-          "probabilitas_pct": 55.4,
-          "entry": 161.916,
-          "tp": 162.416,
-          "sl": 161.416,
-          "status": "terbuka",
-          "profit_poin": 0,
-          "catatan": "Entry di harga open bar 10:00 ET sesi New York; TP/SL 500 point (50 pips) dari entry. Strategi v1 (EMA20/50 + probabilitas historis kondisi mirip).",
-          "jenis_entry": "new_york"
-        },
-        {
-          "tanggal": "2026-12-23",
-          "arah": "NO TRADE",
-          "probabilitas_pct": 49.3,
-          "entry": null,
-          "tp": null,
-          "sl": null,
-          "status": "no_trade",
-          "profit_poin": 0,
-          "catatan": "NO TRADE: Tren naik: EMA20 160.897 > EMA50 159.831; harga close terakhir 161.692 di atas EMA20; RSI14 64.0. Probabilitas historis kondisi mirip 49.3% (n=134: 66 TP, 68 SL), tidak di atas 50%, jadi NO TRADE (arah tren BUY tidak diambil). Entri pagi ini digantikan sinyal entry New York mulai 2026-12-23 malam.",
-          "jenis_entry": "pending"
-        }
-      ],
-      "profit_total_poin": 0,
-      "ringkasan_hasil": {
-        "tp": {
-          "jumlah": 0,
-          "profit_poin": 0
-        },
-        "sl": {
-          "jumlah": 0,
-          "profit_poin": 0
-        },
-        "kedaluwarsa": {
-          "jumlah": 0,
-          "profit_poin": 0
-        },
-        "total_profit_poin": 0
-      }
-    },
-    {
-      "pair": "AUDUSD",
-      "nama": "Dolar Australia / Dolar AS",
-      "tv_symbol": "OANDA:AUDUSD",
-      "point": 1e-05,
-      "desimal": 5,
-      "tp_sl_poin": 500,
-      "tp_poin": 500,
-      "sl_poin": 1000,
-      "entry_offset_poin": 200,
-      "point_per_pip": 10,
-      "status_pair": "pengujian",
-      "label_status": "Dalam pengujian · RSI14 cross 50",
-      "keterangan_status": "Dalam pengujian dengan strategi khusus RSI14 cross 50 (bukan mesin EMA): sinyal pagi hanya bila RSI14 close kemarin menembus 50 — tembus naik BUY, tembus turun SELL, tanpa penembusan NO TRADE. Pending stop 200 point (20 pips) searah dari open, TP 500 : SL 1.000 point (50 : 100 pips; SL dobel sejak 2026-12-25, keputusan Pradana sesudah backtest), kedaluwarsa 10 hari tutup harga terakhir. Uji 2016–2026 bersih sesudah spread 15 point: +20.031 point lawan +13.540 pada 500:500, 164 trade, profit factor 1,51, 11/11 tahun positif, drawdown terburuk -3.135 point. Risiko per trade dobel (±$10 lot 0,01) — kandidat pengujian, belum terbukti kokoh.",
-      "mode_entry": "pagi",
-      "dapat_diklik": true,
-      "harga_terakhir": 0.65257,
-      "open_hari_ini": null,
-      "sumber_open": "libur_pasar",
-      "high_hari_ini": null,
-      "low_hari_ini": null,
-      "sinyal": {
-        "tanggal": "2026-12-27",
-        "arah": "NO TRADE",
-        "probabilitas_pct": null,
-        "n_historis": 0,
-        "entry": null,
-        "tp": null,
-        "sl": null,
-        "alasan": "Libur pasar — Akhir pekan. Pasar forex & emas tutup, jadi tidak ada sinyal AUDUSD hari ini dan tidak ada entry yang bisa dieksekusi. Harga yang masih bergerak di bursa kripto (OKX) bukan harga eksekusi forex/emas. Sinyal berikutnya terbit hari bursa berikutnya, 2026-12-28, sesuai jadwal sesi pair ini.",
-        "sesi": "libur",
-        "libur_pasar": "Akhir pekan",
-        "hari_bursa_berikutnya": "2026-12-28",
-        "status_pair": "pengujian",
-        "label_status": "Dalam pengujian · RSI14 cross 50",
-        "entry_label": "Libur pasar"
-      },
-      "jurnal": [
-        {
-          "tanggal": "2026-12-25",
-          "arah": "NO TRADE",
-          "probabilitas_pct": 60.9,
-          "entry": null,
-          "tp": null,
-          "sl": null,
-          "status": "libur",
-          "profit_poin": 0,
-          "catatan": "LIBUR PASAR (Natal): sinyal 2026-12-25 terbit sebelum kalender hari libur diterapkan, padahal pasar forex & emas tutup — sinyal ini tidak berlaku, tidak bisa dieksekusi, dan tidak dihitung profit jurnal. Semula: NO TRADE. NO TRADE: RSI14 close terakhir 40.7 (sebelumnya 38.7) tidak menembus garis 50, jadi NO TRADE. Strategi AUDUSD hanya trade pada hari penembusan RSI14 melewati 50; hari tanpa penembusan memang mayoritas.. Winrate historis kondisi dua arah ±2 tahun terakhir 60.9% (n=23: 14 TP, 9 SL) — konteks historis, bukan gerbang keputusan. Pair ini dalam pengujian (strategi khusus RSI14 cross 50, belum terbukti kokoh). [Strategi AUDUSD: RSI14 cross 50]",
-          "jenis_entry": "pending"
-        },
-        {
-          "tanggal": "2026-12-24",
-          "arah": "NO TRADE",
-          "probabilitas_pct": 60.9,
-          "entry": null,
-          "tp": null,
-          "sl": null,
-          "status": "no_trade",
-          "profit_poin": 0,
-          "catatan": "NO TRADE: RSI14 close terakhir 38.6 (sebelumnya 37.0) tidak menembus garis 50, jadi NO TRADE. Strategi AUDUSD hanya trade pada hari penembusan RSI14 melewati 50; hari tanpa penembusan memang mayoritas.. Winrate historis kondisi dua arah ±2 tahun terakhir 60.9% (n=23: 14 TP, 9 SL) — konteks historis, bukan gerbang keputusan. Pair ini dalam pengujian (strategi khusus RSI14 cross 50, belum terbukti kokoh). [Strategi AUDUSD: RSI14 cross 50]",
-          "jenis_entry": "pending"
-        },
-        {
-          "tanggal": "2026-12-23",
-          "arah": "SELL",
-          "probabilitas_pct": 51.1,
-          "entry": 0.64832,
-          "tp": 0.64332,
-          "sl": 0.65332,
-          "status": "tidak_tertentukan",
-          "profit_poin": 0,
-          "catatan": "Pending entry searah sinyal, 200 point (20 pips) dari open; TP/SL 500 point (50 pips) dari entry. Dibatalkan 2026-12-23: pair tampil sebagai Soon (belum aktif, strategi sedang dicari), sinyal tidak dijalankan dan tidak dinilai.",
-          "jenis_entry": "pending"
-        }
-      ],
-      "profit_total_poin": 0,
-      "ringkasan_hasil": {
-        "tp": {
-          "jumlah": 0,
-          "profit_poin": 0
-        },
-        "sl": {
-          "jumlah": 0,
-          "profit_poin": 0
-        },
-        "kedaluwarsa": {
-          "jumlah": 0,
-          "profit_poin": 0
-        },
-        "total_profit_poin": 0
-      }
-    },
-    {
-      "pair": "USDCAD",
-      "nama": "Dolar AS / Dolar Kanada",
-      "tv_symbol": "OANDA:USDCAD",
-      "point": 1e-05,
-      "desimal": 5,
-      "tp_sl_poin": 500,
-      "tp_poin": 500,
-      "sl_poin": 500,
-      "entry_offset_poin": 0,
-      "point_per_pip": 10,
-      "status_pair": "pengujian",
-      "label_status": "Dalam pengujian · entry New York",
-      "keterangan_status": "Dalam pengujian sebagai kandidat entry New York: entry di harga open bar 10:00 ET, TP/SL 500 point (50 pips), sinyal terbit ±20:30 WIB. Bukti uji ±2,8 tahun +2.540 point bersih (winrate 52,8%, 323 trade) tetapi hanya +7,9 point/trade — tipis, belum bukti kuat.",
-      "mode_entry": "new_york",
-      "dapat_diklik": true,
-      "harga_terakhir": 1.4341,
-      "open_hari_ini": null,
-      "sumber_open": "libur_pasar",
-      "high_hari_ini": null,
-      "low_hari_ini": null,
-      "sinyal": {
-        "tanggal": "2026-12-27",
-        "arah": "NO TRADE",
-        "probabilitas_pct": null,
-        "n_historis": 0,
-        "entry": null,
-        "tp": null,
-        "sl": null,
-        "alasan": "Libur pasar — Akhir pekan. Pasar forex & emas tutup, jadi tidak ada sinyal USDCAD hari ini dan tidak ada entry yang bisa dieksekusi. Harga yang masih bergerak di bursa kripto (OKX) bukan harga eksekusi forex/emas. Sinyal berikutnya terbit hari bursa berikutnya, 2026-12-28, sesuai jadwal sesi pair ini.",
-        "sesi": "libur",
-        "libur_pasar": "Akhir pekan",
-        "hari_bursa_berikutnya": "2026-12-28",
-        "status_pair": "pengujian",
-        "label_status": "Dalam pengujian · entry New York",
-        "entry_label": "Libur pasar"
-      },
-      "jurnal": [
-        {
-          "tanggal": "2026-12-24",
-          "arah": "BUY",
-          "probabilitas_pct": 52.8,
-          "entry": 1.4318,
-          "tp": 1.4368,
-          "sl": 1.4268,
-          "status": "terbuka",
-          "profit_poin": 0,
-          "catatan": "Entry di harga open bar 10:00 ET sesi New York; TP/SL 500 point (50 pips) dari entry. Strategi v1 (EMA20/50 + probabilitas historis kondisi mirip). Pair dalam pengujian.",
-          "jenis_entry": "new_york"
-        },
-        {
-          "tanggal": "2026-12-23",
-          "arah": "BUY",
-          "probabilitas_pct": 52.8,
-          "entry": 1.44008,
-          "tp": 1.44508,
-          "sl": 1.43508,
-          "status": "SL",
-          "profit_poin": -500,
-          "catatan": "Entry di harga open bar 10:00 ET sesi New York; TP/SL 500 point (50 pips) dari entry. Strategi v1 (EMA20/50 + probabilitas historis kondisi mirip). Pair dalam pengujian.",
-          "jenis_entry": "new_york"
-        },
-        {
-          "tanggal": "2026-12-23",
-          "arah": "NO TRADE",
-          "probabilitas_pct": 46.9,
-          "entry": null,
-          "tp": null,
-          "sl": null,
-          "status": "no_trade",
-          "profit_poin": 0,
-          "catatan": "NO TRADE: Tren naik: EMA20 1.43396 > EMA50 1.42455; harga close terakhir 1.43640 di atas EMA20; RSI14 55.4. Probabilitas historis kondisi mirip 46.9% (n=81: 38 TP, 43 SL), tidak di atas 50%, jadi NO TRADE (arah tren BUY tidak diambil). Entri pagi ini digantikan sinyal entry New York mulai 2026-12-23 malam.",
-          "jenis_entry": "pending"
-        }
-      ],
-      "profit_total_poin": -500,
-      "ringkasan_hasil": {
-        "tp": {
-          "jumlah": 0,
-          "profit_poin": 0
-        },
-        "sl": {
-          "jumlah": 1,
-          "profit_poin": -500
-        },
-        "kedaluwarsa": {
-          "jumlah": 0,
-          "profit_poin": 0
-        },
-        "total_profit_poin": -500
-      }
-    },
-    {
-      "pair": "GBPJPY",
-      "nama": "Poundsterling / Yen Jepang",
-      "tv_symbol": "OANDA:GBPJPY",
-      "point": 0.001,
-      "desimal": 3,
-      "tp_sl_poin": 2000,
-      "tp_poin": 2000,
-      "sl_poin": 2000,
-      "entry_offset_poin": 200,
-      "point_per_pip": 10,
-      "status_pair": "pengujian",
-      "label_status": "Dalam pengujian · RSI14 cross 50",
-      "keterangan_status": "Dalam pengujian dengan strategi khusus RSI14 cross 50 (bukan mesin EMA): sinyal pagi hanya bila RSI14 close kemarin menembus 50 — tembus naik BUY, tembus turun SELL, tanpa penembusan NO TRADE (mayoritas hari, historis ±30 event/tahun). Pending stop 200 point (20 pips) searah dari open, TP/SL 2.000/2.000 point (200 pips), kedaluwarsa 10 hari tutup harga terakhir. Uji 2016–2026 bersih sesudah spread 30 point: +37.872 point, 262 trade, winrate 55,0%, 7/11 tahun positif — kandidat pengujian, belum terbukti kokoh.",
-      "mode_entry": "pagi",
-      "dapat_diklik": true,
-      "harga_terakhir": 206.269,
-      "open_hari_ini": null,
-      "sumber_open": "libur_pasar",
-      "high_hari_ini": null,
-      "low_hari_ini": null,
-      "sinyal": {
-        "tanggal": "2026-12-27",
-        "arah": "NO TRADE",
-        "probabilitas_pct": null,
-        "n_historis": 0,
-        "entry": null,
-        "tp": null,
-        "sl": null,
-        "alasan": "Libur pasar — Akhir pekan. Pasar forex & emas tutup, jadi tidak ada sinyal GBPJPY hari ini dan tidak ada entry yang bisa dieksekusi. Harga yang masih bergerak di bursa kripto (OKX) bukan harga eksekusi forex/emas. Sinyal berikutnya terbit hari bursa berikutnya, 2026-12-28, sesuai jadwal sesi pair ini.",
-        "sesi": "libur",
-        "libur_pasar": "Akhir pekan",
-        "hari_bursa_berikutnya": "2026-12-28",
-        "status_pair": "pengujian",
-        "label_status": "Dalam pengujian · RSI14 cross 50",
-        "entry_label": "Libur pasar"
-      },
-      "jurnal": [
-        {
-          "tanggal": "2026-12-25",
-          "arah": "NO TRADE",
-          "probabilitas_pct": 52.8,
-          "entry": null,
-          "tp": null,
-          "sl": null,
-          "status": "libur",
-          "profit_poin": 0,
-          "catatan": "LIBUR PASAR (Natal): sinyal 2026-12-25 terbit sebelum kalender hari libur diterapkan, padahal pasar forex & emas tutup — sinyal ini tidak berlaku, tidak bisa dieksekusi, dan tidak dihitung profit jurnal. Semula: NO TRADE. NO TRADE: RSI14 close terakhir 35.6 (sebelumnya 37.3) tidak menembus garis 50, jadi NO TRADE. Strategi GBPJPY hanya trade pada hari penembusan RSI14 melewati 50; hari tanpa penembusan memang mayoritas.. Winrate historis kondisi dua arah ±2 tahun terakhir 52.8% (n=36: 19 TP, 17 SL) — konteks historis, bukan gerbang keputusan. Pair ini dalam pengujian (strategi khusus RSI14 cross 50, belum terbukti kokoh). [Strategi GBPJPY: RSI14 cross 50]",
-          "jenis_entry": "pending"
-        },
-        {
-          "tanggal": "2026-12-24",
-          "arah": "NO TRADE",
-          "probabilitas_pct": 52.9,
-          "entry": null,
-          "tp": null,
-          "sl": null,
-          "status": "no_trade",
-          "profit_poin": 0,
-          "catatan": "NO TRADE: RSI14 close terakhir 34.2 (sebelumnya 35.5) tidak menembus garis 50, jadi NO TRADE. Strategi GBPJPY hanya trade pada hari penembusan RSI14 melewati 50; hari tanpa penembusan memang mayoritas.. Winrate historis kondisi dua arah ±2 tahun terakhir 52.9% (n=34: 18 TP, 16 SL) — konteks historis, bukan gerbang keputusan. Pair ini dalam pengujian (strategi khusus RSI14 cross 50, belum terbukti kokoh). [Strategi GBPJPY: RSI14 cross 50]",
-          "jenis_entry": "pending"
-        },
-        {
-          "tanggal": "2026-12-23",
-          "arah": "NO TRADE",
-          "probabilitas_pct": 52.9,
-          "entry": null,
-          "tp": null,
-          "sl": null,
-          "status": "no_trade",
-          "profit_poin": 0,
-          "catatan": "NO TRADE: RSI14 close terakhir 35.5 (sebelumnya 36.0) tidak menembus garis 50, jadi NO TRADE. Strategi GBPJPY hanya trade pada hari penembusan RSI14 melewati 50 (historis ±30 event/tahun); hari tanpa penembusan memang mayoritas. Winrate historis event cross dua arah ±2 tahun terakhir 52.9% (n=34: 18 TP, 16 SL) — konteks historis, bukan gerbang keputusan. Pair ini dalam pengujian (strategi khusus RSI14 cross 50, belum terbukti kokoh). [Strategi GBPJPY: RSI14 cross 50]",
-          "jenis_entry": "pending"
-        }
-      ],
-      "profit_total_poin": 0,
-      "ringkasan_hasil": {
-        "tp": {
-          "jumlah": 0,
-          "profit_poin": 0
-        },
-        "sl": {
-          "jumlah": 0,
-          "profit_poin": 0
-        },
-        "kedaluwarsa": {
-          "jumlah": 0,
-          "profit_poin": 0
-        },
-        "total_profit_poin": 0
-      }
-    },
-    {
-      "pair": "USDCHF",
-      "nama": "Dolar AS / Franc Swiss",
-      "tv_symbol": "OANDA:USDCHF",
-      "point": 1e-05,
-      "desimal": 5,
-      "tp_sl_poin": 1000,
-      "tp_poin": 1000,
-      "sl_poin": 2000,
-      "entry_offset_poin": 100,
-      "point_per_pip": 10,
-      "status_pair": "pengujian",
-      "label_status": "Dalam pengujian · RSI14 mean-reversion",
-      "keterangan_status": "Dalam pengujian dengan strategi khusus RSI14 mean-reversion (bukan mesin EMA): sinyal pagi hanya bila RSI14 close kemarin ekstrem — di bawah 30 BUY (oversold), di atas 70 SELL (overbought), di tengah NO TRADE. Pending stop 100 point (10 pips) searah dari open, TP 1.000 : SL 2.000 point (100 : 200 pips; SL dobel sejak 2026-12-25, keputusan Pradana sesudah backtest), kedaluwarsa 10 hari tutup harga terakhir. Uji 2016–2026 bersih sesudah spread 20 point: +29.532 point lawan +24.916 pada 1.000:1.000, 167 trade, profit factor 1,48, 9/11 tahun positif. Risiko per trade dobel (±$22 lot 0,01), modal disarankan ±$300 — kandidat pengujian, belum terbukti kokoh.",
-      "mode_entry": "pagi",
-      "dapat_diklik": true,
-      "harga_terakhir": 0.86542,
-      "open_hari_ini": null,
-      "sumber_open": "libur_pasar",
-      "high_hari_ini": null,
-      "low_hari_ini": null,
-      "sinyal": {
-        "tanggal": "2026-12-27",
-        "arah": "NO TRADE",
-        "probabilitas_pct": null,
-        "n_historis": 0,
-        "entry": null,
-        "tp": null,
-        "sl": null,
-        "alasan": "Libur pasar — Akhir pekan. Pasar forex & emas tutup, jadi tidak ada sinyal USDCHF hari ini dan tidak ada entry yang bisa dieksekusi. Harga yang masih bergerak di bursa kripto (OKX) bukan harga eksekusi forex/emas. Sinyal berikutnya terbit hari bursa berikutnya, 2026-12-28, sesuai jadwal sesi pair ini.",
-        "sesi": "libur",
-        "libur_pasar": "Akhir pekan",
-        "hari_bursa_berikutnya": "2026-12-28",
-        "status_pair": "pengujian",
-        "label_status": "Dalam pengujian · RSI14 mean-reversion",
-        "entry_label": "Libur pasar"
-      },
-      "jurnal": [
-        {
-          "tanggal": "2026-12-25",
-          "arah": "NO TRADE",
-          "probabilitas_pct": 65.0,
-          "entry": null,
-          "tp": null,
-          "sl": null,
-          "status": "libur",
-          "profit_poin": 0,
-          "catatan": "LIBUR PASAR (Natal): sinyal 2026-12-25 terbit sebelum kalender hari libur diterapkan, padahal pasar forex & emas tutup — sinyal ini tidak berlaku, tidak bisa dieksekusi, dan tidak dihitung profit jurnal. Semula: NO TRADE. NO TRADE: RSI14 close terakhir 59.9 tidak ekstrem (di antara 30 dan 70), jadi NO TRADE. Strategi USDCHF hanya trade saat RSI14 oversold (<30, BUY) atau overbought (>70, SELL).. Winrate historis kondisi dua arah ±2 tahun terakhir 65.0% (n=20: 13 TP, 7 SL) — konteks historis, bukan gerbang keputusan. Pair ini dalam pengujian (strategi khusus RSI14 mean-reversion 30/70, belum terbukti kokoh). [Strategi USDCHF: RSI14 mean-reversion 30/70]",
-          "jenis_entry": "pending"
-        },
-        {
-          "tanggal": "2026-12-24",
-          "arah": "NO TRADE",
-          "probabilitas_pct": 68.2,
-          "entry": null,
-          "tp": null,
-          "sl": null,
-          "status": "no_trade",
-          "profit_poin": 0,
-          "catatan": "NO TRADE: RSI14 close terakhir 64.7 tidak ekstrem (di antara 30 dan 70), jadi NO TRADE. Strategi USDCHF hanya trade saat RSI14 oversold (<30, BUY) atau overbought (>70, SELL).. Winrate historis kondisi dua arah ±2 tahun terakhir 68.2% (n=22: 15 TP, 7 SL) — konteks historis, bukan gerbang keputusan. Pair ini dalam pengujian (strategi khusus RSI14 mean-reversion 30/70, belum terbukti kokoh). [Strategi USDCHF: RSI14 mean-reversion 30/70]",
-          "jenis_entry": "pending"
-        },
-        {
-          "tanggal": "2026-12-23",
-          "arah": "BUY",
-          "probabilitas_pct": 57.6,
-          "entry": 0.86641,
-          "tp": 0.87141,
-          "sl": 0.86141,
-          "status": "tidak_tertentukan",
-          "profit_poin": 0,
-          "catatan": "Pending entry searah sinyal, 200 point (20 pips) dari open; TP/SL 500 point (50 pips) dari entry. Dibatalkan 2026-12-23: pair tampil sebagai Soon (belum aktif, strategi sedang dicari), sinyal tidak dijalankan dan tidak dinilai.",
-          "jenis_entry": "pending"
-        }
-      ],
-      "profit_total_poin": 0,
-      "ringkasan_hasil": {
-        "tp": {
-          "jumlah": 0,
-          "profit_poin": 0
-        },
-        "sl": {
-          "jumlah": 0,
-          "profit_poin": 0
-        },
-        "kedaluwarsa": {
-          "jumlah": 0,
-          "profit_poin": 0
-        },
-        "total_profit_poin": 0
-      }
-    },
-    {
-      "pair": "BTCUSD",
-      "nama": "Bitcoin / Dolar AS",
-      "tv_symbol": "BITSTAMP:BTCUSD",
-      "point": 1.0,
-      "desimal": 0,
-      "tp_sl_poin": 500,
-      "tp_poin": 500,
-      "sl_poin": 500,
-      "entry_offset_poin": 200,
-      "point_per_pip": null,
-      "status_pair": "pengujian",
-      "label_status": "Dalam pengujian · entry pagi",
-      "keterangan_status": "Dalam pengujian. Tetap entry pagi pending 200 poin dari open, TP/SL 500 point. Backtest harian 2016–2026 +6.453 point, tetapi uji ±2 tahun terakhir entry pagi maupun New York sama-sama loss, jadi belum terbukti kokoh.",
-      "mode_entry": "pagi",
-      "dapat_diklik": true,
-      "harga_terakhir": 49255.0,
-      "open_hari_ini": null,
-      "sumber_open": "libur_pasar",
-      "high_hari_ini": null,
-      "low_hari_ini": null,
-      "sinyal": {
-        "tanggal": "2026-12-27",
-        "arah": "NO TRADE",
-        "probabilitas_pct": null,
-        "n_historis": 0,
-        "entry": null,
-        "tp": null,
-        "sl": null,
-        "alasan": "Libur pasar — Akhir pekan. Pasar forex & emas tutup, jadi tidak ada sinyal BTCUSD hari ini dan tidak ada entry yang bisa dieksekusi. Harga yang masih bergerak di bursa kripto (OKX) bukan harga eksekusi forex/emas. Sinyal berikutnya terbit hari bursa berikutnya, 2026-12-28, sesuai jadwal sesi pair ini.",
-        "sesi": "libur",
-        "libur_pasar": "Akhir pekan",
-        "hari_bursa_berikutnya": "2026-12-28",
-        "status_pair": "pengujian",
-        "label_status": "Dalam pengujian · entry pagi",
-        "entry_label": "Libur pasar"
-      },
-      "jurnal": [
-        {
-          "tanggal": "2026-12-25",
-          "arah": "NO TRADE",
-          "probabilitas_pct": 33.3,
-          "entry": null,
-          "tp": null,
-          "sl": null,
-          "status": "libur",
-          "profit_poin": 0,
-          "catatan": "LIBUR PASAR (Natal): sinyal 2026-12-25 terbit sebelum kalender hari libur diterapkan, padahal pasar forex & emas tutup — sinyal ini tidak berlaku, tidak bisa dieksekusi, dan tidak dihitung profit jurnal. Semula: NO TRADE. NO TRADE: Tren turun: EMA20 48482 < EMA50 55919; harga close terakhir 49135 di atas EMA20; RSI14 47.3. Probabilitas historis kondisi mirip 33.3% (n=48: 16 TP, 32 SL), tidak di atas 50%, jadi NO TRADE (arah SELL tidak diambil). Pair ini dalam pengujian, belum terbukti kokoh. [Strategi v1: EMA20/50 + probabilitas historis kondisi mirip]",
-          "jenis_entry": "pending"
-        },
-        {
-          "tanggal": "2026-12-24",
-          "arah": "NO TRADE",
-          "probabilitas_pct": 35.8,
-          "entry": null,
-          "tp": null,
-          "sl": null,
-          "status": "no_trade",
-          "profit_poin": 0,
-          "catatan": "NO TRADE: Tren turun: EMA20 48418 < EMA50 56197; harga close terakhir 47041 di bawah EMA20; RSI14 41.4. Probabilitas historis kondisi mirip 35.8% (n=106: 38 TP, 68 SL), tidak di atas 50%, jadi NO TRADE (arah SELL tidak diambil). Pair ini dalam pengujian, belum terbukti kokoh. [Strategi v1: EMA20/50 + probabilitas historis kondisi mirip]",
-          "jenis_entry": "pending"
-        },
-        {
-          "tanggal": "2026-12-23",
-          "arah": "NO TRADE",
-          "probabilitas_pct": 35.6,
-          "entry": null,
-          "tp": null,
-          "sl": null,
-          "status": "no_trade",
-          "profit_poin": 0,
-          "catatan": "NO TRADE: Tren turun: EMA20 48623 < EMA50 56922; harga close terakhir 44984 di bawah EMA20; RSI14 33.9. Probabilitas historis kondisi mirip 35.6% (n=104: 37 TP, 67 SL), tidak di atas 50%, jadi NO TRADE (arah tren SELL tidak diambil).",
-          "jenis_entry": "pending"
-        }
-      ],
-      "profit_total_poin": 0,
-      "ringkasan_hasil": {
-        "tp": {
-          "jumlah": 0,
-          "profit_poin": 0
-        },
-        "sl": {
-          "jumlah": 0,
-          "profit_poin": 0
-        },
-        "kedaluwarsa": {
-          "jumlah": 0,
-          "profit_poin": 0
-        },
-        "total_profit_poin": 0
-      }
+     "tanggal": "2026-12-23",
+     "arah": "SELL",
+     "probabilitas_pct": 55.1,
+     "entry": 1.06843,
+     "tp": 1.06343,
+     "sl": 1.07343,
+     "status": "tidak_tertentukan",
+     "profit_poin": 0,
+     "catatan": "Pending entry searah sinyal, 200 point (20 pips) dari open; TP/SL 500 point (50 pips) dari entry. Dibatalkan 2026-12-23: pair tampil sebagai Soon (belum aktif, strategi sedang dicari), sinyal tidak dijalankan dan tidak dinilai.",
+     "jenis_entry": "pending"
     }
-  ]
+   ],
+   "profit_total_poin": 0,
+   "ringkasan_hasil": {
+    "tp": {
+     "jumlah": 0,
+     "profit_poin": 0
+    },
+    "sl": {
+     "jumlah": 0,
+     "profit_poin": 0
+    },
+    "kedaluwarsa": {
+     "jumlah": 0,
+     "profit_poin": 0
+    },
+    "total_profit_poin": 0
+   }
+  },
+  {
+   "pair": "GBPUSD",
+   "nama": "Poundsterling / Dolar AS",
+   "tv_symbol": "OANDA:GBPUSD",
+   "point": 1e-05,
+   "desimal": 5,
+   "tp_sl_poin": 1000,
+   "tp_poin": 1000,
+   "sl_poin": 1000,
+   "entry_offset_poin": 100,
+   "point_per_pip": 10,
+   "status_pair": "pengujian",
+   "label_status": "Dalam pengujian · entry pagi",
+   "keterangan_status": "Dalam pengujian dengan dapur TradeView khusus pair ini: sinyal pagi hanya pada hari syarat internal terpenuhi, di luar itu NO TRADE. Detail metodenya dapur TradeView. Pending stop 100 point (10 pips) searah dari open, TP/SL 1.000/1.000 point (100 pips), kedaluwarsa 10 hari tutup harga terakhir. Uji 2016–2026 bersih sesudah spread 15 point: +22.414 point, 185 trade, winrate 56,9%, 9/11 tahun positif — kandidat pengujian, belum terbukti kokoh.",
+   "mode_entry": "pagi",
+   "dapat_diklik": true,
+   "harga_terakhir": 1.27964,
+   "open_hari_ini": null,
+   "sumber_open": "libur_pasar",
+   "high_hari_ini": null,
+   "low_hari_ini": null,
+   "sinyal": {
+    "tanggal": "2026-12-27",
+    "arah": "NO TRADE",
+    "probabilitas_pct": null,
+    "n_historis": 0,
+    "entry": null,
+    "tp": null,
+    "sl": null,
+    "alasan": "Libur pasar — Akhir pekan. Pasar forex & emas tutup, jadi tidak ada sinyal GBPUSD hari ini dan tidak ada entry yang bisa dieksekusi. Harga yang masih bergerak di bursa kripto (OKX) bukan harga eksekusi forex/emas. Sinyal berikutnya terbit hari bursa berikutnya, 2026-12-28, sesuai jadwal sesi pair ini.",
+    "sesi": "libur",
+    "libur_pasar": "Akhir pekan",
+    "hari_bursa_berikutnya": "2026-12-28",
+    "status_pair": "pengujian",
+    "label_status": "Dalam pengujian · entry pagi",
+    "entry_label": "Libur pasar"
+   },
+   "jurnal": [
+    {
+     "tanggal": "2026-12-25",
+     "arah": "NO TRADE",
+     "probabilitas_pct": 51.6,
+     "entry": null,
+     "tp": null,
+     "sl": null,
+     "status": "libur",
+     "profit_poin": 0,
+     "catatan": "LIBUR PASAR (Natal): sinyal 2026-12-25 terbit sebelum kalender hari libur diterapkan, padahal pasar forex & emas tutup — sinyal ini tidak berlaku, tidak bisa dieksekusi, dan tidak dihitung profit jurnal. Semula: NO TRADE. Detail metodenya dapur TradeView.",
+     "jenis_entry": "pending"
+    },
+    {
+     "tanggal": "2026-12-24",
+     "arah": "NO TRADE",
+     "probabilitas_pct": 51.6,
+     "entry": null,
+     "tp": null,
+     "sl": null,
+     "status": "no_trade",
+     "profit_poin": 0,
+     "catatan": "NO TRADE: syarat dapur TradeView tidak terpenuhi hari itu. Detail metodenya dapur TradeView.",
+     "jenis_entry": "pending"
+    },
+    {
+     "tanggal": "2026-12-23",
+     "arah": "NO TRADE",
+     "probabilitas_pct": 46.3,
+     "entry": null,
+     "tp": null,
+     "sl": null,
+     "status": "no_trade",
+     "profit_poin": 0,
+     "catatan": "NO TRADE: syarat dapur TradeView tidak terpenuhi hari itu. Detail metodenya dapur TradeView.",
+     "jenis_entry": "pending"
+    }
+   ],
+   "profit_total_poin": 0,
+   "ringkasan_hasil": {
+    "tp": {
+     "jumlah": 0,
+     "profit_poin": 0
+    },
+    "sl": {
+     "jumlah": 0,
+     "profit_poin": 0
+    },
+    "kedaluwarsa": {
+     "jumlah": 0,
+     "profit_poin": 0
+    },
+    "total_profit_poin": 0
+   }
+  },
+  {
+   "pair": "USDJPY",
+   "nama": "Dolar AS / Yen Jepang",
+   "tv_symbol": "OANDA:USDJPY",
+   "point": 0.001,
+   "desimal": 3,
+   "tp_sl_poin": 500,
+   "tp_poin": 500,
+   "sl_poin": 500,
+   "entry_offset_poin": 0,
+   "point_per_pip": 10,
+   "status_pair": "aktif",
+   "label_status": "Aktif · entry New York",
+   "keterangan_status": "Pair aktif, entry di harga open bar 10:00 ET (jam pertama sesudah buka New York), TP/SL 500 point (50 pips), sinyal terbit menjelang sesi New York ±20:30 WIB. Bukti uji entry New York ±2,8 tahun: +25.265 point bersih sesudah spread (winrate 56,2%, 549 trade) lawan −915 entry pagi pada periode sama.",
+   "mode_entry": "new_york",
+   "dapat_diklik": true,
+   "harga_terakhir": 161.809,
+   "open_hari_ini": null,
+   "sumber_open": "libur_pasar",
+   "high_hari_ini": null,
+   "low_hari_ini": null,
+   "sinyal": {
+    "tanggal": "2026-12-27",
+    "arah": "NO TRADE",
+    "probabilitas_pct": null,
+    "n_historis": 0,
+    "entry": null,
+    "tp": null,
+    "sl": null,
+    "alasan": "Libur pasar — Akhir pekan. Pasar forex & emas tutup, jadi tidak ada sinyal USDJPY hari ini dan tidak ada entry yang bisa dieksekusi. Harga yang masih bergerak di bursa kripto (OKX) bukan harga eksekusi forex/emas. Sinyal berikutnya terbit hari bursa berikutnya, 2026-12-28, sesuai jadwal sesi pair ini.",
+    "sesi": "libur",
+    "libur_pasar": "Akhir pekan",
+    "hari_bursa_berikutnya": "2026-12-28",
+    "status_pair": "aktif",
+    "label_status": "Aktif · entry New York",
+    "entry_label": "Libur pasar"
+   },
+   "jurnal": [
+    {
+     "tanggal": "2026-12-24",
+     "arah": "BUY",
+     "probabilitas_pct": 55.4,
+     "entry": 161.869,
+     "tp": 162.369,
+     "sl": 161.369,
+     "status": "terbuka",
+     "profit_poin": 0,
+     "catatan": "Entry di harga open bar 10:00 ET sesi New York; TP/SL 500 point (50 pips) dari entry. Strategi v1 (dapur TradeView + probabilitas historis kondisi serupa).",
+     "jenis_entry": "new_york"
+    },
+    {
+     "tanggal": "2026-12-23",
+     "arah": "BUY",
+     "probabilitas_pct": 55.4,
+     "entry": 161.916,
+     "tp": 162.416,
+     "sl": 161.416,
+     "status": "terbuka",
+     "profit_poin": 0,
+     "catatan": "Entry di harga open bar 10:00 ET sesi New York; TP/SL 500 point (50 pips) dari entry. Strategi v1 (dapur TradeView + probabilitas historis kondisi serupa).",
+     "jenis_entry": "new_york"
+    },
+    {
+     "tanggal": "2026-12-23",
+     "arah": "NO TRADE",
+     "probabilitas_pct": 49.3,
+     "entry": null,
+     "tp": null,
+     "sl": null,
+     "status": "no_trade",
+     "profit_poin": 0,
+     "catatan": "NO TRADE: syarat dapur TradeView tidak terpenuhi hari itu. Detail metodenya dapur TradeView.",
+     "jenis_entry": "pending"
+    }
+   ],
+   "profit_total_poin": 0,
+   "ringkasan_hasil": {
+    "tp": {
+     "jumlah": 0,
+     "profit_poin": 0
+    },
+    "sl": {
+     "jumlah": 0,
+     "profit_poin": 0
+    },
+    "kedaluwarsa": {
+     "jumlah": 0,
+     "profit_poin": 0
+    },
+    "total_profit_poin": 0
+   }
+  },
+  {
+   "pair": "AUDUSD",
+   "nama": "Dolar Australia / Dolar AS",
+   "tv_symbol": "OANDA:AUDUSD",
+   "point": 1e-05,
+   "desimal": 5,
+   "tp_sl_poin": 500,
+   "tp_poin": 500,
+   "sl_poin": 1000,
+   "entry_offset_poin": 200,
+   "point_per_pip": 10,
+   "status_pair": "pengujian",
+   "label_status": "Dalam pengujian · entry pagi",
+   "keterangan_status": "Dalam pengujian dengan dapur TradeView khusus pair ini: sinyal pagi hanya pada hari syarat internal terpenuhi, di luar itu NO TRADE. Detail metodenya dapur TradeView. Pending stop 200 point (20 pips) searah dari open, TP 500 : SL 1.000 point (50 : 100 pips; SL dobel sejak 2026-12-25, keputusan Pradana sesudah backtest), kedaluwarsa 10 hari tutup harga terakhir. Uji 2016–2026 bersih sesudah spread 15 point: +20.031 point lawan +13.540 pada 500:500, 164 trade, profit factor 1,51, 11/11 tahun positif, drawdown terburuk -3.135 point. Risiko per trade dobel (±$10 lot 0,01) — kandidat pengujian, belum terbukti kokoh.",
+   "mode_entry": "pagi",
+   "dapat_diklik": true,
+   "harga_terakhir": 0.65257,
+   "open_hari_ini": null,
+   "sumber_open": "libur_pasar",
+   "high_hari_ini": null,
+   "low_hari_ini": null,
+   "sinyal": {
+    "tanggal": "2026-12-27",
+    "arah": "NO TRADE",
+    "probabilitas_pct": null,
+    "n_historis": 0,
+    "entry": null,
+    "tp": null,
+    "sl": null,
+    "alasan": "Libur pasar — Akhir pekan. Pasar forex & emas tutup, jadi tidak ada sinyal AUDUSD hari ini dan tidak ada entry yang bisa dieksekusi. Harga yang masih bergerak di bursa kripto (OKX) bukan harga eksekusi forex/emas. Sinyal berikutnya terbit hari bursa berikutnya, 2026-12-28, sesuai jadwal sesi pair ini.",
+    "sesi": "libur",
+    "libur_pasar": "Akhir pekan",
+    "hari_bursa_berikutnya": "2026-12-28",
+    "status_pair": "pengujian",
+    "label_status": "Dalam pengujian · entry pagi",
+    "entry_label": "Libur pasar"
+   },
+   "jurnal": [
+    {
+     "tanggal": "2026-12-25",
+     "arah": "NO TRADE",
+     "probabilitas_pct": 60.9,
+     "entry": null,
+     "tp": null,
+     "sl": null,
+     "status": "libur",
+     "profit_poin": 0,
+     "catatan": "LIBUR PASAR (Natal): sinyal 2026-12-25 terbit sebelum kalender hari libur diterapkan, padahal pasar forex & emas tutup — sinyal ini tidak berlaku, tidak bisa dieksekusi, dan tidak dihitung profit jurnal. Semula: NO TRADE. Detail metodenya dapur TradeView.",
+     "jenis_entry": "pending"
+    },
+    {
+     "tanggal": "2026-12-24",
+     "arah": "NO TRADE",
+     "probabilitas_pct": 60.9,
+     "entry": null,
+     "tp": null,
+     "sl": null,
+     "status": "no_trade",
+     "profit_poin": 0,
+     "catatan": "NO TRADE: syarat dapur TradeView tidak terpenuhi hari itu. Detail metodenya dapur TradeView.",
+     "jenis_entry": "pending"
+    },
+    {
+     "tanggal": "2026-12-23",
+     "arah": "SELL",
+     "probabilitas_pct": 51.1,
+     "entry": 0.64832,
+     "tp": 0.64332,
+     "sl": 0.65332,
+     "status": "tidak_tertentukan",
+     "profit_poin": 0,
+     "catatan": "Pending entry searah sinyal, 200 point (20 pips) dari open; TP/SL 500 point (50 pips) dari entry. Dibatalkan 2026-12-23: pair tampil sebagai Soon (belum aktif, strategi sedang dicari), sinyal tidak dijalankan dan tidak dinilai.",
+     "jenis_entry": "pending"
+    }
+   ],
+   "profit_total_poin": 0,
+   "ringkasan_hasil": {
+    "tp": {
+     "jumlah": 0,
+     "profit_poin": 0
+    },
+    "sl": {
+     "jumlah": 0,
+     "profit_poin": 0
+    },
+    "kedaluwarsa": {
+     "jumlah": 0,
+     "profit_poin": 0
+    },
+    "total_profit_poin": 0
+   }
+  },
+  {
+   "pair": "USDCAD",
+   "nama": "Dolar AS / Dolar Kanada",
+   "tv_symbol": "OANDA:USDCAD",
+   "point": 1e-05,
+   "desimal": 5,
+   "tp_sl_poin": 500,
+   "tp_poin": 500,
+   "sl_poin": 500,
+   "entry_offset_poin": 0,
+   "point_per_pip": 10,
+   "status_pair": "pengujian",
+   "label_status": "Dalam pengujian · entry New York",
+   "keterangan_status": "Dalam pengujian sebagai kandidat entry New York: entry di harga open bar 10:00 ET, TP/SL 500 point (50 pips), sinyal terbit ±20:30 WIB. Bukti uji ±2,8 tahun +2.540 point bersih (winrate 52,8%, 323 trade) tetapi hanya +7,9 point/trade — tipis, belum bukti kuat.",
+   "mode_entry": "new_york",
+   "dapat_diklik": true,
+   "harga_terakhir": 1.4341,
+   "open_hari_ini": null,
+   "sumber_open": "libur_pasar",
+   "high_hari_ini": null,
+   "low_hari_ini": null,
+   "sinyal": {
+    "tanggal": "2026-12-27",
+    "arah": "NO TRADE",
+    "probabilitas_pct": null,
+    "n_historis": 0,
+    "entry": null,
+    "tp": null,
+    "sl": null,
+    "alasan": "Libur pasar — Akhir pekan. Pasar forex & emas tutup, jadi tidak ada sinyal USDCAD hari ini dan tidak ada entry yang bisa dieksekusi. Harga yang masih bergerak di bursa kripto (OKX) bukan harga eksekusi forex/emas. Sinyal berikutnya terbit hari bursa berikutnya, 2026-12-28, sesuai jadwal sesi pair ini.",
+    "sesi": "libur",
+    "libur_pasar": "Akhir pekan",
+    "hari_bursa_berikutnya": "2026-12-28",
+    "status_pair": "pengujian",
+    "label_status": "Dalam pengujian · entry New York",
+    "entry_label": "Libur pasar"
+   },
+   "jurnal": [
+    {
+     "tanggal": "2026-12-24",
+     "arah": "BUY",
+     "probabilitas_pct": 52.8,
+     "entry": 1.4318,
+     "tp": 1.4368,
+     "sl": 1.4268,
+     "status": "terbuka",
+     "profit_poin": 0,
+     "catatan": "Entry di harga open bar 10:00 ET sesi New York; TP/SL 500 point (50 pips) dari entry. Strategi v1 (dapur TradeView + probabilitas historis kondisi serupa). Pair dalam pengujian.",
+     "jenis_entry": "new_york"
+    },
+    {
+     "tanggal": "2026-12-23",
+     "arah": "BUY",
+     "probabilitas_pct": 52.8,
+     "entry": 1.44008,
+     "tp": 1.44508,
+     "sl": 1.43508,
+     "status": "SL",
+     "profit_poin": -500,
+     "catatan": "Entry di harga open bar 10:00 ET sesi New York; TP/SL 500 point (50 pips) dari entry. Strategi v1 (dapur TradeView + probabilitas historis kondisi serupa). Pair dalam pengujian.",
+     "jenis_entry": "new_york"
+    },
+    {
+     "tanggal": "2026-12-23",
+     "arah": "NO TRADE",
+     "probabilitas_pct": 46.9,
+     "entry": null,
+     "tp": null,
+     "sl": null,
+     "status": "no_trade",
+     "profit_poin": 0,
+     "catatan": "NO TRADE: syarat dapur TradeView tidak terpenuhi hari itu. Detail metodenya dapur TradeView.",
+     "jenis_entry": "pending"
+    }
+   ],
+   "profit_total_poin": -500,
+   "ringkasan_hasil": {
+    "tp": {
+     "jumlah": 0,
+     "profit_poin": 0
+    },
+    "sl": {
+     "jumlah": 1,
+     "profit_poin": -500
+    },
+    "kedaluwarsa": {
+     "jumlah": 0,
+     "profit_poin": 0
+    },
+    "total_profit_poin": -500
+   }
+  },
+  {
+   "pair": "GBPJPY",
+   "nama": "Poundsterling / Yen Jepang",
+   "tv_symbol": "OANDA:GBPJPY",
+   "point": 0.001,
+   "desimal": 3,
+   "tp_sl_poin": 2000,
+   "tp_poin": 2000,
+   "sl_poin": 2000,
+   "entry_offset_poin": 200,
+   "point_per_pip": 10,
+   "status_pair": "pengujian",
+   "label_status": "Dalam pengujian · entry pagi",
+   "keterangan_status": "Dalam pengujian dengan dapur TradeView khusus pair ini: sinyal pagi hanya pada hari syarat internal terpenuhi, di luar itu NO TRADE (mayoritas hari, historis ±30 event/tahun). Detail metodenya dapur TradeView. Pending stop 200 point (20 pips) searah dari open, TP/SL 2.000/2.000 point (200 pips), kedaluwarsa 10 hari tutup harga terakhir. Uji 2016–2026 bersih sesudah spread 30 point: +37.872 point, 262 trade, winrate 55,0%, 7/11 tahun positif — kandidat pengujian, belum terbukti kokoh.",
+   "mode_entry": "pagi",
+   "dapat_diklik": true,
+   "harga_terakhir": 206.269,
+   "open_hari_ini": null,
+   "sumber_open": "libur_pasar",
+   "high_hari_ini": null,
+   "low_hari_ini": null,
+   "sinyal": {
+    "tanggal": "2026-12-27",
+    "arah": "NO TRADE",
+    "probabilitas_pct": null,
+    "n_historis": 0,
+    "entry": null,
+    "tp": null,
+    "sl": null,
+    "alasan": "Libur pasar — Akhir pekan. Pasar forex & emas tutup, jadi tidak ada sinyal GBPJPY hari ini dan tidak ada entry yang bisa dieksekusi. Harga yang masih bergerak di bursa kripto (OKX) bukan harga eksekusi forex/emas. Sinyal berikutnya terbit hari bursa berikutnya, 2026-12-28, sesuai jadwal sesi pair ini.",
+    "sesi": "libur",
+    "libur_pasar": "Akhir pekan",
+    "hari_bursa_berikutnya": "2026-12-28",
+    "status_pair": "pengujian",
+    "label_status": "Dalam pengujian · entry pagi",
+    "entry_label": "Libur pasar"
+   },
+   "jurnal": [
+    {
+     "tanggal": "2026-12-25",
+     "arah": "NO TRADE",
+     "probabilitas_pct": 52.8,
+     "entry": null,
+     "tp": null,
+     "sl": null,
+     "status": "libur",
+     "profit_poin": 0,
+     "catatan": "LIBUR PASAR (Natal): sinyal 2026-12-25 terbit sebelum kalender hari libur diterapkan, padahal pasar forex & emas tutup — sinyal ini tidak berlaku, tidak bisa dieksekusi, dan tidak dihitung profit jurnal. Semula: NO TRADE. Detail metodenya dapur TradeView.",
+     "jenis_entry": "pending"
+    },
+    {
+     "tanggal": "2026-12-24",
+     "arah": "NO TRADE",
+     "probabilitas_pct": 52.9,
+     "entry": null,
+     "tp": null,
+     "sl": null,
+     "status": "no_trade",
+     "profit_poin": 0,
+     "catatan": "NO TRADE: syarat dapur TradeView tidak terpenuhi hari itu. Detail metodenya dapur TradeView.",
+     "jenis_entry": "pending"
+    },
+    {
+     "tanggal": "2026-12-23",
+     "arah": "NO TRADE",
+     "probabilitas_pct": 52.9,
+     "entry": null,
+     "tp": null,
+     "sl": null,
+     "status": "no_trade",
+     "profit_poin": 0,
+     "catatan": "NO TRADE: syarat dapur TradeView tidak terpenuhi hari itu. Detail metodenya dapur TradeView.",
+     "jenis_entry": "pending"
+    }
+   ],
+   "profit_total_poin": 0,
+   "ringkasan_hasil": {
+    "tp": {
+     "jumlah": 0,
+     "profit_poin": 0
+    },
+    "sl": {
+     "jumlah": 0,
+     "profit_poin": 0
+    },
+    "kedaluwarsa": {
+     "jumlah": 0,
+     "profit_poin": 0
+    },
+    "total_profit_poin": 0
+   }
+  },
+  {
+   "pair": "USDCHF",
+   "nama": "Dolar AS / Franc Swiss",
+   "tv_symbol": "OANDA:USDCHF",
+   "point": 1e-05,
+   "desimal": 5,
+   "tp_sl_poin": 1000,
+   "tp_poin": 1000,
+   "sl_poin": 2000,
+   "entry_offset_poin": 100,
+   "point_per_pip": 10,
+   "status_pair": "pengujian",
+   "label_status": "Dalam pengujian · entry pagi",
+   "keterangan_status": "Dalam pengujian dengan dapur TradeView khusus pair ini: sinyal pagi hanya pada hari syarat internal terpenuhi, di luar itu NO TRADE. Detail metodenya dapur TradeView. Pending stop 100 point (10 pips) searah dari open, TP 1.000 : SL 2.000 point (100 : 200 pips; SL dobel sejak 2026-12-25, keputusan Pradana sesudah backtest), kedaluwarsa 10 hari tutup harga terakhir. Uji 2016–2026 bersih sesudah spread 20 point: +29.532 point lawan +24.916 pada 1.000:1.000, 167 trade, profit factor 1,48, 9/11 tahun positif. Risiko per trade dobel (±$22 lot 0,01), modal disarankan ±$300 — kandidat pengujian, belum terbukti kokoh.",
+   "mode_entry": "pagi",
+   "dapat_diklik": true,
+   "harga_terakhir": 0.86542,
+   "open_hari_ini": null,
+   "sumber_open": "libur_pasar",
+   "high_hari_ini": null,
+   "low_hari_ini": null,
+   "sinyal": {
+    "tanggal": "2026-12-27",
+    "arah": "NO TRADE",
+    "probabilitas_pct": null,
+    "n_historis": 0,
+    "entry": null,
+    "tp": null,
+    "sl": null,
+    "alasan": "Libur pasar — Akhir pekan. Pasar forex & emas tutup, jadi tidak ada sinyal USDCHF hari ini dan tidak ada entry yang bisa dieksekusi. Harga yang masih bergerak di bursa kripto (OKX) bukan harga eksekusi forex/emas. Sinyal berikutnya terbit hari bursa berikutnya, 2026-12-28, sesuai jadwal sesi pair ini.",
+    "sesi": "libur",
+    "libur_pasar": "Akhir pekan",
+    "hari_bursa_berikutnya": "2026-12-28",
+    "status_pair": "pengujian",
+    "label_status": "Dalam pengujian · entry pagi",
+    "entry_label": "Libur pasar"
+   },
+   "jurnal": [
+    {
+     "tanggal": "2026-12-25",
+     "arah": "NO TRADE",
+     "probabilitas_pct": 65.0,
+     "entry": null,
+     "tp": null,
+     "sl": null,
+     "status": "libur",
+     "profit_poin": 0,
+     "catatan": "LIBUR PASAR (Natal): sinyal 2026-12-25 terbit sebelum kalender hari libur diterapkan, padahal pasar forex & emas tutup — sinyal ini tidak berlaku, tidak bisa dieksekusi, dan tidak dihitung profit jurnal. Semula: NO TRADE. Detail metodenya dapur TradeView.",
+     "jenis_entry": "pending"
+    },
+    {
+     "tanggal": "2026-12-24",
+     "arah": "NO TRADE",
+     "probabilitas_pct": 68.2,
+     "entry": null,
+     "tp": null,
+     "sl": null,
+     "status": "no_trade",
+     "profit_poin": 0,
+     "catatan": "NO TRADE: syarat dapur TradeView tidak terpenuhi hari itu. Detail metodenya dapur TradeView.",
+     "jenis_entry": "pending"
+    },
+    {
+     "tanggal": "2026-12-23",
+     "arah": "BUY",
+     "probabilitas_pct": 57.6,
+     "entry": 0.86641,
+     "tp": 0.87141,
+     "sl": 0.86141,
+     "status": "tidak_tertentukan",
+     "profit_poin": 0,
+     "catatan": "Pending entry searah sinyal, 200 point (20 pips) dari open; TP/SL 500 point (50 pips) dari entry. Dibatalkan 2026-12-23: pair tampil sebagai Soon (belum aktif, strategi sedang dicari), sinyal tidak dijalankan dan tidak dinilai.",
+     "jenis_entry": "pending"
+    }
+   ],
+   "profit_total_poin": 0,
+   "ringkasan_hasil": {
+    "tp": {
+     "jumlah": 0,
+     "profit_poin": 0
+    },
+    "sl": {
+     "jumlah": 0,
+     "profit_poin": 0
+    },
+    "kedaluwarsa": {
+     "jumlah": 0,
+     "profit_poin": 0
+    },
+    "total_profit_poin": 0
+   }
+  },
+  {
+   "pair": "BTCUSD",
+   "nama": "Bitcoin / Dolar AS",
+   "tv_symbol": "BITSTAMP:BTCUSD",
+   "point": 1.0,
+   "desimal": 0,
+   "tp_sl_poin": 500,
+   "tp_poin": 500,
+   "sl_poin": 500,
+   "entry_offset_poin": 200,
+   "point_per_pip": null,
+   "status_pair": "pengujian",
+   "label_status": "Dalam pengujian · entry pagi",
+   "keterangan_status": "Dalam pengujian. Tetap entry pagi pending 200 poin dari open, TP/SL 500 point. Backtest harian 2016–2026 +6.453 point, tetapi uji ±2 tahun terakhir entry pagi maupun New York sama-sama loss, jadi belum terbukti kokoh.",
+   "mode_entry": "pagi",
+   "dapat_diklik": true,
+   "harga_terakhir": 49255.0,
+   "open_hari_ini": null,
+   "sumber_open": "libur_pasar",
+   "high_hari_ini": null,
+   "low_hari_ini": null,
+   "sinyal": {
+    "tanggal": "2026-12-27",
+    "arah": "NO TRADE",
+    "probabilitas_pct": null,
+    "n_historis": 0,
+    "entry": null,
+    "tp": null,
+    "sl": null,
+    "alasan": "Libur pasar — Akhir pekan. Pasar forex & emas tutup, jadi tidak ada sinyal BTCUSD hari ini dan tidak ada entry yang bisa dieksekusi. Harga yang masih bergerak di bursa kripto (OKX) bukan harga eksekusi forex/emas. Sinyal berikutnya terbit hari bursa berikutnya, 2026-12-28, sesuai jadwal sesi pair ini.",
+    "sesi": "libur",
+    "libur_pasar": "Akhir pekan",
+    "hari_bursa_berikutnya": "2026-12-28",
+    "status_pair": "pengujian",
+    "label_status": "Dalam pengujian · entry pagi",
+    "entry_label": "Libur pasar"
+   },
+   "jurnal": [
+    {
+     "tanggal": "2026-12-25",
+     "arah": "NO TRADE",
+     "probabilitas_pct": 33.3,
+     "entry": null,
+     "tp": null,
+     "sl": null,
+     "status": "libur",
+     "profit_poin": 0,
+     "catatan": "LIBUR PASAR (Natal): sinyal 2026-12-25 terbit sebelum kalender hari libur diterapkan, padahal pasar forex & emas tutup — sinyal ini tidak berlaku, tidak bisa dieksekusi, dan tidak dihitung profit jurnal. Semula: NO TRADE. Detail metodenya dapur TradeView.",
+     "jenis_entry": "pending"
+    },
+    {
+     "tanggal": "2026-12-24",
+     "arah": "NO TRADE",
+     "probabilitas_pct": 35.8,
+     "entry": null,
+     "tp": null,
+     "sl": null,
+     "status": "no_trade",
+     "profit_poin": 0,
+     "catatan": "NO TRADE: syarat dapur TradeView tidak terpenuhi hari itu. Detail metodenya dapur TradeView.",
+     "jenis_entry": "pending"
+    },
+    {
+     "tanggal": "2026-12-23",
+     "arah": "NO TRADE",
+     "probabilitas_pct": 35.6,
+     "entry": null,
+     "tp": null,
+     "sl": null,
+     "status": "no_trade",
+     "profit_poin": 0,
+     "catatan": "NO TRADE: syarat dapur TradeView tidak terpenuhi hari itu. Detail metodenya dapur TradeView.",
+     "jenis_entry": "pending"
+    }
+   ],
+   "profit_total_poin": 0,
+   "ringkasan_hasil": {
+    "tp": {
+     "jumlah": 0,
+     "profit_poin": 0
+    },
+    "sl": {
+     "jumlah": 0,
+     "profit_poin": 0
+    },
+    "kedaluwarsa": {
+     "jumlah": 0,
+     "profit_poin": 0
+    },
+    "total_profit_poin": 0
+   }
+  }
+ ]
 }
