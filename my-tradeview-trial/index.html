@@ -38,7 +38,8 @@
 .kv span{display:block;font-size:.72rem;color:var(--mut);font-weight:700;letter-spacing:.06em}
 .kv b{font-size:1.02rem}
 .alasan{color:var(--mut);line-height:1.6;font-size:.92rem}
-.profit{font-size:2rem;font-weight:900}
+.profit{font-size:2.4rem;font-weight:900;line-height:1.15}
+#panelProfit{text-align:center;border-color:rgba(34,211,238,.55);box-shadow:0 0 18px rgba(34,211,238,.18)}
 .pos{color:var(--grn)}.neg{color:var(--red)}.nol{color:var(--mut)}
 table{width:100%;border-collapse:collapse;font-size:.9rem}
 th,td{padding:8px 6px;border-bottom:1px solid #1b2a4a;text-align:left;vertical-align:top}
@@ -82,6 +83,8 @@ footer{color:var(--mut);font-size:.82rem;line-height:1.7;text-align:center;margi
     <button class="tab" id="tabSaham" type="button">Saham AS<small>TRIAL · sinyal persen</small></button>
   </div>
 
+  <div class="card sensitif" id="panelProfit"><p class="note">Memuat profit berjalan…</p></div>
+
   <div class="grid">
     <div>
       <div class="card">
@@ -92,7 +95,6 @@ footer{color:var(--mut);font-size:.82rem;line-height:1.7;text-align:center;margi
     </div>
     <div>
       <div class="card sensitif" id="panelSinyal"><p class="note">Memuat sinyal…</p></div>
-      <div class="card sensitif" id="panelProfit"></div>
       <div class="card">
         <h2>🔒 Hanya di versi penuh</h2>
         <div class="locked">
