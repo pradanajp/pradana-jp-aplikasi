@@ -2253,11 +2253,18 @@ let okxTerakhir = 0; /* epoch ms sukses terakhir indeks OKX */
 const tvTerakhir = {}; /* pair -> epoch ms sukses terakhir harga TradingView */
 let timerPingHarga = null;
 let timerSambungHarga = null;
+let timerHargaWorker = null;
+let tvwTerakhir = 0; /* epoch ms sukses terakhir /harga-live worker */
 
 function catatHarga(pair, harga, via){
   if(!isNum(harga) || harga <= 0) return;
   /* Sumber cadangan tidak menimpa sumber utama yang masih segar,
      supaya angka tidak melompat antar-sumber yang selisihnya besar. */
+  /* Worker /harga-live (OANDA TradingView, simbol sama chart) sumber
+     utama semua pair sejak 2026-12-28: OKX/Bitget terbukti tidak
+     tembus di HP Pradana (angka profit hilang), sedangkan jalur
+     TradingView tembus. Sumber lain hanya cadangan bila worker basi. */
+  if(via !== "tvw" && Date.now() - tvwTerakhir < 10000) return;
   if((via === "ws" || via === "rest") && Date.now() - okxTerakhir < 15000) return;
   if(via === "fx" && Date.now() - (tvTerakhir[pair] || 0) < 30000) return;
   hargaLive[pair] = { harga:harga, ts:Date.now(), via:via };
@@ -2297,6 +2304,19 @@ function sambungWsHarga(){
     }
   };
   ws.onerror = function(){ try{ ws.close(); }catch(e){} };
+}
+function pollHargaWorker(){
+  fetch("https://avatar-live.pradanajob.workers.dev/harga-live", { cache:"no-store" })
+    .then(function(res){ return res.ok ? res.json() : null; })
+    .then(function(j){
+      const prices = j && j.prices ? j.prices : null;
+      if(!prices) return;
+      tvwTerakhir = Date.now();
+      Object.keys(prices).forEach(function(pair){
+        catatHarga(pair, parseFloat(prices[pair]), "tvw");
+      });
+    })
+    .catch(function(){ /* OKX/Bitget/TV langsung jadi cadangan */ });
 }
 function pollHargaOkx(){
   Object.keys(SIMBOL_OKX).forEach(function(pair){
@@ -2359,6 +2379,8 @@ function pollKursFx(){
 function mulaiFeedHarga(){
   if(feedHargaJalan) return;
   feedHargaJalan = true;
+  pollHargaWorker();
+  timerHargaWorker = setInterval(pollHargaWorker, 2000);
   pollHargaOkx();
   pollHargaTv();
   pollKursFx();
@@ -2385,10 +2407,10 @@ function mulaiFeedHarga(){
 }
 function hentiFeedHarga(){
   feedHargaJalan = false;
-  [timerPollHarga, timerOkx, timerTv, timerKursCad, timerPingHarga, timerSambungHarga].forEach(function(t){
+  [timerPollHarga, timerOkx, timerTv, timerKursCad, timerPingHarga, timerSambungHarga, timerHargaWorker].forEach(function(t){
     if(t) clearInterval(t);
   });
-  timerPollHarga = timerOkx = timerTv = timerKursCad = timerPingHarga = timerSambungHarga = null;
+  timerPollHarga = timerOkx = timerTv = timerKursCad = timerPingHarga = timerSambungHarga = timerHargaWorker = null;
   if(wsHarga){ try{ wsHarga.close(); }catch(e){} wsHarga = null; }
   renderProfitLive();
 }
@@ -2739,7 +2761,10 @@ function renderProfitLive(){
 
   const h = hargaLive[p.pair];
   let sumber = "";
-  if(h && h.via === "okx"){
+  if(h && h.via === "tvw"){
+    sumber = "Harga OANDA:" + p.pair + " dari TradingView, update tiap ±2 detik"
+      + " · simbol yang sama dengan chart di bawah";
+  } else if(h && h.via === "okx"){
     sumber = "Harga indeks spot OKX (" + SIMBOL_OKX[p.pair] + "), update tiap ±2 detik"
       + " · lebih dekat chart OANDA di bawah";
   } else if(h && h.via === "tv"){
