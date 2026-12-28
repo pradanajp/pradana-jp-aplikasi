@@ -109,7 +109,7 @@ footer{color:var(--mut);font-size:.82rem;line-height:1.7;text-align:center;margi
 
   <footer>
     <b>My TradeView by Pradana JP</b> · Chart oleh TradingView · Data sinyal sama dengan versi penuh.<br>
-    Probabilitas adalah hasil historis kondisi mirip, bukan jaminan hasil. Backtest bukan trading sungguhan.
+    Probabilitas dihitung dapur TradeView secara akurat dan presisi dari data historis, dievaluasi tiap minggu, dan bukan jaminan profit. Yang dibuka hasilnya, bukan resepnya. Backtest bukan trading sungguhan.
     Keputusan investasi sepenuhnya tanggung jawabmu sendiri (DYOR).<br>
     <span id="dataInfo"></span>
   </footer>
@@ -252,7 +252,7 @@ function renderProfitEmas(){
     '<h2>Profit berjalan · XAUUSD</h2>'+
     '<div class="profit '+kelas(p.total)+'">'+fmtInt(p.total)+' point</div>'+
     '<p class="note">Sinyal hari ini '+fmtInt(p.hariIni)+' pt + running lama '+fmtInt(p.lama)+' pt · harga live '+fmt(p.harga)+
-    (hargaEmasLive!=null?' (indeks spot OKX, ±2 detik)':' (harga terakhir data)')+'</p>'+
+    (hargaEmasLive!=null?' (OANDA TradingView, ±2 detik)':' (harga terakhir data)')+'</p>'+
     '<p class="note">Total jurnal tertutup XAUUSD: <b class="'+kelas(x.profit_total_poin)+'">'+fmtInt(x.profit_total_poin)+' point</b> '+
     '('+x.ringkasan_hasil.tp.jumlah+' TP / '+x.ringkasan_hasil.sl.jumlah+' SL). Floating belum tertutup, bisa berubah.</p>';
 }
@@ -331,8 +331,15 @@ async function ambil(path){
     document.getElementById("panelSinyal").innerHTML =
       '<p class="note">Data sinyal belum bisa dimuat. Coba refresh halaman ini.</p>';
   }
-  /* harga emas live: indeks spot OKX, sama seperti versi penuh */
+  /* harga emas live: worker /harga-live (OANDA TradingView) utama
+     sejak 2026-12-28 (OKX tidak tembus di sebagian HP), OKX cadangan */
   async function tick(){
+    try{
+      const r = await fetch("https://avatar-live.pradanajob.workers.dev/harga-live",{cache:"no-store"});
+      const j = await r.json();
+      const px = parseFloat(j?.prices?.XAUUSD);
+      if(px>0){ hargaEmasLive = px; renderProfitEmas(); return; }
+    }catch(e){/* lanjut cadangan OKX */}
     try{
       const r = await fetch("https://www.okx.com/api/v5/market/index-tickers?instId=XAU-USD",{cache:"no-store"});
       const j = await r.json();
