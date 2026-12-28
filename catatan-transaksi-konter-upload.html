@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catatan Transaksi Konter — Omzet &amp; Laba Harian Pulsa, Kuota, Token — Pradana JP</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif}
+  body{background:#0b1220;color:#e8eef7;min-height:100vh;padding:20px 14px}
+  .wrap{max-width:560px;margin:0 auto}
+  .badge{display:inline-block;background:#facc15;color:#111;font-weight:700;font-size:12px;padding:4px 10px;border-radius:999px;margin-bottom:10px}
+  h1{font-size:26px;line-height:1.2;margin-bottom:6px}
+  .sub{color:#9fb3c8;font-size:14px;margin-bottom:20px;line-height:1.5}
+  .card{background:#131e33;border:1px solid #22345a;border-radius:16px;padding:18px;margin-bottom:14px}
+  .card h2{font-size:17px;margin-bottom:4px}
+  label{display:block;font-size:13px;color:#9fb3c8;margin:12px 0 5px}
+  input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #2b4066;background:#0b1220;color:#fff;font-size:16px}
+  input:focus,select:focus{outline:2px solid #38bdf8}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  button{width:100%;padding:15px;border:0;border-radius:12px;background:#facc15;color:#111;font-size:17px;font-weight:800;cursor:pointer;margin-top:16px}
+  .marginbox{background:#0b1220;border:1px dashed #2b4066;border-radius:12px;padding:12px;margin-top:14px;text-align:center;font-size:14px;color:#9fb3c8}
+  .marginbox b{display:block;font-size:22px;color:#4ade80;margin-top:2px}
+  .marginbox b.negatif{color:#f87171}
+  .item{border:1px solid #22345a;border-radius:12px;padding:14px;margin-bottom:10px;background:#0b1220}
+  .item .nama{font-weight:800;font-size:16px}
+  .item .det{color:#9fb3c8;font-size:13px;line-height:1.6;margin-top:4px}
+  .status{display:inline-block;font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;margin:8px 6px 0 0}
+  .ok{background:#14532d;color:#bbf7d0}.info{background:#1e3a5f;color:#bfdbfe}.warn{background:#7f1d1d;color:#fecaca}
+  .aksi{display:flex;gap:8px;margin-top:10px}
+  .aksi button{flex:1;padding:10px;border-radius:10px;font-size:14px;font-weight:700;margin-top:0}
+  .hapus{background:#1e293b;color:#f87171;border:1px solid #334155}
+  .kosong{color:#7c8fa8;font-size:14px;text-align:center;padding:16px 0}
+  .note{font-size:12px;color:#7c8fa8;margin-top:14px;line-height:1.5}
+  .ringkas{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  .ringkas div{background:#0b1220;border:1px solid #22345a;border-radius:12px;padding:12px;text-align:center}
+  .ringkas b{display:block;font-size:19px;color:#facc15}
+  .ringkas span{font-size:12px;color:#9fb3c8}
+  table{width:100%;border-collapse:collapse;margin-top:12px;font-size:13px}
+  th,td{padding:8px 6px;border-bottom:1px solid #22345a;text-align:right}
+  th{color:#9fb3c8;font-size:12px}
+  th:first-child,td:first-child{text-align:left}
+  .overlay{display:none;position:fixed;inset:0;background:rgba(3,7,17,.85);align-items:center;justify-content:center;padding:18px;z-index:50}
+  .modal{background:#131e33;border:1px solid #facc15;border-radius:18px;padding:24px;max-width:420px;width:100%;text-align:center}
+  .modal .lock{font-size:40px;margin-bottom:8px}
+  .modal h2{font-size:20px;margin-bottom:8px}
+  .modal p{color:#b7c6da;font-size:14px;line-height:1.55;margin-bottom:14px}
+  .modal input{text-align:center;letter-spacing:6px;font-size:22px;font-weight:700;text-transform:uppercase}
+  .err{display:none;color:#f87171;font-size:13px;margin-top:10px}
+  .cara{background:#0b1220;border:1px dashed #2b4066;border-radius:12px;padding:12px;font-size:13px;color:#9fb3c8;line-height:1.6;margin-top:14px;text-align:left}
+  footer{text-align:center;color:#5b6f89;font-size:12px;margin-top:22px;line-height:1.6}
+  footer a{color:#7dd3fc}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">APLIKASI GRATIS SELAMANYA • PRADANA JP</span>
+  <h1>Catatan Transaksi Konter</h1>
+  <p class="sub">Khusus pemilik usaha pulsa &amp; PPOB: catat tiap transaksi — pulsa, kuota, token listrik, e-wallet, transfer, tarik tunai, aksesoris — modal dan harga jualnya, marginnya terhitung otomatis. Omzet dan laba hari ini serta bulan ini langsung kelihatan. Gratis selamanya tanpa batas transaksi, data tersimpan di HP ini.</p>
+
+  <div class="card">
+    <h2>Catat transaksi</h2>
+    <label>Nama usaha</label>
+    <input id="namausaha" type="text" placeholder="Contoh: Cell Berkah Jaya">
+    <div class="grid2">
+      <div><label>Jenis transaksi</label>
+        <select id="jenis">
+          <option value="Pulsa">Pulsa</option>
+          <option value="Kuota / data">Kuota / data</option>
+          <option value="Token listrik">Token listrik</option>
+          <option value="E-wallet">E-wallet (top up)</option>
+          <option value="Transfer">Transfer</option>
+          <option value="Tarik tunai">Tarik tunai</option>
+          <option value="Aksesoris">Aksesoris</option>
+          <option value="Lain-lain">Lain-lain</option>
+        </select>
+      </div>
+      <div><label>Tanggal</label><input id="tanggal" type="date"></div>
+    </div>
+    <label>Nominal / produk</label>
+    <input id="produk" type="text" placeholder="Contoh: Telkomsel 10rb, Kuota 5GB, Token 50rb">
+    <div class="grid2">
+      <div><label>Harga modal (Rp)</label><input id="modal" type="number" inputmode="numeric" min="0" placeholder="Contoh: 10200"></div>
+      <div><label>Harga jual (Rp)</label><input id="jual" type="number" inputmode="numeric" min="0" placeholder="Contoh: 12000"></div>
+    </div>
+    <div class="marginbox">Margin transaksi ini<b id="marginPreview">Rp0</b></div>
+    <button id="btnSimpan">SIMPAN TRANSAKSI →</button>
+    <div class="ringkas">
+      <div><b id="rOmzetHari">Rp0</b><span>omzet hari ini</span></div>
+      <div><b id="rLabaHari">Rp0</b><span>laba hari ini</span></div>
+      <div><b id="rOmzetBulan">Rp0</b><span>omzet bulan ini</span></div>
+      <div><b id="rLabaBulan">Rp0</b><span>laba bulan ini</span></div>
+    </div>
+    <p class="note">Di usaha pulsa, yang menentukan bukan omzetnya tapi margin kecil yang berulang ratusan kali. Catat semua transaksi — termasuk yang marginnya tipis — supaya kelihatan jenis mana yang benar-benar menghasilkan dan mana yang cuma ramai.</p>
+  </div>
+
+  <div class="card">
+    <h2>Transaksi per jenis (bulan ini)</h2>
+    <div id="perJenis"></div>
+  </div>
+
+  <div class="card">
+    <h2>Transaksi hari ini <span id="jumlahHari" style="color:#9fb3c8;font-size:13px"></span></h2>
+    <div id="daftar" style="margin-top:14px"></div>
+  </div>
+
+  <footer>Aplikasi gratis selamanya dari channel Pradana JP • Seri Bisnis Harian<br>
+  <a href="../">← Semua aplikasi gratis Pradana JP</a></footer>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <div class="lock">🔒</div>
+    <h2>Satu langkah lagi!</h2>
+    <p>Masukkan <b>kode akses gratis 6 huruf</b> untuk mulai memakai aplikasi ini. Sekali terbuka, terbuka selamanya di HP ini.</p>
+    <input id="kode" placeholder="6 HURUF" maxlength="6" autocomplete="off" autocapitalize="characters">
+    <button id="btnBuka">BUKA APLIKASINYA</button>
+    <div class="err" id="err">Kodenya belum tepat. Cek lagi catatan hurufmu dari videonya ya.</div>
+    <div class="cara">
+      <b style="color:#facc15">Cara dapat kode GRATIS:</b><br>
+      1. Tonton video <b>Seri Bisnis Harian Ep.15 tentang usaha pulsa</b> di channel Pradana JP.<br>
+      2. Enam huruf kodenya muncul satu-satu tersebar sepanjang video — catat tiap huruf saat muncul, jangan di-skip!<br>
+      3. Susun keenam hurufnya berurutan, masukkan di sini, aplikasinya langsung terbuka.
+    </div>
+  </div>
+</div>
+
+<script>
+  // Kode akses episode ini hanya disimpan sebagai hash SHA-256.
+  const KODE_HASH = "c393558791afa98eced9e3e610acb6e1105b5b1d40155638db892ae474819088";
+  const KUNCI_SIMPAN = "ctk_ep15_unlocked";
+  const KUNCI_DATA = "ctk_ep15_data";
+  const KUNCI_NAMA = "ctk_ep15_nama";
+  const ANALITIK = "https://script.google.com/macros/s/AKfycbzRABUgdLSVvYq3BQ3stZBOJD5Dw38Vl-zfBWFXMkKtI13us6uicIRh9M6VCSqd0Q/exec";
+  function ping(kejadian){
+    try{
+      var img = new Image();
+      img.src = ANALITIK + "?event=" + encodeURIComponent(kejadian)
+        + "&app=" + encodeURIComponent("catatan-transaksi-konter")
+        + "&ref=" + encodeURIComponent(document.referrer || "-");
+    }catch(e){}
+  }
+  ping("kunjungan");
+
+  const rp = n => (n < 0 ? "-Rp" : "Rp") + Math.round(Math.abs(n||0)).toLocaleString("id-ID");
+  const el = id => document.getElementById(id);
+  function esc(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  }
+  function hitungMargin(modal, jual){ return (jual || 0) - (modal || 0); }
+  function isoDari(t){
+    const p = n => String(n).padStart(2, "0");
+    return t.getFullYear() + "-" + p(t.getMonth()+1) + "-" + p(t.getDate());
+  }
+  // Ringkasan murni dari daftar transaksi, supaya gampang diuji.
+  function ringkasTransaksi(semua, hariIniIso){
+    const bulanIni = hariIniIso.slice(0, 7);
+    const hasil = {omzetHari:0, labaHari:0, jumlahHari:0, omzetBulan:0, labaBulan:0, perJenis:{}};
+    semua.forEach(r => {
+      const margin = hitungMargin(r.modal, r.jual);
+      if(r.tanggal === hariIniIso){
+        hasil.omzetHari += (r.jual || 0);
+        hasil.labaHari += margin;
+        hasil.jumlahHari += 1;
+      }
+      if(String(r.tanggal || "").slice(0, 7) === bulanIni){
+        hasil.omzetBulan += (r.jual || 0);
+        hasil.labaBulan += margin;
+        if(!hasil.perJenis[r.jenis]) hasil.perJenis[r.jenis] = {jumlah:0, omzet:0, laba:0};
+        hasil.perJenis[r.jenis].jumlah += 1;
+        hasil.perJenis[r.jenis].omzet += (r.jual || 0);
+        hasil.perJenis[r.jenis].laba += margin;
+      }
+    });
+    return hasil;
+  }
+
+  let terbuka = false;
+  let aksiTertunda = null;
+  try{ terbuka = localStorage.getItem(KUNCI_SIMPAN) === "1"; }catch(e){}
+  try{ el("namausaha").value = localStorage.getItem(KUNCI_NAMA) || ""; }catch(e){}
+  el("namausaha").addEventListener("input", () => {
+    try{ localStorage.setItem(KUNCI_NAMA, el("namausaha").value); }catch(e){}
+  });
+
+  function ambilData(){
+    try{ return JSON.parse(localStorage.getItem(KUNCI_DATA) || "[]"); }catch(e){ return []; }
+  }
+  function simpanData(d){
+    try{ localStorage.setItem(KUNCI_DATA, JSON.stringify(d)); }catch(e){}
+  }
+  function perbaruiMargin(){
+    const modal = parseFloat(el("modal").value) || 0;
+    const jual = parseFloat(el("jual").value) || 0;
+    const margin = hitungMargin(modal, jual);
+    const box = el("marginPreview");
+    box.textContent = rp(margin) + (jual > 0 ? " (" + (margin / jual * 100).toFixed(1).replace(".", ",") + "% dari harga jual)" : "");
+    box.className = margin < 0 ? "negatif" : "";
+  }
+  el("modal").addEventListener("input", perbaruiMargin);
+  el("jual").addEventListener("input", perbaruiMargin);
+
+  function render(){
+    const semua = ambilData();
+    const hariIni = isoDari(new Date());
+    const r = ringkasTransaksi(semua, hariIni);
+    el("rOmzetHari").textContent = rp(r.omzetHari);
+    el("rLabaHari").textContent = rp(r.labaHari);
+    el("rOmzetBulan").textContent = rp(r.omzetBulan);
+    el("rLabaBulan").textContent = rp(r.labaBulan);
+    el("jumlahHari").textContent = r.jumlahHari ? "• " + r.jumlahHari.toLocaleString("id-ID") + " transaksi" : "";
+
+    const jenisUrut = Object.keys(r.perJenis).sort((a, b) => r.perJenis[b].laba - r.perJenis[a].laba);
+    el("perJenis").innerHTML = jenisUrut.length
+      ? '<table><tr><th>Jenis</th><th>Transaksi</th><th>Omzet</th><th>Laba</th></tr>' +
+        jenisUrut.map(j => {
+          const d = r.perJenis[j];
+          return '<tr><td>' + esc(j) + '</td><td>' + d.jumlah.toLocaleString("id-ID") + '</td><td>' + rp(d.omzet) + '</td><td><b>' + rp(d.laba) + '</b></td></tr>';
+        }).join("") + '</table>'
+      : '<div class="kosong">Belum ada transaksi bulan ini. Begitu dicatat, jenis yang paling menghasilkan langsung kelihatan di sini.</div>';
+
+    const hariIniDaftar = semua.filter(x => x.tanggal === hariIni)
+      .slice().sort((a, b) => (b.id || 0) - (a.id || 0));
+    const box = el("daftar");
+    if(!hariIniDaftar.length){
+      box.innerHTML = '<div class="kosong">Belum ada transaksi hari ini. Catat transaksi pertamamu di atas, omzet dan labanya langsung terhitung.</div>';
+      return;
+    }
+    box.innerHTML = hariIniDaftar.map(x => {
+      const margin = hitungMargin(x.modal, x.jual);
+      const jam = x.jam ? ' • ' + esc(x.jam) : '';
+      return '<div class="item"><div class="nama">' + esc(x.produk) + '</div>' +
+        '<div class="det">' + esc(x.jenis) + jam + '<br>Modal ' + rp(x.modal) + ' → jual <b>' + rp(x.jual) + '</b></div>' +
+        '<span class="status ' + (margin < 0 ? 'warn' : 'ok') + '">MARGIN ' + rp(margin) + '</span>' +
+        '<div class="aksi"><button class="hapus" data-hapus="' + x.id + '">Hapus</button></div></div>';
+    }).join("");
+    box.querySelectorAll("button[data-hapus]").forEach(b => b.addEventListener("click", () => {
+      mintaKode(() => {
+        if(!confirm("Hapus transaksi ini dari catatan?")) return;
+        simpanData(ambilData().filter(x => String(x.id) !== b.dataset.hapus));
+        render();
+      });
+    }));
+  }
+
+  function simpanTransaksi(){
+    const produk = el("produk").value.trim();
+    const modal = parseFloat(el("modal").value);
+    const jual = parseFloat(el("jual").value);
+    if(!produk){ alert("Isi nominal / produknya dulu ya. Contoh: Telkomsel 10rb."); el("produk").focus(); return; }
+    if(!el("tanggal").value){ alert("Isi tanggal transaksinya ya."); el("tanggal").focus(); return; }
+    if(!(modal >= 0) || el("modal").value === ""){ alert("Isi harga modalnya dulu ya (boleh 0 kalau memang tanpa modal)."); el("modal").focus(); return; }
+    if(!(jual > 0)){ alert("Isi harga jualnya dulu ya."); el("jual").focus(); return; }
+    if(jual < modal && !confirm("Harga jual lebih kecil dari modal, marginnya minus " + rp(hitungMargin(modal, jual)) + ". Tetap simpan?")) return;
+    const kini = new Date();
+    const data = ambilData();
+    data.push({id: Date.now(), jenis: el("jenis").value, produk: produk,
+               tanggal: el("tanggal").value,
+               jam: String(kini.getHours()).padStart(2, "0") + ":" + String(kini.getMinutes()).padStart(2, "0"),
+               modal: modal, jual: jual});
+    simpanData(data);
+    el("produk").value = ""; el("modal").value = ""; el("jual").value = "";
+    el("tanggal").value = isoDari(new Date());
+    perbaruiMargin();
+    render();
+    el("daftar").scrollIntoView({behavior:"smooth"});
+  }
+  function mintaKode(aksi){
+    if(terbuka){ aksi(); return; }
+    aksiTertunda = aksi;
+    el("overlay").style.display = "flex";
+    el("kode").focus();
+  }
+  el("btnSimpan").addEventListener("click", () => mintaKode(simpanTransaksi));
+
+  async function sha256(teks){
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(teks));
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+  }
+  async function cobaBuka(){
+    const kode = el("kode").value.trim().toUpperCase();
+    const hash = await sha256(kode);
+    if(hash === KODE_HASH){
+      terbuka = true;
+      try{ localStorage.setItem(KUNCI_SIMPAN, "1"); }catch(e){}
+      ping("kode-terpakai");
+      el("overlay").style.display = "none";
+      el("err").style.display = "none";
+      if(aksiTertunda){ const aksi = aksiTertunda; aksiTertunda = null; aksi(); }
+    }else{
+      el("err").style.display = "block";
+    }
+  }
+  el("btnBuka").addEventListener("click", cobaBuka);
+  el("kode").addEventListener("keydown", function(e){
+    if(e.key === "Enter") cobaBuka();
+  });
+
+  el("tanggal").value = isoDari(new Date());
+  perbaruiMargin();
+  render();
+</script>
+</body>
+</html>
