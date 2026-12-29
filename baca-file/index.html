@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b3d5c">
+<title>Baca File — Pradana JP</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:#0e1620;color:#eef4f8}
+header{background:#0b3d5c;padding:18px 16px}h1{margin:0;font-size:24px}header p{margin:6px 0 0;color:#bcd7e8;font-size:14px}
+main{max-width:860px;margin:auto;padding:16px}
+.card{background:#162433;border:1px solid #27455e;border-radius:16px;padding:16px;margin-bottom:14px}
+button,.btn{display:block;width:100%;border:0;border-radius:14px;padding:16px;font-size:18px;font-weight:700;cursor:pointer;text-align:center;text-decoration:none}
+.big{background:#16a34a;color:#fff}.blue{background:#0284c7;color:#fff}.grey{background:#334155;color:#fff}
+input[type=url]{width:100%;padding:14px;border-radius:12px;border:1px solid #3b5a73;background:#0e1620;color:#fff;font-size:16px;margin-bottom:10px}
+.small{font-size:13px;color:#a9c2d4;line-height:1.55}.warn{background:#3a2a08;border-color:#8a6d1f}
+#viewer{background:#fff;color:#111;border-radius:12px;overflow:auto;max-height:75vh;padding:12px;display:none}
+#viewer table{border-collapse:collapse;font-size:13px}#viewer td,#viewer th{border:1px solid #ccc;padding:5px 8px;white-space:nowrap}
+#viewer img,#viewer canvas{max-width:100%;height:auto;display:block;margin:auto}
+.row{display:flex;gap:10px}.row>*{flex:1}
+#status{font-size:15px;line-height:1.5;white-space:pre-wrap}
+iframe{width:100%;height:72vh;border:0;background:#fff}
+pre{white-space:pre-wrap;word-break:break-word}
+</style>
+</head>
+<body>
+<header><h1>📄 Baca File</h1><p>Pembaca PDF &amp; Office ringan — tanpa install, tidak makan memori HP.</p></header>
+<main>
+<div class="card">
+<button class="big" id="pick">📂 PILIH FILE DARI HP</button>
+<input type="file" id="file" hidden accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.csv,.txt,.jpg,.jpeg,.png,.webp">
+<p class="small">PDF, Word (docx), Excel (xls/xlsx), PowerPoint, CSV, teks, gambar. File dari HP diproses <b>di HP ini saja</b>, tidak diunggah ke mana-mana.</p>
+</div>
+<div class="card">
+<input type="url" id="url" placeholder="Atau tempel link file (https://…)">
+<button class="blue" id="openUrl">🌐 BUKA DARI LINK</button>
+<p class="small">Link PowerPoint / Word / Excel lama dibuka lewat penampil Microsoft, jadi link-nya terkirim ke Microsoft. Link harus bisa dibuka publik.</p>
+</div>
+<div class="card" id="infoCard" style="display:none">
+<div id="status"></div>
+<div class="row" style="margin-top:12px">
+<button class="grey" id="prev" style="display:none">⬅ Halaman</button>
+<button class="grey" id="next" style="display:none">Halaman ➡</button>
+</div>
+<a class="btn blue" id="download" style="display:none;margin-top:10px" download>⬇ UNDUH FILE ASLI</a>
+</div>
+<div id="viewer"></div>
+<div class="card warn">
+<b>Simpan jadi pintasan di layar utama</b>
+<p class="small">1. Buka halaman ini di <b>Chrome</b> (dari WA: ketuk ⋮ titik tiga → <b>Buka di Chrome</b>).<br>
+2. Di Chrome ketuk <b>⋮ titik tiga</b> kanan atas.<br>
+3. Pilih <b>Tambahkan ke layar utama</b> / <b>Instal aplikasi</b>.<br>
+4. Ketuk <b>Tambah / Instal</b>. Ikon “Baca File” muncul di layar utama, dibuka seperti aplikasi, ukurannya sangat kecil.</p>
+</div>
+<p class="small">Jujur soal batasnya: docx &amp; xlsx/xls dari HP dibaca langsung di sini. File lama .doc/.ppt dan PowerPoint dari HP belum bisa ditampilkan lokal oleh browser — untuk itu tempel link publiknya, atau unduh file aslinya. PDF selalu bisa.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id), viewer=$('viewer'), statusEl=$('status');
+let currentBlob=null,currentName='',pdfDoc=null,pdfPage=1;
+function show(msg){$('infoCard').style.display='block';statusEl.textContent=msg}
+function setDownload(blob,name){currentBlob=blob;currentName=name;const a=$('download');a.href=URL.createObjectURL(blob);a.download=name;a.style.display='block'}
+function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('Gagal memuat penampil, cek internet'));document.head.appendChild(s)})}
+$('pick').onclick=()=>$('file').click();
+$('file').onchange=e=>{const f=e.target.files[0];if(f)openFile(f)};
+$('openUrl').onclick=()=>openFromUrl($('url').value.trim());
+async function openFile(f){
+  viewer.style.display='none';viewer.innerHTML='';$('prev').style.display=$('next').style.display='none';
+  setDownload(f,f.name);
+  const ext=(f.name.split('.').pop()||'').toLowerCase();
+  show('Membuka '+f.name+' ('+Math.max(1,Math.round(f.size/1024))+' KB)…');
+  try{
+    if(ext==='pdf')await renderPdf(await f.arrayBuffer());
+    else if(ext==='docx')await renderDocx(await f.arrayBuffer());
+    else if(['xls','xlsx','csv'].includes(ext))await renderSheet(await f.arrayBuffer());
+    else if(['jpg','jpeg','png','webp'].includes(ext)){viewer.innerHTML='<img src="'+URL.createObjectURL(f)+'">';viewer.style.display='block';show(f.name)}
+    else if(ext==='txt'){viewer.innerHTML='<pre></pre>';viewer.querySelector('pre').textContent=await f.text();viewer.style.display='block';show(f.name)}
+    else show(f.name+'\nFormat .'+ext+' dari HP belum bisa ditampilkan lokal di browser. File aslinya bisa diunduh dengan tombol di bawah, atau tempel link publik file ini di kolom link untuk dibuka lewat penampil Microsoft.');
+  }catch(err){show('Tidak bisa membuka '+f.name+': '+err.message+'\nFile asli tetap bisa diunduh di bawah.')}
+}
+async function openFromUrl(u){
+  if(!u)return show('Tempel link file dulu.');
+  viewer.style.display='none';viewer.innerHTML='';
+  const name=decodeURIComponent((u.split('?')[0].split('/').pop()||'file'));
+  const ext=(name.split('.').pop()||'').toLowerCase();
+  show('Membuka dari link: '+name);
+  const a=$('download');a.href=u;a.download=name;a.style.display='block';
+  if(['doc','docx','xls','xlsx','ppt','pptx'].includes(ext)){
+    viewer.innerHTML='<iframe src="https://view.officeapps.live.com/op/view.aspx?src='+encodeURIComponent(u)+'"></iframe>';
+    viewer.style.display='block';return;
+  }
+  try{const r=await fetch(u);if(!r.ok)throw new Error('link menolak ('+r.status+')');const b=await r.blob();await openFile(new File([b],name))}
+  catch(err){show('Tidak bisa mengambil file dari link: '+err.message+'\nCoba tombol unduh di bawah.')}
+}
+async function renderPdf(buf){
+  if(!window.pdfjsLib){await loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js');
+    pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';}
+  pdfDoc=await pdfjsLib.getDocument({data:buf}).promise;pdfPage=1;
+  $('prev').style.display=$('next').style.display='block';
+  await drawPdf();
+}
+async function drawPdf(){
+  const page=await pdfDoc.getPage(pdfPage),vp=page.getViewport({scale:1.6});
+  viewer.innerHTML='<canvas></canvas>';viewer.style.display='block';
+  const c=viewer.querySelector('canvas');c.width=vp.width;c.height=vp.height;
+  await page.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
+  show(currentName+' — halaman '+pdfPage+' dari '+pdfDoc.numPages);
+}
+$('prev').onclick=()=>{if(pdfDoc&&pdfPage>1){pdfPage--;drawPdf()}};
+$('next').onclick=()=>{if(pdfDoc&&pdfPage<pdfDoc.numPages){pdfPage++;drawPdf()}};
+async function renderDocx(buf){
+  if(!window.mammoth)await loadScript('https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js');
+  const r=await mammoth.convertToHtml({arrayBuffer:buf});
+  viewer.innerHTML=r.value||'<p>(Dokumen kosong)</p>';viewer.style.display='block';show(currentName);
+}
+async function renderSheet(buf){
+  if(!window.XLSX)await loadScript('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js');
+  const wb=XLSX.read(buf,{type:'array'});viewer.innerHTML='';viewer.style.display='block';
+  wb.SheetNames.forEach(n=>{const h=document.createElement('h3');h.textContent=n;viewer.appendChild(h);
+    const d=document.createElement('div');d.innerHTML=XLSX.utils.sheet_to_html(wb.Sheets[n]);viewer.appendChild(d)});
+  show(currentName+' — '+wb.SheetNames.length+' sheet');
+}
+</script>
+</body>
+</html>
