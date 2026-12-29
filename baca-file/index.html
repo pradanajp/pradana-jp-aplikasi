@@ -2,93 +2,291 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0b3d5c">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070b14">
+<meta name="description" content="Baca File — pembaca PDF dan Office ringan Pradana JP, tanpa install.">
 <title>Baca File — Pradana JP</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:#0e1620;color:#eef4f8}
-header{background:#0b3d5c;padding:18px 16px}h1{margin:0;font-size:24px}header p{margin:6px 0 0;color:#bcd7e8;font-size:14px}
-main{max-width:860px;margin:auto;padding:16px}
-.card{background:#162433;border:1px solid #27455e;border-radius:16px;padding:16px;margin-bottom:14px}
-button,.btn{display:block;width:100%;border:0;border-radius:14px;padding:16px;font-size:18px;font-weight:700;cursor:pointer;text-align:center;text-decoration:none}
-.big{background:#16a34a;color:#fff}.blue{background:#0284c7;color:#fff}.grey{background:#334155;color:#fff}
-input[type=url]{width:100%;padding:14px;border-radius:12px;border:1px solid #3b5a73;background:#0e1620;color:#fff;font-size:16px;margin-bottom:10px}
-.small{font-size:13px;color:#a9c2d4;line-height:1.55}.warn{background:#3a2a08;border-color:#8a6d1f}
-#viewer{background:#fff;color:#111;border-radius:12px;overflow:auto;max-height:75vh;padding:12px;display:none}
-#viewer table{border-collapse:collapse;font-size:13px}#viewer td,#viewer th{border:1px solid #ccc;padding:5px 8px;white-space:nowrap}
-#viewer img,#viewer canvas{max-width:100%;height:auto;display:block;margin:auto}
-.row{display:flex;gap:10px}.row>*{flex:1}
-#status{font-size:15px;line-height:1.5;white-space:pre-wrap}
-iframe{width:100%;height:72vh;border:0;background:#fff}
-pre{white-space:pre-wrap;word-break:break-word}
+:root{
+  --bg:#070b14;--ink:#f4f7fb;--muted:#a7b4c6;--faint:#728198;
+  --line:rgba(255,255,255,.09);--glass:rgba(255,255,255,.045);
+  --gold:#e8c476;--gold2:#b98a3e;--emerald:#22c98d;--teal:#0ea5a4;
+  --blue:#38bdf8;--violet:#818cf8;--radius:24px;
+  --shadow:0 24px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  margin:0;min-height:100vh;color:var(--ink);
+  font-family:ui-rounded,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  background:
+    radial-gradient(720px 420px at 85% -8%,rgba(56,189,248,.20),transparent 62%),
+    radial-gradient(640px 460px at -12% 22%,rgba(34,201,141,.15),transparent 60%),
+    radial-gradient(560px 380px at 55% 108%,rgba(232,196,118,.13),transparent 62%),
+    linear-gradient(180deg,#0a1120 0%,var(--bg) 46%,#05080f 100%);
+  background-attachment:fixed;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:44px 44px;
+  -webkit-mask-image:radial-gradient(ellipse 90% 55% at 50% 0%,#000 30%,transparent 75%);
+          mask-image:radial-gradient(ellipse 90% 55% at 50% 0%,#000 30%,transparent 75%);
+}
+.wrap{position:relative;max-width:880px;margin:0 auto;padding:0 18px calc(34px + env(safe-area-inset-bottom))}
+/* ---------- Hero ---------- */
+header{padding:34px 2px 22px;animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{
+  width:58px;height:58px;flex:0 0 58px;border-radius:18px;display:grid;place-items:center;
+  background:linear-gradient(145deg,rgba(232,196,118,.28),rgba(255,255,255,.05) 55%,rgba(56,189,248,.18));
+  border:1px solid rgba(232,196,118,.45);
+  box-shadow:0 14px 34px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.35);
+}
+.logo svg{width:32px;height:32px}
+.eyebrow{margin:0 0 3px;font-size:11px;font-weight:800;letter-spacing:.34em;color:var(--gold)}
+h1{margin:0;font-size:clamp(34px,8vw,52px);line-height:1.02;letter-spacing:-.02em;font-weight:850}
+h1 .thin{font-weight:300;color:#cfe0ef}
+.tagline{margin:16px 0 0;max-width:560px;font-size:16px;line-height:1.65;color:var(--muted)}
+.tagline b{color:var(--ink);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{
+  padding:7px 13px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.08em;
+  color:#dbe7f3;background:var(--glass);border:1px solid var(--line);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07);backdrop-filter:blur(8px);
+}
+.chip i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;vertical-align:1px}
+.c-pdf i{background:#fb7185}.c-doc i{background:#38bdf8}.c-xls i{background:#22c98d}
+.c-ppt i{background:#fbbf24}.c-img i{background:#c084fc}
+/* ---------- Cards ---------- */
+.card{
+  position:relative;border-radius:var(--radius);padding:20px;margin-bottom:16px;
+  background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.025) 55%);
+  border:1px solid var(--line);box-shadow:var(--shadow);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  animation:rise .7s cubic-bezier(.2,.8,.2,1) both;
+}
+.card:nth-of-type(1){animation-delay:.06s}.card:nth-of-type(2){animation-delay:.13s}
+.card:nth-of-type(3){animation-delay:.2s}.card:nth-of-type(4){animation-delay:.27s}
+.card h2{margin:0 0 4px;font-size:17px;font-weight:800;letter-spacing:-.01em}
+.card .sub{margin:0 0 16px;font-size:13.5px;line-height:1.6;color:var(--muted)}
+.drop{
+  border:1.5px dashed rgba(255,255,255,.16);border-radius:18px;padding:8px;
+  transition:border-color .25s,background .25s,transform .25s;
+}
+.drop.over{border-color:var(--emerald);background:rgba(34,201,141,.08);transform:scale(1.008)}
+.drop p{margin:12px 8px 6px;text-align:center;font-size:12.5px;color:var(--faint)}
+/* ---------- Buttons ---------- */
+button,.btn{
+  position:relative;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;
+  border:0;border-radius:17px;padding:18px 16px;overflow:hidden;cursor:pointer;
+  font:inherit;font-size:17px;font-weight:850;letter-spacing:.02em;text-align:center;text-decoration:none;
+  transition:transform .16s ease,box-shadow .25s ease,filter .25s ease;
+}
+button:active,.btn:active{transform:scale(.978)}
+button:focus-visible,.btn:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.big{
+  color:#04241a;background:linear-gradient(120deg,#34e0a1,#12b981 48%,#0ea5a4);
+  box-shadow:0 16px 38px rgba(18,185,129,.35),inset 0 1px 0 rgba(255,255,255,.55);
+}
+.big:hover{filter:brightness(1.06);box-shadow:0 20px 44px rgba(18,185,129,.45),inset 0 1px 0 rgba(255,255,255,.55)}
+.big::after,.blue::after{
+  content:"";position:absolute;top:0;bottom:0;width:46%;left:-60%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);
+  transform:skewX(-18deg);animation:shine 3.6s ease-in-out infinite;
+}
+.blue{
+  color:#041e30;background:linear-gradient(120deg,#7dd3fc,#38bdf8 45%,#6366f1);
+  box-shadow:0 16px 38px rgba(56,130,246,.32),inset 0 1px 0 rgba(255,255,255,.55);
+}
+.blue:hover{filter:brightness(1.06)}
+.gold{
+  color:#2a1c04;background:linear-gradient(120deg,#f6dd9e,var(--gold) 48%,var(--gold2));
+  box-shadow:0 14px 34px rgba(185,138,62,.35),inset 0 1px 0 rgba(255,255,255,.65);
+}
+.grey{
+  color:var(--ink);background:rgba(255,255,255,.07);border:1px solid var(--line);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08);padding:14px 10px;font-size:15px;
+}
+.grey:disabled{opacity:.38;cursor:default;transform:none}
+input[type=url]{
+  width:100%;padding:16px 17px;margin-bottom:12px;border-radius:16px;
+  border:1px solid var(--line);background:rgba(3,7,14,.55);color:var(--ink);
+  font:inherit;font-size:16px;transition:border-color .25s,box-shadow .25s;
+}
+input[type=url]::placeholder{color:var(--faint)}
+input[type=url]:focus{border-color:rgba(56,189,248,.6);box-shadow:0 0 0 4px rgba(56,189,248,.14);outline:none}
+.note{display:flex;gap:10px;margin-top:15px;font-size:13px;line-height:1.65;color:var(--muted)}
+.note .dot{flex:0 0 auto;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;
+  background:rgba(232,196,118,.14);border:1px solid rgba(232,196,118,.4);color:var(--gold)}
+.note b{color:#e7eef6}
+/* ---------- Status & viewer ---------- */
+#infoCard{display:none;border-color:rgba(232,196,118,.35)}
+#status{font-size:15px;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+#status .spin{
+  display:inline-block;width:15px;height:15px;margin-right:9px;vertical-align:-2px;border-radius:50%;
+  border:2px solid rgba(232,196,118,.3);border-top-color:var(--gold);animation:spin .8s linear infinite;
+}
+.row{display:flex;gap:10px;margin-top:14px}.row>*{flex:1}
+#download{display:none;margin-top:10px}
+#viewer{
+  display:none;background:#fdfdfb;color:#14181f;border-radius:20px;overflow:auto;max-height:78vh;
+  padding:20px 16px;margin-bottom:16px;line-height:1.65;
+  box-shadow:0 30px 70px rgba(0,0,0,.55),inset 0 0 0 1px rgba(0,0,0,.06);
+  animation:rise .45s cubic-bezier(.2,.8,.2,1) both;
+}
+#viewer h3{margin:14px 0 8px;font-size:15px}
+#viewer table{border-collapse:collapse;font-size:13px}
+#viewer td,#viewer th{border:1px solid #d8dde4;padding:6px 9px;white-space:nowrap}
+#viewer img,#viewer canvas{max-width:100%;height:auto;display:block;margin:auto;border-radius:6px}
+#viewer iframe{width:100%;height:72vh;border:0;background:#fff;border-radius:10px}
+#viewer pre{white-space:pre-wrap;word-break:break-word;font:inherit;font-size:14px}
+/* ---------- Shortcut & footer ---------- */
+.warn{background:linear-gradient(160deg,rgba(232,196,118,.13),rgba(232,196,118,.04) 60%);border-color:rgba(232,196,118,.32)}
+.steps{margin:14px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{position:relative;padding:0 0 13px 42px;font-size:14px;line-height:1.6;color:var(--muted);counter-increment:s}
+.steps li:last-child{padding-bottom:2px}
+.steps li::before{
+  content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;
+  display:grid;place-items:center;font-size:13px;font-weight:850;color:#2a1c04;
+  background:linear-gradient(145deg,#f6dd9e,var(--gold2));box-shadow:0 6px 16px rgba(185,138,62,.4);
+}
+.steps b{color:var(--ink)}
+footer{padding:6px 4px 0;font-size:12.5px;line-height:1.7;color:var(--faint);animation:rise .7s .34s cubic-bezier(.2,.8,.2,1) both}
+footer .rule{height:1px;margin-bottom:16px;background:linear-gradient(90deg,transparent,rgba(232,196,118,.45),transparent)}
+footer b{color:var(--muted)}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes shine{0%,55%{left:-60%}85%,100%{left:125%}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header><h1>📄 Baca File</h1><p>Pembaca PDF &amp; Office ringan — tanpa install, tidak makan memori HP.</p></header>
+<div class="wrap">
+<header>
+  <div class="brand">
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 48 48" fill="none"><path d="M13 5h15l8 8v30H13z" fill="#fff"/><path d="M28 5v8h8z" fill="#7dd3fc"/><rect x="18" y="21" width="13" height="3" rx="1.5" fill="#0284c7"/><rect x="18" y="27.5" width="13" height="3" rx="1.5" fill="#12b981"/><rect x="18" y="34" width="8.5" height="3" rx="1.5" fill="#b98a3e"/></svg>
+    </div>
+    <div>
+      <p class="eyebrow">PRADANA&nbsp;JP</p>
+      <h1>Baca <span class="thin">File</span></h1>
+    </div>
+  </div>
+  <p class="tagline">Pembaca <b>PDF &amp; Office</b> kelas premium — <b>tanpa install</b>, tidak makan memori HP, dokumenmu terbuka jernih dalam hitungan detik.</p>
+  <div class="chips" aria-label="Format yang didukung">
+    <span class="chip c-pdf"><i></i>PDF</span>
+    <span class="chip c-doc"><i></i>WORD</span>
+    <span class="chip c-xls"><i></i>EXCEL</span>
+    <span class="chip c-ppt"><i></i>POWERPOINT</span>
+    <span class="chip c-img"><i></i>GAMBAR</span>
+  </div>
+</header>
+
 <main>
-<div class="card">
-<button class="big" id="pick">📂 PILIH FILE DARI HP</button>
-<input type="file" id="file" hidden accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.csv,.txt,.jpg,.jpeg,.png,.webp">
-<p class="small">PDF, Word (docx), Excel (xls/xlsx), PowerPoint, CSV, teks, gambar. File dari HP diproses <b>di HP ini saja</b>, tidak diunggah ke mana-mana.</p>
-</div>
-<div class="card">
-<input type="url" id="url" placeholder="Atau tempel link file (https://…)">
-<button class="blue" id="openUrl">🌐 BUKA DARI LINK</button>
-<p class="small">Link PowerPoint / Word / Excel lama dibuka lewat penampil Microsoft, jadi link-nya terkirim ke Microsoft. Link harus bisa dibuka publik.</p>
-</div>
-<div class="card" id="infoCard" style="display:none">
-<div id="status"></div>
-<div class="row" style="margin-top:12px">
-<button class="grey" id="prev" style="display:none">⬅ Halaman</button>
-<button class="grey" id="next" style="display:none">Halaman ➡</button>
-</div>
-<a class="btn blue" id="download" style="display:none;margin-top:10px" download>⬇ UNDUH FILE ASLI</a>
-</div>
+<section class="card">
+  <h2>Dari HP-mu</h2>
+  <p class="sub">Pilih dokumennya, langsung terbaca di sini.</p>
+  <div class="drop" id="drop">
+    <button class="big" id="pick" type="button">📂&nbsp; PILIH FILE DARI HP</button>
+    <p>atau seret &amp; jatuhkan file ke kotak ini</p>
+  </div>
+  <input type="file" id="file" hidden accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.csv,.txt,.jpg,.jpeg,.png,.webp">
+  <div class="note"><span class="dot">🔒</span><span>PDF, Word (docx), Excel (xls/xlsx), PowerPoint, CSV, teks, gambar. File dari HP diproses <b>di HP ini saja</b> — tidak diunggah ke mana-mana.</span></div>
+</section>
+
+<section class="card">
+  <h2>Dari link</h2>
+  <p class="sub">Tempel link file publik, kami bukakan untukmu.</p>
+  <input type="url" id="url" inputmode="url" autocomplete="off" placeholder="Tempel link file (https://…)">
+  <button class="blue" id="openUrl" type="button">🌐&nbsp; BUKA DARI LINK</button>
+  <div class="note"><span class="dot">ℹ</span><span>Link PowerPoint / Word / Excel lama dibuka lewat penampil Microsoft, jadi link-nya terkirim ke Microsoft. Link harus bisa dibuka publik.</span></div>
+</section>
+
+<section class="card" id="infoCard">
+  <div id="status" role="status" aria-live="polite"></div>
+  <div class="row">
+    <button class="grey" id="prev" type="button" style="display:none">⬅&nbsp; Halaman</button>
+    <button class="grey" id="next" type="button" style="display:none">Halaman&nbsp; ➡</button>
+  </div>
+  <a class="btn gold" id="download" download>⬇&nbsp; UNDUH FILE ASLI</a>
+</section>
+
 <div id="viewer"></div>
-<div class="card warn">
-<b>Simpan jadi pintasan di layar utama</b>
-<p class="small">1. Buka halaman ini di <b>Chrome</b> (dari WA: ketuk ⋮ titik tiga → <b>Buka di Chrome</b>).<br>
-2. Di Chrome ketuk <b>⋮ titik tiga</b> kanan atas.<br>
-3. Pilih <b>Tambahkan ke layar utama</b> / <b>Instal aplikasi</b>.<br>
-4. Ketuk <b>Tambah / Instal</b>. Ikon “Baca File” muncul di layar utama, dibuka seperti aplikasi, ukurannya sangat kecil.</p>
-</div>
-<p class="small">Jujur soal batasnya: docx &amp; xlsx/xls dari HP dibaca langsung di sini. File lama .doc/.ppt dan PowerPoint dari HP belum bisa ditampilkan lokal oleh browser — untuk itu tempel link publiknya, atau unduh file aslinya. PDF selalu bisa.</p>
+
+<section class="card warn">
+  <h2>✦ Simpan jadi pintasan di layar utama</h2>
+  <ol class="steps">
+    <li>Buka halaman ini di <b>Chrome</b> (dari WA: ketuk <b>⋮ titik tiga → Buka di Chrome</b>).</li>
+    <li>Di Chrome ketuk <b>⋮ titik tiga</b> kanan atas.</li>
+    <li>Pilih <b>Tambahkan ke layar utama</b> / <b>Instal aplikasi</b>.</li>
+    <li>Ketuk <b>Tambah / Instal</b>. Ikon “Baca File” muncul di layar utama, dibuka seperti aplikasi, ukurannya sangat kecil.</li>
+  </ol>
+</section>
+
+<footer>
+  <div class="rule"></div>
+  <b>Jujur soal batasnya:</b> docx &amp; xlsx/xls dari HP dibaca langsung di sini. File lama .doc/.ppt dan PowerPoint dari HP belum bisa ditampilkan lokal oleh browser — untuk itu tempel link publiknya, atau unduh file aslinya. PDF selalu bisa.
+</footer>
 </main>
+</div>
 <script>
 const $=id=>document.getElementById(id), viewer=$('viewer'), statusEl=$('status');
-let currentBlob=null,currentName='',pdfDoc=null,pdfPage=1;
-function show(msg){$('infoCard').style.display='block';statusEl.textContent=msg}
-function setDownload(blob,name){currentBlob=blob;currentName=name;const a=$('download');a.href=URL.createObjectURL(blob);a.download=name;a.style.display='block'}
+let currentBlob=null,currentName='',pdfDoc=null,pdfPage=1,dlUrl=null;
+function show(msg,loading){
+  $('infoCard').style.display='block';
+  statusEl.innerHTML=loading?'<span class="spin"></span>':'';
+  statusEl.appendChild(document.createTextNode(msg));
+}
+function fmtSize(n){
+  if(n<1024)return n+' B';
+  if(n<1048576)return Math.round(n/1024)+' KB';
+  return (n/1048576).toFixed(1).replace('.',',')+' MB';
+}
+function setDownload(blob,name){
+  currentBlob=blob;currentName=name;
+  if(dlUrl)URL.revokeObjectURL(dlUrl);
+  dlUrl=URL.createObjectURL(blob);
+  const a=$('download');a.href=dlUrl;a.download=name;a.style.display='flex';
+}
 function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('Gagal memuat penampil, cek internet'));document.head.appendChild(s)})}
+function reveal(){viewer.scrollIntoView({behavior:'smooth',block:'start'})}
 $('pick').onclick=()=>$('file').click();
-$('file').onchange=e=>{const f=e.target.files[0];if(f)openFile(f)};
+$('file').onchange=e=>{const f=e.target.files[0];if(f)openFile(f);e.target.value=''};
 $('openUrl').onclick=()=>openFromUrl($('url').value.trim());
+$('url').addEventListener('keydown',e=>{if(e.key==='Enter')openFromUrl($('url').value.trim())});
+const drop=$('drop');
+['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over')}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over')}));
+drop.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f)openFile(f)});
 async function openFile(f){
   viewer.style.display='none';viewer.innerHTML='';$('prev').style.display=$('next').style.display='none';
   setDownload(f,f.name);
   const ext=(f.name.split('.').pop()||'').toLowerCase();
-  show('Membuka '+f.name+' ('+Math.max(1,Math.round(f.size/1024))+' KB)…');
+  show('Membuka '+f.name+' ('+fmtSize(f.size)+')…',true);
   try{
     if(ext==='pdf')await renderPdf(await f.arrayBuffer());
     else if(ext==='docx')await renderDocx(await f.arrayBuffer());
     else if(['xls','xlsx','csv'].includes(ext))await renderSheet(await f.arrayBuffer());
-    else if(['jpg','jpeg','png','webp'].includes(ext)){viewer.innerHTML='<img src="'+URL.createObjectURL(f)+'">';viewer.style.display='block';show(f.name)}
-    else if(ext==='txt'){viewer.innerHTML='<pre></pre>';viewer.querySelector('pre').textContent=await f.text();viewer.style.display='block';show(f.name)}
+    else if(['jpg','jpeg','png','webp'].includes(ext)){viewer.innerHTML='<img alt="">';viewer.querySelector('img').src=URL.createObjectURL(f);viewer.style.display='block';show(f.name);reveal()}
+    else if(ext==='txt'){viewer.innerHTML='<pre></pre>';viewer.querySelector('pre').textContent=await f.text();viewer.style.display='block';show(f.name);reveal()}
     else show(f.name+'\nFormat .'+ext+' dari HP belum bisa ditampilkan lokal di browser. File aslinya bisa diunduh dengan tombol di bawah, atau tempel link publik file ini di kolom link untuk dibuka lewat penampil Microsoft.');
   }catch(err){show('Tidak bisa membuka '+f.name+': '+err.message+'\nFile asli tetap bisa diunduh di bawah.')}
 }
 async function openFromUrl(u){
   if(!u)return show('Tempel link file dulu.');
   viewer.style.display='none';viewer.innerHTML='';
+  $('prev').style.display=$('next').style.display='none';
   const name=decodeURIComponent((u.split('?')[0].split('/').pop()||'file'));
   const ext=(name.split('.').pop()||'').toLowerCase();
-  show('Membuka dari link: '+name);
-  const a=$('download');a.href=u;a.download=name;a.style.display='block';
+  show('Membuka dari link: '+name,true);
+  const a=$('download');a.href=u;a.download=name;a.style.display='flex';currentName=name;
   if(['doc','docx','xls','xlsx','ppt','pptx'].includes(ext)){
-    viewer.innerHTML='<iframe src="https://view.officeapps.live.com/op/view.aspx?src='+encodeURIComponent(u)+'"></iframe>';
-    viewer.style.display='block';return;
+    viewer.innerHTML='<iframe title="Penampil dokumen"></iframe>';
+    viewer.querySelector('iframe').src='https://view.officeapps.live.com/op/view.aspx?src='+encodeURIComponent(u);
+    viewer.style.display='block';show(name);reveal();return;
   }
   try{const r=await fetch(u);if(!r.ok)throw new Error('link menolak ('+r.status+')');const b=await r.blob();await openFile(new File([b],name))}
   catch(err){show('Tidak bisa mengambil file dari link: '+err.message+'\nCoba tombol unduh di bawah.')}
@@ -97,14 +295,17 @@ async function renderPdf(buf){
   if(!window.pdfjsLib){await loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js');
     pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';}
   pdfDoc=await pdfjsLib.getDocument({data:buf}).promise;pdfPage=1;
-  $('prev').style.display=$('next').style.display='block';
-  await drawPdf();
+  $('prev').style.display=$('next').style.display='flex';
+  await drawPdf();reveal();
 }
 async function drawPdf(){
-  const page=await pdfDoc.getPage(pdfPage),vp=page.getViewport({scale:1.6});
+  const page=await pdfDoc.getPage(pdfPage);
+  const scale=Math.min(2.2,Math.max(1.4,(viewer.clientWidth||720)/page.getViewport({scale:1}).width*1.6));
+  const vp=page.getViewport({scale:scale});
   viewer.innerHTML='<canvas></canvas>';viewer.style.display='block';
   const c=viewer.querySelector('canvas');c.width=vp.width;c.height=vp.height;
   await page.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
+  $('prev').disabled=pdfPage<=1;$('next').disabled=pdfPage>=pdfDoc.numPages;
   show(currentName+' — halaman '+pdfPage+' dari '+pdfDoc.numPages);
 }
 $('prev').onclick=()=>{if(pdfDoc&&pdfPage>1){pdfPage--;drawPdf()}};
@@ -112,14 +313,14 @@ $('next').onclick=()=>{if(pdfDoc&&pdfPage<pdfDoc.numPages){pdfPage++;drawPdf()}}
 async function renderDocx(buf){
   if(!window.mammoth)await loadScript('https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js');
   const r=await mammoth.convertToHtml({arrayBuffer:buf});
-  viewer.innerHTML=r.value||'<p>(Dokumen kosong)</p>';viewer.style.display='block';show(currentName);
+  viewer.innerHTML=r.value||'<p>(Dokumen kosong)</p>';viewer.style.display='block';show(currentName);reveal();
 }
 async function renderSheet(buf){
   if(!window.XLSX)await loadScript('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js');
   const wb=XLSX.read(buf,{type:'array'});viewer.innerHTML='';viewer.style.display='block';
   wb.SheetNames.forEach(n=>{const h=document.createElement('h3');h.textContent=n;viewer.appendChild(h);
     const d=document.createElement('div');d.innerHTML=XLSX.utils.sheet_to_html(wb.Sheets[n]);viewer.appendChild(d)});
-  show(currentName+' — '+wb.SheetNames.length+' sheet');
+  show(currentName+' — '+wb.SheetNames.length+' sheet');reveal();
 }
 </script>
 </body>
