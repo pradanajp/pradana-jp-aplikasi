@@ -18,7 +18,7 @@ h1{font-size:28px;line-height:1.15;margin:10px 0 6px}.sub{color:#a9bdd2;line-hei
 .no{display:inline-block;background:#2563eb;color:#fff;font-weight:800;border-radius:99px;padding:3px 10px;font-size:13px}
 h2{font-size:20px;margin:8px 0 6px}p{color:#b7c7da;line-height:1.6;font-size:15px}
 ul{margin:8px 0 0 20px;color:#b7c7da;line-height:1.65;font-size:15px}
-.btn{display:block;text-align:center;background:#22c55e;color:#06130a;font-weight:900;font-size:19px;
+.btn{display:block;width:100%;border:0;cursor:pointer;text-align:center;background:#22c55e;color:#06130a;font-weight:900;font-size:19px;
 padding:17px 12px;border-radius:14px;text-decoration:none;margin-top:13px}
 .btn:active{transform:scale(.985)}.btn.biru{background:#38bdf8}.btn.kuning{background:#facc15}
 .manual{font-size:13px;color:#8fa6bf;margin-top:8px;text-align:center;line-height:1.5}
@@ -26,25 +26,43 @@ label.cek{display:flex;gap:10px;align-items:center;margin-top:13px;background:#0
 border:1px solid #263b63;border-radius:12px;padding:12px;font-weight:700;cursor:pointer}
 label.cek input{width:26px;height:26px;accent-color:#22c55e}
 footer{text-align:center;color:#647b96;font-size:12.5px;margin-top:24px;line-height:1.6}
+/* Panduan layar penuh saat intent diblokir */
+#panduan{position:fixed;inset:0;background:rgba(4,8,16,.96);z-index:50;display:none;
+overflow-y:auto;padding:22px 16px 40px}
+#panduan.tampil{display:block}
+.pbox{max-width:500px;margin:auto;background:#131e33;border:2px solid #22c55e;border-radius:20px;padding:20px}
+.pbox h3{font-size:22px;line-height:1.25;margin-bottom:8px}
+.pbox .ket{color:#a9bdd2;line-height:1.55;font-size:14.5px}
+.langkah{display:flex;gap:12px;margin-top:16px;align-items:flex-start}
+.langkah .n{flex:0 0 34px;height:34px;border-radius:99px;background:#22c55e;color:#06130a;
+font-weight:900;font-size:17px;display:flex;align-items:center;justify-content:center}
+.langkah .t{color:#dbe7f5;line-height:1.55;font-size:16px;padding-top:5px}
+.langkah .t b{color:#fff}
+.kata{display:inline-block;background:#facc15;color:#111;font-weight:900;border-radius:8px;padding:2px 10px}
+#tutup{margin-top:22px}
+#salininfo{margin-top:14px;background:#0d1729;border:1px solid #263b63;border-radius:12px;
+padding:11px 13px;color:#bfdbfe;font-size:14px;line-height:1.55;display:none}
 </style></head><body><div class="wrap">
 <span class="badge">ALAT BANTU HP • PRADANA JP</span>
 <h1>HP Lega Lagi,<br>Tanpa Reset Pabrik</h1>
-<p class="sub">Ikuti urut dari atas. Tiap langkah: klik tombol besarnya, lakukan di pengaturan HP, kembali ke sini, centang. Android memang meminta izinmu di tiap langkah — itu yang melindungi HP-mu.</p>
+<p class="sub">Ikuti urut dari atas. Klik tombol besarnya — tombol akan mencoba membuka pengaturan HP-mu, dan kalau Android memblokirnya, panduan langkahnya langsung muncul di layar. Selesai satu langkah, kembali ke sini lalu centang.</p>
 
 <div class="aman">⛔ <b>ATURAN AMAN — jangan dilanggar:</b><br>
 • Aplikasi <b>BANK jangan disentuh</b>: jangan dipindah, jangan “Hapus Data”, tetap di memori internal.<br>
 • <b>Tidak ada reset pabrik</b> di halaman ini.<br>
 • Yang dipindah cuma foto, video &amp; file. <b>Salin dulu → cek bisa dibuka → baru hapus</b> yang di HP.</div>
 
-<div class="tips">💡 Kalau tombol tidak membuka pengaturan (kadang diblokir browser WhatsApp): ketuk <b>⋮ titik tiga</b> di kanan atas → <b>Buka di Chrome</b>, lalu klik tombolnya lagi. Di bawah tiap tombol juga ada jalur manualnya.</div>
+<div class="tips">ℹ️ Jujur soal tombol: Android melarang halaman web membuka Pengaturan secara langsung (demi keamanan, termasuk aplikasi bank), jadi di sebagian HP tombol tidak bisa melompat sendiri. Karena itu tombol di halaman ini <b>menyalin kata pencarian</b> dan menampilkan <b>panduan 3 ketukan</b> — itu yang pasti jalan, di WhatsApp maupun Chrome.</div>
 
 <div id="bar"><div id="isi"></div></div><div id="teksbar">0 dari 6 langkah selesai</div>
 
 <section class="kartu" data-cek>
 <span class="no">LANGKAH 1</span><h2>📊 Cek isi penyimpanan</h2>
 <p>Lihat apa yang paling memakan tempat. Screenshot layarnya, kirim ke Muse di WhatsApp biar langkah berikutnya pas.</p>
-<a class="btn" href="intent:#Intent;action=android.settings.INTERNAL_STORAGE_SETTINGS;end">BUKA PENYIMPANAN</a>
-<div class="manual">Manual: Pengaturan → Penyimpanan</div>
+<button class="btn" data-judul="Cek isi penyimpanan" data-kata="Penyimpanan"
+ data-intent="intent://#Intent;action=android.settings.INTERNAL_STORAGE_SETTINGS;package=com.android.settings;category=android.intent.category.DEFAULT;end"
+ data-langkah="Tekan tombol <b>Home</b> (atau geser dari bawah), lalu buka aplikasi <b>Pengaturan</b> — ikon roda gigi ⚙️.|Di kolom <b>cari</b> paling atas, ketuk lalu <b>tempel</b> kata yang sudah kusalin: <span class='kata'>Penyimpanan</span> — atau ketik sendiri.|Ketuk hasil <b>Penyimpanan</b>, tunggu angkanya muncul, lalu <b>screenshot</b> dan kirim ke Muse di WhatsApp.">BUKA PENYIMPANAN</button>
+<div class="manual">Jalur manual: Pengaturan ⚙️ → cari “Penyimpanan”</div>
 <label class="cek"><input type="checkbox"> Sudah kucek &amp; screenshot</label>
 </section>
 
@@ -53,8 +71,10 @@ footer{text-align:center;color:#647b96;font-size:12.5px;margin-top:24px;line-hei
 <p>Colok microSD / flashdisk OTG dulu. Di File Manager, <b>salin</b> (bukan potong) folder ini ke eksternal:</p>
 <ul><li>DCIM &amp; Pictures (foto)</li><li>Movies (video)</li><li>Download &amp; dokumen</li><li>WhatsApp → Media</li></ul>
 <p style="margin-top:8px">Lalu buka 5 foto + 2 video <b>dari eksternal</b>. Lancar? Baru hapus salinannya di memori HP. Terakhir: aplikasi Kamera → Pengaturan → Penyimpanan → Kartu SD (bila ada), biar foto baru langsung ke eksternal.</p>
-<a class="btn biru" href="intent:#Intent;action=android.intent.action.VIEW;type=vnd.android.document/root;end">BUKA FILE MANAGER</a>
-<div class="manual">Manual: buka aplikasi File Manager / File Saya di HP</div>
+<button class="btn biru" data-judul="Pindah foto &amp; video" data-kata=""
+ data-intent="intent://#Intent;action=android.intent.action.VIEW;type=vnd.android.document/root;category=android.intent.category.DEFAULT;end"
+ data-langkah="Colok <b>microSD / flashdisk OTG</b> ke HP.|Tekan <b>Home</b>, buka aplikasi <b>File Manager / File Saya</b> (ikon folder 📁).|Pilih <b>Penyimpanan internal</b> → tahan folder <b>DCIM</b> → <b>Salin</b> → pindah ke <b>kartu SD / USB</b> → <b>Tempel</b>. Ulangi untuk Pictures, Movies, Download, WhatsApp Media.|Buka 5 foto + 2 video <b>dari eksternal</b>. Lancar? Baru hapus yang di memori HP.">BUKA FILE MANAGER</button>
+<div class="manual">Jalur manual: buka aplikasi File Manager / File Saya 📁 di HP</div>
 <label class="cek"><input type="checkbox"> Sudah tersalin, tercek, baru kuhapus di HP</label>
 </section>
 
@@ -62,24 +82,30 @@ footer{text-align:center;color:#647b96;font-size:12.5px;margin-top:24px;line-hei
 <span class="no">LANGKAH 3</span><h2>🧹 Hapus CACHE aplikasi besar</h2>
 <p>Di daftar aplikasi, urutkan dari yang terbesar. Buka aplikasi besar (bukan bank) → Penyimpanan → <b>Hapus Cache</b> saja.</p>
 <p style="margin-top:6px">⚠️ <b>Jangan</b> klik “Hapus Data / Hapus Penyimpanan” — itu yang membuat aplikasi seperti baru dipasang dan harus login ulang.</p>
-<a class="btn" href="intent:#Intent;action=android.settings.MANAGE_APPLICATIONS_SETTINGS;end">BUKA DAFTAR APLIKASI</a>
-<div class="manual">Manual: Pengaturan → Aplikasi → Lihat semua aplikasi</div>
+<button class="btn" data-judul="Hapus cache aplikasi besar" data-kata="Aplikasi"
+ data-intent="intent://#Intent;action=android.settings.MANAGE_APPLICATIONS_SETTINGS;package=com.android.settings;category=android.intent.category.DEFAULT;end"
+ data-langkah="Tekan <b>Home</b>, buka <b>Pengaturan</b> ⚙️.|Di kolom <b>cari</b> paling atas, <b>tempel</b> kata yang sudah kusalin: <span class='kata'>Aplikasi</span> lalu ketuk <b>Aplikasi → Lihat semua aplikasi</b>.|Urutkan dari terbesar (titik tiga ⋮ → Urutkan berdasarkan ukuran). Buka aplikasi besar — <b>bukan bank</b> — → <b>Penyimpanan</b> → <b>Hapus Cache</b> saja.">BUKA DAFTAR APLIKASI</button>
+<div class="manual">Jalur manual: Pengaturan ⚙️ → cari “Aplikasi” → Lihat semua aplikasi</div>
 <label class="cek"><input type="checkbox"> Cache aplikasi besar sudah kuhapus</label>
 </section>
 
 <section class="kartu" data-cek>
 <span class="no">LANGKAH 4</span><h2>🗑️ Copot aplikasi tak terpakai</h2>
 <p>Aplikasi yang 3 bulan tidak dibuka: copot saja. Nanti bisa dipasang lagi dari Play Store. Aplikasi bank dan yang penting jangan.</p>
-<a class="btn biru" href="intent:#Intent;action=android.settings.MANAGE_APPLICATIONS_SETTINGS;end">BUKA DAFTAR APLIKASI</a>
-<div class="manual">Manual: Pengaturan → Aplikasi → pilih aplikasi → Copot</div>
+<button class="btn biru" data-judul="Copot aplikasi tak terpakai" data-kata="Aplikasi"
+ data-intent="intent://#Intent;action=android.settings.MANAGE_APPLICATIONS_SETTINGS;package=com.android.settings;category=android.intent.category.DEFAULT;end"
+ data-langkah="Tekan <b>Home</b>, buka <b>Pengaturan</b> ⚙️.|Di kolom <b>cari</b>, <b>tempel</b>: <span class='kata'>Aplikasi</span> lalu ketuk <b>Aplikasi → Lihat semua aplikasi</b>.|Pilih aplikasi yang 3 bulan tidak dibuka — <b>bukan bank</b> — → <b>Copot / Uninstall</b>.">BUKA DAFTAR APLIKASI</button>
+<div class="manual">Jalur manual: Pengaturan ⚙️ → cari “Aplikasi” → pilih aplikasi → Copot</div>
 <label class="cek"><input type="checkbox"> Aplikasi tak terpakai sudah kucopot</label>
 </section>
 
 <section class="kartu" data-cek>
 <span class="no">LANGKAH 5</span><h2>🔋 Batasi aplikasi boros di latar</h2>
 <p>HP terasa aneh sering karena aplikasi jalan terus di latar. Lihat pemakaian baterai, batasi yang boros dan tidak penting. <b>Bukan</b> aplikasi bank dan <b>bukan</b> WhatsApp.</p>
-<a class="btn kuning" href="intent:#Intent;action=android.intent.action.POWER_USAGE_SUMMARY;end">BUKA PEMAKAIAN BATERAI</a>
-<div class="manual">Manual: Pengaturan → Baterai → Pemakaian baterai</div>
+<button class="btn kuning" data-judul="Batasi aplikasi boros" data-kata="Baterai"
+ data-intent="intent://#Intent;action=android.intent.action.POWER_USAGE_SUMMARY;package=com.android.settings;category=android.intent.category.DEFAULT;end"
+ data-langkah="Tekan <b>Home</b>, buka <b>Pengaturan</b> ⚙️.|Di kolom <b>cari</b>, <b>tempel</b>: <span class='kata'>Baterai</span> lalu ketuk <b>Baterai → Pemakaian baterai</b>.|Lihat yang paling boros. Yang tidak penting: ketuk → <b>Batasi / Dibatasi</b>. <b>Bukan</b> bank, <b>bukan</b> WhatsApp.">BUKA PEMAKAIAN BATERAI</button>
+<div class="manual">Jalur manual: Pengaturan ⚙️ → cari “Baterai” → Pemakaian baterai</div>
 <label class="cek"><input type="checkbox"> Aplikasi boros sudah kubatasi</label>
 </section>
 
@@ -90,13 +116,24 @@ footer{text-align:center;color:#647b96;font-size:12.5px;margin-top:24px;line-hei
 <li>Aplikasi bank dibuka normal</li>
 <li>Foto penting tersimpan di 2 tempat</li>
 <li>Cabut eksternal lewat “Keluarkan / Eject” dulu</li></ul>
-<a class="btn" href="intent:#Intent;action=android.settings.SYSTEM_UPDATE_SETTINGS;end">CEK UPDATE SISTEM</a>
-<div class="manual">Manual: Pengaturan → Tentang ponsel → Pembaruan sistem</div>
+<button class="btn" data-judul="Update resmi &amp; cek akhir" data-kata="Pembaruan sistem"
+ data-intent="intent://#Intent;action=android.settings.SYSTEM_UPDATE_SETTINGS;package=com.android.settings;category=android.intent.category.DEFAULT;end"
+ data-langkah="Tekan <b>Home</b>, buka <b>Pengaturan</b> ⚙️.|Di kolom <b>cari</b>, <b>tempel</b>: <span class='kata'>Pembaruan sistem</span> lalu ketuk hasilnya.|Kalau ada update resmi, pasang. Sesudahnya <b>restart HP</b> sekali, lalu cek: ruang kosong di atas 20% dan aplikasi bank normal.">CEK UPDATE SISTEM</button>
+<div class="manual">Jalur manual: Pengaturan ⚙️ → cari “Pembaruan sistem”</div>
 <label class="cek"><input type="checkbox"> Sudah update, restart &amp; cek akhir</label>
 </section>
 
 <footer>Selesai semua? Screenshot Pengaturan → Penyimpanan, kirim ke Muse di WhatsApp.<br>Alat Bantu HP by Pradana JP • tanpa reset pabrik • bank tidak disentuh</footer>
 </div>
+
+<div id="panduan" role="dialog" aria-modal="true"><div class="pbox">
+<h3 id="pjudul"></h3>
+<p class="ket">Android memblokir halaman web membuka Pengaturan langsung — ini demi keamanan HP-mu. Ikuti 3 ketukan ini, pasti sampai:</p>
+<div id="plangkah"></div>
+<div id="salininfo"></div>
+<button class="btn" id="tutup">SUDAH PAHAM, TUTUP PANDUAN</button>
+</div></div>
+
 <script>
 var boxes=[].slice.call(document.querySelectorAll('[data-cek] input'));
 try{var saved=JSON.parse(localStorage.getItem('alatHp')||'[]');
@@ -109,4 +146,52 @@ function refresh(){
  try{localStorage.setItem('alatHp',JSON.stringify(boxes.map(function(b){return b.checked})))}catch(e){}
 }
 boxes.forEach(function(b){b.addEventListener('change',refresh)});refresh();
+
+/* Tombol: salin kata pencarian + coba intent format Chrome yang benar.
+   Halaman Pengaturan Android tidak berkategori BROWSABLE, jadi Chrome
+   memblokir intent-nya diam-diam. Deteksi: bila 1,4 detik sesudah klik
+   halaman ini masih terlihat, tampilkan panduan 3 ketukan. */
+var panduan=document.getElementById('panduan');
+var timer=null,berhasil=false;
+document.addEventListener('visibilitychange',function(){
+ if(document.hidden){berhasil=true;if(timer){clearTimeout(timer);timer=null}}
+});
+function tampilPanduan(btn,kataTersalin){
+ document.getElementById('pjudul').textContent=btn.getAttribute('data-judul');
+ var langkah=btn.getAttribute('data-langkah').split('|');
+ document.getElementById('plangkah').innerHTML=langkah.map(function(t,i){
+  return '<div class="langkah"><div class="n">'+(i+1)+'</div><div class="t">'+t+'</div></div>';
+ }).join('');
+ var info=document.getElementById('salininfo');
+ var kata=btn.getAttribute('data-kata');
+ if(kata){
+  info.style.display='block';
+  info.innerHTML=kataTersalin
+   ? '✅ Kata <b>“'+kata+'”</b> sudah tersalin. Di kolom cari Pengaturan, tahan lalu pilih <b>Tempel</b>.'
+   : 'Ketik kata ini di kolom cari Pengaturan: <b>“'+kata+'”</b>';
+ }else{info.style.display='none'}
+ panduan.classList.add('tampil');
+ window.scrollTo(0,0);
+}
+document.getElementById('tutup').addEventListener('click',function(){
+ panduan.classList.remove('tampil');
+});
+[].slice.call(document.querySelectorAll('button[data-intent]')).forEach(function(btn){
+ btn.addEventListener('click',function(){
+  berhasil=false;
+  var kata=btn.getAttribute('data-kata');
+  var tersalin=false;
+  function lanjut(){
+   /* Coba intent-nya (di HP yang mengizinkan, langsung terbuka) */
+   try{window.location.href=btn.getAttribute('data-intent')}catch(e){}
+   timer=setTimeout(function(){
+    if(!berhasil&&!document.hidden){tampilPanduan(btn,tersalin)}
+   },1400);
+  }
+  if(kata&&navigator.clipboard&&navigator.clipboard.writeText){
+   navigator.clipboard.writeText(kata).then(function(){tersalin=true;lanjut()},
+    function(){lanjut()});
+  }else{lanjut()}
+ });
+});
 </script></body></html>
