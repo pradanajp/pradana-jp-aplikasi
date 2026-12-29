@@ -1,5 +1,5 @@
 {
-  "generated_at_wib": "2026-12-29 20:36 WIB",
+  "generated_at_wib": "2026-12-30 03:46 WIB",
   "tanggal_sinyal": "2026-12-29",
   "sesi_run": "new_york",
   "pasar": {
@@ -10,25 +10,25 @@
     "hari_bursa_berikutnya": "2026-12-30",
     "keterangan": "Hari bursa — pasar forex & emas buka, sinyal terbit sesuai jadwal."
   },
-  "catatan_data": "Sinyal dan probabilitas dihitung dapur TradeView secara akurat dan presisi dari data historis, dievaluasi tiap minggu, dan tetap bukan jaminan profit. Detail metodenya dapur TradeView — yang dibuka hasilnya, bukan resepnya. Probabilitas adalah frekuensi historis kondisi serupa pada masa lalu, hanya memakai data sebelum hari sinyal, bukan jaminan hasil. XAUUSD: entry market di harga saat sinyal terbit ±06:15 WIB (bukan pending), TP 5.000 : SL 10.000 point. USDJPY: entry di harga open sesi New York, sinyal terbit ±20:30 WIB, TP/SL 500 point. Pair lain entry pending searah dari open sesuai jarak yang tampil di sinyal dan harus terpicu hari itu; di luar syaratnya tampil NO TRADE. AUDUSD TP 500 : SL 1.000 dan USDCHF TP 1.000 : SL 2.000 point; pair lain sesuai TP/SL yang tampil. Trade yang TP/SL-nya tidak kena dalam 10 hari bursa berstatus kedaluwarsa dan ditutup di harga terakhir jendela itu; profit/loss floating-nya dicatat apa adanya. Profit jurnal memakai point pasar sebenarnya per pair, belum termasuk spread, slippage, swap, dan komisi broker kamu. Pair berlabel dalam pengujian belum terbukti kokoh. Hari libur pasar dan akhir pekan sinyal tidak terbit; harga yang masih bergerak di bursa kripto bukan harga eksekusi forex/emas dan tidak dipakai menghitung profit. Ini alat bantu probabilitas, bukan janji profit — DYOR.",
+  "catatan_data": "Sinyal dan probabilitas dihitung dapur TradeView secara akurat dan presisi dari data historis, dievaluasi tiap minggu, dan tetap bukan jaminan profit. Detail metodenya dapur TradeView — yang dibuka hasilnya, bukan resepnya. Probabilitas adalah frekuensi historis kondisi serupa pada masa lalu, hanya memakai data sebelum hari sinyal, bukan jaminan hasil. XAUUSD: entry market di harga saat sinyal terbit ±06:15 WIB (bukan pending), TP 5.000 : SL 10.000 point. USDJPY: entry di harga open sesi New York, sinyal terbit ±20:30 WIB, TP/SL 500 point. Pair lain entry pending searah dari open sesuai jarak yang tampil di sinyal dan harus terpicu hari itu; di luar syaratnya tampil NO TRADE. AUDUSD TP 500 : SL 1.000 dan USDCHF TP 1.000 : SL 2.000 point; pair lain sesuai TP/SL yang tampil. Sinyal yang sudah masuk tetap dihitung sampai TP atau SL kena, walau lebih dari sehari, maksimal 10 hari bursa. Trade yang TP/SL-nya tidak kena dalam 10 hari bursa berstatus kedaluwarsa, di-close di harga terakhir jendela itu, dan hasil point saat close dicatat di jurnal apa adanya. Profit jurnal memakai point pasar sebenarnya per pair, belum termasuk spread, slippage, swap, dan komisi broker kamu. TP/SL jurnal emas dinilai dari harga spot jam-jaman sesudah entry, bukan hanya bar harian hari sinyal. Pair berlabel dalam pengujian belum terbukti kokoh. Hari libur pasar dan akhir pekan sinyal tidak terbit; harga kripto yang masih bergerak saat pasar tutup bukan harga eksekusi forex/emas. Ini alat bantu probabilitas, bukan janji profit — DYOR.",
   "strategi": {
     "versi": "v1",
     "nama": "Dapur TradeView"
   },
   "ringkasan_hasil_semua_pair": {
     "tp": {
-      "jumlah": 8,
-      "profit_poin": 26500
+      "jumlah": 12,
+      "profit_poin": 46500
     },
     "sl": {
-      "jumlah": 5,
-      "profit_poin": -20500
+      "jumlah": 3,
+      "profit_poin": -10500
     },
     "kedaluwarsa": {
       "jumlah": 0,
       "profit_poin": 0
     },
-    "total_profit_poin": 6000
+    "total_profit_poin": 36000
   },
   "pairs": [
     {
@@ -77,9 +77,9 @@
           "entry": 3594.95,
           "tp": 3544.95,
           "sl": 3694.95,
-          "status": "terbuka",
-          "profit_poin": 0,
-          "catatan": "Entry market di harga saat sinyal terbit ±06:15 WIB (langsung klik entry, bukan pending; keputusan Pradana 2026-12-24); TP 5.000 point : SL 10.000 point dari entry. Strategi dapur TradeView.",
+          "status": "TP",
+          "profit_poin": 5000,
+          "catatan": "Entry market di harga saat sinyal terbit ±06:15 WIB (langsung klik entry, bukan pending; keputusan Pradana 2026-12-24); TP 5.000 point : SL 10.000 point dari entry. Strategi dapur TradeView. TP 3.544,95 kena 2026-12-30 ±02:00 WIB (low spot jam-jaman 3.537,81); dihitung walau lebih dari sehari, dalam jendela 10 hari bursa (audit 2026-12-30).",
           "jenis_entry": "market"
         },
         {
@@ -89,9 +89,9 @@
           "entry": 3629.41,
           "tp": 3579.41,
           "sl": 3729.41,
-          "status": "terbuka",
-          "profit_poin": 0,
-          "catatan": "Entry market di harga saat sinyal terbit ±06:15 WIB (langsung klik entry, bukan pending; keputusan Pradana 2026-12-24); TP 5.000 point : SL 10.000 point dari entry. Strategi dapur TradeView.",
+          "status": "TP",
+          "profit_poin": 5000,
+          "catatan": "Entry market di harga saat sinyal terbit ±06:15 WIB (langsung klik entry, bukan pending; keputusan Pradana 2026-12-24); TP 5.000 point : SL 10.000 point dari entry. Strategi dapur TradeView. TP 3.579,41 kena 2026-12-29 ±21:00 WIB (low spot jam-jaman 3.575,09); dihitung walau lebih dari sehari, dalam jendela 10 hari bursa (audit 2026-12-30).",
           "jenis_entry": "market"
         },
         {
@@ -113,8 +113,8 @@
           "entry": 3618.79,
           "tp": 3568.79,
           "sl": 3668.79,
-          "status": "SL",
-          "profit_poin": -5000,
+          "status": "TP",
+          "profit_poin": 5000,
           "catatan": "Sinyal dapur TradeView; entry/TP/SL sesuai yang tampil. Detail metodenya dapur TradeView.",
           "jenis_entry": "market"
         },
@@ -125,9 +125,9 @@
           "entry": 3615.8,
           "tp": 3565.8,
           "sl": 3665.8,
-          "status": "SL",
-          "profit_poin": -5000,
-          "catatan": "Catatan awal jurnal; entry di harga keputusan, bukan pending offset.",
+          "status": "TP",
+          "profit_poin": 5000,
+          "catatan": "Catatan awal jurnal; entry di harga keputusan, bukan pending offset. Koreksi audit 2026-12-30: status SL sebelumnya dari high bar harian yang tidak terkonfirmasi intraday (high jam-jaman maks 3.663,4 < SL 3.665,8); TP 3.565,8 kena 2026-12-29 ±22:00 WIB (low spot 3.560,04), dalam jendela 10 hari bursa.",
           "jenis_entry": "harga_keputusan"
         },
         {
@@ -215,21 +215,21 @@
           "jenis_entry": "harga_keputusan"
         }
       ],
-      "profit_total_poin": 5000,
+      "profit_total_poin": 35000,
       "ringkasan_hasil": {
         "tp": {
-          "jumlah": 5,
-          "profit_poin": 25000
+          "jumlah": 9,
+          "profit_poin": 45000
         },
         "sl": {
-          "jumlah": 4,
-          "profit_poin": -20000
+          "jumlah": 2,
+          "profit_poin": -10000
         },
         "kedaluwarsa": {
           "jumlah": 0,
           "profit_poin": 0
         },
-        "total_profit_poin": 5000
+        "total_profit_poin": 35000
       }
     },
     {
