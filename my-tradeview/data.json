@@ -1,7 +1,7 @@
 {
-  "generated_at_wib": "2026-12-30 06:15 WIB",
+  "generated_at_wib": "2026-12-30 20:36 WIB",
   "tanggal_sinyal": "2026-12-30",
-  "sesi_run": "pagi",
+  "sesi_run": "new_york",
   "pasar": {
     "tanggal": "2026-12-30",
     "hari_bursa": true,
@@ -17,18 +17,18 @@
   },
   "ringkasan_hasil_semua_pair": {
     "tp": {
-      "jumlah": 13,
-      "profit_poin": 47000
+      "jumlah": 14,
+      "profit_poin": 47500
     },
     "sl": {
-      "jumlah": 3,
-      "profit_poin": -10500
+      "jumlah": 5,
+      "profit_poin": -11500
     },
     "kedaluwarsa": {
       "jumlah": 0,
       "profit_poin": 0
     },
-    "total_profit_poin": 36500
+    "total_profit_poin": 36000
   },
   "pairs": [
     {
@@ -47,11 +47,11 @@
       "keterangan_status": "Pair aktif. Entry pagi market di harga saat sinyal terbit ±06:15 WIB — langsung klik entry, bukan pending dan bukan menunggu open (keputusan Pradana 2026-12-24), TP 5.000 : SL 10.000 point (SL dobel sejak 2026-12-25, keputusan Pradana sesudah backtest). Backtest 2016–2026 entry open harian (offset 0) bersih sesudah spread 30 point: +1.459.840 point lawan +884.790 pada TP/SL 5.000:5.000, profit factor 1,33, 7/11 tahun positif, max drawdown -270.140 point. Risikonya dobel: satu SL = -10.000 point (±$100 lot 0,01), modal disarankan naik ke ±$4.750. Peluang TP sungguhan historis hanya ±37,6% trade (54,6% kedaluwarsa), jadi probabilitas yang tampil dikalibrasi dari semua trade terpicu, bukan winrate TP vs SL saja.",
       "mode_entry": "pagi",
       "dapat_diklik": true,
-      "harga_terakhir": 3543.09,
+      "harga_terakhir": 3533.2,
       "open_hari_ini": 3548.2,
-      "sumber_open": "chart OANDA:XAUUSD (TradingView)",
-      "high_hari_ini": 3548.32,
-      "low_hari_ini": 3542.59,
+      "sumber_open": "yahoo (TradingView gagal)",
+      "high_hari_ini": 3583.0,
+      "low_hari_ini": 3531.7,
       "sinyal": {
         "tanggal": "2026-12-30",
         "arah": "SELL",
@@ -260,11 +260,11 @@
       "keterangan_status": "Dalam pengujian dengan dapur TradeView khusus pair ini: sinyal pagi hanya pada hari syarat internal terpenuhi, di luar itu NO TRADE. Detail metodenya dapur TradeView. Pending stop 200 point (20 pips) searah dari open, TP/SL 1.500/1.500 point (150 pips), kedaluwarsa 10 hari tutup harga terakhir. Uji 2016–2026 bersih sesudah spread 10 point: +23.720 point, 206 trade, winrate 57,1%, 8/11 tahun positif — kandidat pengujian, belum terbukti kokoh.",
       "mode_entry": "pagi",
       "dapat_diklik": true,
-      "harga_terakhir": 1.06258,
+      "harga_terakhir": 1.06112,
       "open_hari_ini": 1.06258,
-      "sumber_open": "chart OANDA:EURUSD (TradingView)",
-      "high_hari_ini": 1.06292,
-      "low_hari_ini": 1.06254,
+      "sumber_open": "yahoo (TradingView gagal)",
+      "high_hari_ini": 1.0636,
+      "low_hari_ini": 1.06,
       "sinyal": {
         "tanggal": "2026-12-30",
         "arah": "NO TRADE",
@@ -389,11 +389,11 @@
       "keterangan_status": "Dalam pengujian dengan dapur TradeView khusus pair ini: sinyal pagi hanya pada hari syarat internal terpenuhi, di luar itu NO TRADE. Detail metodenya dapur TradeView. Pending stop 100 point (10 pips) searah dari open, TP/SL 1.000/1.000 point (100 pips), kedaluwarsa 10 hari tutup harga terakhir. Uji 2016–2026 bersih sesudah spread 15 point: +22.414 point, 185 trade, winrate 56,9%, 9/11 tahun positif — kandidat pengujian, belum terbukti kokoh.",
       "mode_entry": "pagi",
       "dapat_diklik": true,
-      "harga_terakhir": 1.2729,
+      "harga_terakhir": 1.27171,
       "open_hari_ini": 1.27352,
-      "sumber_open": "chart OANDA:GBPUSD (TradingView)",
-      "high_hari_ini": 1.27381,
-      "low_hari_ini": 1.27279,
+      "sumber_open": "yahoo (TradingView gagal)",
+      "high_hari_ini": 1.27364,
+      "low_hari_ini": 1.26986,
       "sinyal": {
         "tanggal": "2026-12-30",
         "arah": "NO TRADE",
@@ -518,26 +518,38 @@
       "keterangan_status": "Pair aktif, entry di harga open bar 10:00 ET (jam pertama sesudah buka New York), TP/SL 500 point (50 pips), sinyal terbit menjelang sesi New York ±20:30 WIB. Bukti uji entry New York ±2,8 tahun: +25.265 point bersih sesudah spread (winrate 56,2%, 549 trade) lawan −915 entry pagi pada periode sama.",
       "mode_entry": "new_york",
       "dapat_diklik": true,
-      "harga_terakhir": 162.742,
-      "open_hari_ini": 162.738,
-      "sumber_open": "chart OANDA:USDJPY (TradingView)",
-      "high_hari_ini": 162.75,
-      "low_hari_ini": 162.706,
+      "harga_terakhir": 162.433,
+      "open_hari_ini": 162.7,
+      "sumber_open": "yahoo (TradingView gagal)",
+      "high_hari_ini": 162.795,
+      "low_hari_ini": 162.037,
       "sinyal": {
         "tanggal": "2026-12-30",
-        "arah": "NO TRADE",
-        "probabilitas_pct": null,
-        "n_historis": 0,
+        "arah": "BUY",
+        "probabilitas_pct": 56.0,
+        "n_historis": 207,
         "entry": null,
         "tp": null,
         "sl": null,
-        "alasan": "Sinyal USDJPY terbit ±20:30 WIB menjelang sesi New York; entry di harga open bar 10:00 ET (±22:00 WIB), TP/SL 500 point (50 pips) dari entry. Belum ada sinyal sebelum jam itu.",
-        "sesi": "menunggu_new_york",
+        "alasan": "Entry New York. Dapur TradeView membaca kondisi pasar terakhir dan riwayat kondisi serupa. Probabilitas historis entry New York kondisi serupa 56.0% (n=207: 116 TP, 91 SL), di atas 50%, jadi BUY di harga open bar 10:00 ET (±22:00 WIB), TP/SL 500 point (50 pips) dari entry. Harga entry terisi otomatis sesudah bar 10:00 ET terbentuk. Detail metodenya dapur TradeView.",
+        "sesi": "new_york",
         "status_pair": "aktif",
         "label_status": "Aktif · entry New York",
         "entry_label": "Open New York ±22:00 WIB"
       },
       "jurnal": [
+        {
+          "tanggal": "2026-12-30",
+          "arah": "BUY",
+          "probabilitas_pct": 56.0,
+          "entry": null,
+          "tp": null,
+          "sl": null,
+          "status": "menunggu_entry",
+          "profit_poin": 0,
+          "catatan": "Entry di harga open bar 10:00 ET sesi New York; TP/SL 500 point (50 pips) dari entry. Strategi dapur TradeView.",
+          "jenis_entry": "new_york"
+        },
         {
           "tanggal": "2026-12-29",
           "arah": "BUY",
@@ -545,9 +557,9 @@
           "entry": 162.701,
           "tp": 163.201,
           "sl": 162.201,
-          "status": "terbuka",
-          "profit_poin": 0,
-          "catatan": "Entry di harga open bar 10:00 ET sesi New York; TP/SL 500 point (50 pips) dari entry. Strategi dapur TradeView.",
+          "status": "SL",
+          "profit_poin": -500,
+          "catatan": "Entry di harga open bar 10:00 ET sesi New York; TP/SL 500 point (50 pips) dari entry. Strategi dapur TradeView. SL kena 2026-12-30 ±11:45 WIB (harga spot intraday, low 162.037 high 162.570); dihitung walau lebih dari sehari, dalam jendela 10 hari bursa.",
           "jenis_entry": "new_york"
         },
         {
@@ -557,9 +569,9 @@
           "entry": 162.613,
           "tp": 163.113,
           "sl": 162.113,
-          "status": "terbuka",
-          "profit_poin": 0,
-          "catatan": "Entry di harga open bar 10:00 ET sesi New York; TP/SL 500 point (50 pips) dari entry. Strategi dapur TradeView.",
+          "status": "SL",
+          "profit_poin": -500,
+          "catatan": "Entry di harga open bar 10:00 ET sesi New York; TP/SL 500 point (50 pips) dari entry. Strategi dapur TradeView. SL kena 2026-12-30 ±11:45 WIB (harga spot intraday, low 162.037 high 162.570); dihitung walau lebih dari sehari, dalam jendela 10 hari bursa.",
           "jenis_entry": "new_york"
         },
         {
@@ -599,21 +611,21 @@
           "jenis_entry": "pending"
         }
       ],
-      "profit_total_poin": 1000,
+      "profit_total_poin": 0,
       "ringkasan_hasil": {
         "tp": {
           "jumlah": 2,
           "profit_poin": 1000
         },
         "sl": {
-          "jumlah": 0,
-          "profit_poin": 0
+          "jumlah": 2,
+          "profit_poin": -1000
         },
         "kedaluwarsa": {
           "jumlah": 0,
           "profit_poin": 0
         },
-        "total_profit_poin": 1000
+        "total_profit_poin": 0
       }
     },
     {
@@ -632,11 +644,11 @@
       "keterangan_status": "Dalam pengujian dengan dapur TradeView khusus pair ini: sinyal pagi hanya pada hari syarat internal terpenuhi, di luar itu NO TRADE. Detail metodenya dapur TradeView. Pending stop 200 point (20 pips) searah dari open, TP 500 : SL 1.000 point (50 : 100 pips; SL dobel sejak 2026-12-25, keputusan Pradana sesudah backtest), kedaluwarsa 10 hari tutup harga terakhir. Uji 2016–2026 bersih sesudah spread 15 point: +20.031 point lawan +13.540 pada 500:500, 164 trade, profit factor 1,51, 11/11 tahun positif, drawdown terburuk -3.135 point. Risiko per trade dobel (±$10 lot 0,01) — kandidat pengujian, belum terbukti kokoh.",
       "mode_entry": "pagi",
       "dapat_diklik": true,
-      "harga_terakhir": 0.64948,
+      "harga_terakhir": 0.64792,
       "open_hari_ini": 0.65004,
-      "sumber_open": "chart OANDA:AUDUSD (TradingView)",
-      "high_hari_ini": 0.65053,
-      "low_hari_ini": 0.64944,
+      "sumber_open": "yahoo (TradingView gagal)",
+      "high_hari_ini": 0.65079,
+      "low_hari_ini": 0.64746,
       "sinyal": {
         "tanggal": "2026-12-30",
         "arah": "NO TRADE",
@@ -761,26 +773,38 @@
       "keterangan_status": "Dalam pengujian sebagai kandidat entry New York: entry di harga open bar 10:00 ET, TP/SL 500 point (50 pips), sinyal terbit ±20:30 WIB. Bukti uji ±2,8 tahun +2.540 point bersih (winrate 52,8%, 323 trade) tetapi hanya +7,9 point/trade — tipis, belum bukti kuat.",
       "mode_entry": "new_york",
       "dapat_diklik": true,
-      "harga_terakhir": 1.44126,
-      "open_hari_ini": 1.44108,
-      "sumber_open": "chart OANDA:USDCAD (TradingView)",
-      "high_hari_ini": 1.44144,
-      "low_hari_ini": 1.44033,
+      "harga_terakhir": 1.4433,
+      "open_hari_ini": 1.44091,
+      "sumber_open": "yahoo (TradingView gagal)",
+      "high_hari_ini": 1.4444,
+      "low_hari_ini": 1.4401,
       "sinyal": {
         "tanggal": "2026-12-30",
-        "arah": "NO TRADE",
-        "probabilitas_pct": null,
-        "n_historis": 0,
+        "arah": "BUY",
+        "probabilitas_pct": 54.1,
+        "n_historis": 148,
         "entry": null,
         "tp": null,
         "sl": null,
-        "alasan": "Sinyal USDCAD terbit ±20:30 WIB menjelang sesi New York; entry di harga open bar 10:00 ET (±22:00 WIB), TP/SL 500 point (50 pips) dari entry. Belum ada sinyal sebelum jam itu. Pair ini dalam pengujian.",
-        "sesi": "menunggu_new_york",
+        "alasan": "Entry New York. Dapur TradeView membaca kondisi pasar terakhir dan riwayat kondisi serupa. Probabilitas historis entry New York kondisi serupa 54.1% (n=148: 80 TP, 68 SL), di atas 50%, jadi BUY di harga open bar 10:00 ET (±22:00 WIB), TP/SL 500 point (50 pips) dari entry. Harga entry terisi otomatis sesudah bar 10:00 ET terbentuk. Pair ini dalam pengujian: bukti entry New York positif tapi tipis, belum bukti kuat. Detail metodenya dapur TradeView.",
+        "sesi": "new_york",
         "status_pair": "pengujian",
         "label_status": "Dalam pengujian · entry New York",
         "entry_label": "Open New York ±22:00 WIB"
       },
       "jurnal": [
+        {
+          "tanggal": "2026-12-30",
+          "arah": "BUY",
+          "probabilitas_pct": 54.1,
+          "entry": null,
+          "tp": null,
+          "sl": null,
+          "status": "menunggu_entry",
+          "profit_poin": 0,
+          "catatan": "Entry di harga open bar 10:00 ET sesi New York; TP/SL 500 point (50 pips) dari entry. Strategi dapur TradeView. Pair dalam pengujian.",
+          "jenis_entry": "new_york"
+        },
         {
           "tanggal": "2026-12-29",
           "arah": "BUY",
@@ -788,9 +812,9 @@
           "entry": 1.43799,
           "tp": 1.44299,
           "sl": 1.43299,
-          "status": "terbuka",
-          "profit_poin": 0,
-          "catatan": "Entry di harga open bar 10:00 ET sesi New York; TP/SL 500 point (50 pips) dari entry. Strategi dapur TradeView. Pair dalam pengujian.",
+          "status": "TP",
+          "profit_poin": 500,
+          "catatan": "Entry di harga open bar 10:00 ET sesi New York; TP/SL 500 point (50 pips) dari entry. Strategi dapur TradeView. Pair dalam pengujian. TP kena 2026-12-30 ±14:45 WIB (harga spot intraday, low 1.44180 high 1.44318); dihitung walau lebih dari sehari, dalam jendela 10 hari bursa.",
           "jenis_entry": "new_york"
         },
         {
@@ -842,11 +866,11 @@
           "jenis_entry": "pending"
         }
       ],
-      "profit_total_poin": 500,
+      "profit_total_poin": 1000,
       "ringkasan_hasil": {
         "tp": {
-          "jumlah": 2,
-          "profit_poin": 1000
+          "jumlah": 3,
+          "profit_poin": 1500
         },
         "sl": {
           "jumlah": 1,
@@ -856,7 +880,7 @@
           "jumlah": 0,
           "profit_poin": 0
         },
-        "total_profit_poin": 500
+        "total_profit_poin": 1000
       }
     },
     {
@@ -875,11 +899,11 @@
       "keterangan_status": "Dalam pengujian dengan dapur TradeView khusus pair ini: sinyal pagi hanya pada hari syarat internal terpenuhi, di luar itu NO TRADE (mayoritas hari, historis ±30 event/tahun). Detail metodenya dapur TradeView. Pending stop 200 point (20 pips) searah dari open, TP/SL 2.000/2.000 point (200 pips), kedaluwarsa 10 hari tutup harga terakhir. Uji 2016–2026 bersih sesudah spread 30 point: +37.872 point, 262 trade, winrate 55,0%, 7/11 tahun positif — kandidat pengujian, belum terbukti kokoh.",
       "mode_entry": "pagi",
       "dapat_diklik": true,
-      "harga_terakhir": 207.15,
+      "harga_terakhir": 206.6,
       "open_hari_ini": 207.253,
-      "sumber_open": "chart OANDA:GBPJPY (TradingView)",
-      "high_hari_ini": 207.329,
-      "low_hari_ini": 207.134,
+      "sumber_open": "yahoo (TradingView gagal)",
+      "high_hari_ini": 207.248,
+      "low_hari_ini": 206.345,
       "sinyal": {
         "tanggal": "2026-12-30",
         "arah": "NO TRADE",
@@ -1004,11 +1028,11 @@
       "keterangan_status": "Dalam pengujian dengan dapur TradeView khusus pair ini: sinyal pagi hanya pada hari syarat internal terpenuhi, di luar itu NO TRADE. Detail metodenya dapur TradeView. Pending stop 100 point (10 pips) searah dari open, TP 1.000 : SL 2.000 point (100 : 200 pips; SL dobel sejak 2026-12-25, keputusan Pradana sesudah backtest), kedaluwarsa 10 hari tutup harga terakhir. Uji 2016–2026 bersih sesudah spread 20 point: +29.532 point lawan +24.916 pada 1.000:1.000, 167 trade, profit factor 1,48, 9/11 tahun positif. Risiko per trade dobel (±$22 lot 0,01), modal disarankan ±$300 — kandidat pengujian, belum terbukti kokoh.",
       "mode_entry": "pagi",
       "dapat_diklik": true,
-      "harga_terakhir": 0.86829,
+      "harga_terakhir": 0.86805,
       "open_hari_ini": 0.86809,
-      "sumber_open": "chart OANDA:USDCHF (TradingView)",
-      "high_hari_ini": 0.86836,
-      "low_hari_ini": 0.86784,
+      "sumber_open": "yahoo (TradingView gagal)",
+      "high_hari_ini": 0.86914,
+      "low_hari_ini": 0.86657,
       "sinyal": {
         "tanggal": "2026-12-30",
         "arah": "NO TRADE",
@@ -1133,11 +1157,11 @@
       "keterangan_status": "Dalam pengujian. Tetap entry pagi pending 200 poin dari open, TP/SL 500 point. Backtest harian 2016–2026 +6.453 point, tetapi uji ±2 tahun terakhir entry pagi maupun New York sama-sama loss, jadi belum terbukti kokoh.",
       "mode_entry": "pagi",
       "dapat_diklik": true,
-      "harga_terakhir": 48131.0,
+      "harga_terakhir": 48583.0,
       "open_hari_ini": 48966.0,
-      "sumber_open": "yahoo (bar chart bukan hari sinyal)",
-      "high_hari_ini": 49196.0,
-      "low_hari_ini": 47721.0,
+      "sumber_open": "yahoo (TradingView gagal)",
+      "high_hari_ini": 48885.0,
+      "low_hari_ini": 47681.0,
       "sinyal": {
         "tanggal": "2026-12-30",
         "arah": "NO TRADE",
