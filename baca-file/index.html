@@ -160,6 +160,54 @@ footer b{color:var(--muted)}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes shine{0%,55%{left:-60%}85%,100%{left:125%}}
 @keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- Tools ---------- */
+#toolsCard{display:none;border-color:rgba(56,189,248,.35)}
+.toolgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.toolgrid button{padding:16px 8px;font-size:15.5px}
+.toolgrid .wide{grid-column:1/-1}
+select,input[type=text]{
+  width:100%;padding:15px 14px;border-radius:15px;border:1px solid var(--line);
+  background:rgba(3,7,14,.55);color:var(--ink);font:inherit;font-size:16px;margin-bottom:10px;
+}
+label.lbl{display:block;font-size:13px;font-weight:700;color:var(--muted);margin:14px 0 7px}
+#placeBanner{display:none;margin-top:12px;padding:14px 16px;border-radius:15px;font-size:15px;line-height:1.55;
+  background:linear-gradient(120deg,rgba(246,221,158,.95),rgba(232,196,118,.95));color:#2a1c04;font-weight:750}
+#selBar{display:none;margin-top:12px;padding:14px;border-radius:15px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+#selBar .row{margin-top:8px}
+input[type=range]{width:100%;height:34px;accent-color:var(--gold)}
+.pdfwrap{position:relative;margin:auto}
+.pdfwrap canvas{width:100%}
+.ovl{position:absolute;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.ovl img{width:100%;height:auto;display:block;pointer-events:none}
+.ovl.txt{white-space:pre-wrap;line-height:1.25;font-family:Arial,sans-serif;pointer-events:auto}
+.ovl.sel{outline:2px dashed var(--gold2);outline-offset:3px;border-radius:4px}
+body.placing .pdfwrap{cursor:crosshair;outline:3px solid var(--gold);outline-offset:2px}
+/* ---------- Modal tanda tangan ---------- */
+#sigModal{display:none;position:fixed;inset:0;z-index:50;background:rgba(3,6,12,.82);backdrop-filter:blur(6px);
+  padding:16px;align-items:center;justify-content:center}
+#sigModal.open{display:flex}
+.sigbox{width:100%;max-width:560px;border-radius:24px;padding:20px;color:var(--ink);
+  background:linear-gradient(160deg,#141e30,#0a1120);border:1px solid rgba(232,196,118,.4);box-shadow:var(--shadow)}
+.sigbox h2{margin:0 0 4px;font-size:19px}
+.sigbox .sub{margin:0 0 14px;font-size:13.5px;color:var(--muted);line-height:1.6}
+#sigPad{width:100%;height:210px;background:#fff;border-radius:16px;touch-action:none;display:block;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.sigrow{display:flex;gap:10px;margin-top:12px}.sigrow>*{flex:1}
+.inkbtn{padding:13px 6px;font-size:14.5px}
+.inkbtn.on{outline:3px solid var(--gold);outline-offset:2px}
+/* ---------- Print ---------- */
+#printArea{display:none}
+@media print{
+  body{background:#fff!important}
+  body::before,.wrap,#sigModal{display:none!important}
+  #printArea{display:block;color:#000}
+  #printArea img{width:100%;height:auto;display:block;page-break-after:always}
+  #printArea table{border-collapse:collapse;font-size:11px}
+  #printArea td,#printArea th{border:1px solid #999;padding:4px 6px}
+  body.thermal #printArea{filter:grayscale(1) contrast(1.25);font-size:12px}
+  body.thermal #printArea img{page-break-after:auto}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -175,7 +223,7 @@ footer b{color:var(--muted)}
       <h1>Baca <span class="thin">File</span></h1>
     </div>
   </div>
-  <p class="tagline">Pembaca <b>PDF &amp; Office</b> kelas premium — <b>tanpa install</b>, tidak makan memori HP, dokumenmu terbuka jernih dalam hitungan detik.</p>
+  <p class="tagline">Pembaca <b>PDF &amp; Office</b> kelas premium — <b>tanpa install</b>, tidak makan memori HP, dokumenmu terbuka jernih — bisa ditandatangani, diedit, convert, dan print.</p>
   <div class="chips" aria-label="Format yang didukung">
     <span class="chip c-pdf"><i></i>PDF</span>
     <span class="chip c-doc"><i></i>WORD</span>
@@ -216,6 +264,60 @@ footer b{color:var(--muted)}
 
 <div id="viewer"></div>
 
+
+<section class="card" id="toolsCard">
+  <h2>✦ Alat: Tanda Tangan · Edit · Convert · Print</h2>
+  <p class="sub" id="toolsSub">Semua diproses di HP ini, file tidak diunggah.</p>
+  <div class="toolgrid">
+    <button class="gold" id="btnSign" type="button">✍️ Tanda Tangan</button>
+    <button class="blue" id="btnText" type="button">🔤 Tambah Teks</button>
+    <button class="grey" id="btnRotate" type="button">🔄 Putar Halaman</button>
+    <button class="grey" id="btnDelPage" type="button">🗑 Hapus Halaman</button>
+    <button class="big wide" id="btnSavePdf" type="button">💾 SIMPAN PDF HASIL EDIT</button>
+  </div>
+  <div id="placeBanner"></div>
+  <div id="selBar">
+    <b id="selTitle">Item terpilih</b>
+    <label class="lbl" for="selSize">Ukuran</label>
+    <input type="range" id="selSize" min="20" max="300" value="100">
+    <div class="row">
+      <button class="grey" id="selDel" type="button">🗑 Hapus item ini</button>
+      <button class="grey" id="selDone" type="button">✓ Selesai</button>
+    </div>
+  </div>
+  <label class="lbl" for="convSel">Convert file ini menjadi</label>
+  <select id="convSel"></select>
+  <button class="blue" id="btnConvert" type="button">🔁 CONVERT &amp; UNDUH</button>
+  <label class="lbl" for="paperSel">Ukuran kertas print</label>
+  <select id="paperSel">
+    <option value="A4">A4 (printer biasa)</option>
+    <option value="F4">F4 / Folio (printer biasa)</option>
+    <option value="58">Thermal 58 mm (struk kecil)</option>
+    <option value="80">Thermal 80 mm (struk besar)</option>
+  </select>
+  <button class="gold" id="btnPrint" type="button">🖨 PRINT</button>
+  <div class="note"><span class="dot">ℹ</span><span>Printer biasa &amp; thermal yang sudah terhubung ke HP (Bluetooth/WiFi) akan muncul di dialog print Android — pilih printernya di sana. Untuk struk, pilih Thermal 58/80 mm.</span></div>
+</section>
+
+<div id="sigModal" role="dialog" aria-label="Jendela tanda tangan">
+  <div class="sigbox">
+    <h2>✍️ Tanda tangan di sini</h2>
+    <p class="sub">Gambar dengan jari di kotak putih. Setelah ketuk <b>Tambahkan</b>, ketuk tepat di tempat tanda tangan mau ditaruh pada halaman PDF.</p>
+    <canvas id="sigPad" width="1000" height="420"></canvas>
+    <div class="sigrow">
+      <button class="grey inkbtn on" id="inkBlack" type="button">⬛ Tinta Hitam</button>
+      <button class="grey inkbtn" id="inkBlue" type="button">🟦 Tinta Biru</button>
+      <button class="grey inkbtn" id="sigClear" type="button">↺ Ulangi</button>
+    </div>
+    <label class="lbl" for="sigThick">Ketebalan garis</label>
+    <input type="range" id="sigThick" min="2" max="10" value="4">
+    <div class="sigrow">
+      <button class="grey" id="sigCancel" type="button">Batal</button>
+      <button class="big" id="sigAdd" type="button">✓ TAMBAHKAN</button>
+    </div>
+  </div>
+</div>
+<div id="printArea"></div>
 <section class="card warn">
   <h2>✦ Simpan jadi pintasan di layar utama</h2>
   <ol class="steps">
@@ -235,6 +337,7 @@ footer b{color:var(--muted)}
 <script>
 const $=id=>document.getElementById(id), viewer=$('viewer'), statusEl=$('status');
 let currentBlob=null,currentName='',pdfDoc=null,pdfPage=1,dlUrl=null;
+let curKind='',pdfBytes=null,overlays=[],pending=null,selIdx=-1,pageRot={};
 function show(msg,loading){
   $('infoCard').style.display='block';
   statusEl.innerHTML=loading?'<span class="spin"></span>':'';
@@ -263,17 +366,18 @@ const drop=$('drop');
 drop.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f)openFile(f)});
 async function openFile(f){
   viewer.style.display='none';viewer.innerHTML='';$('prev').style.display=$('next').style.display='none';
-  setDownload(f,f.name);
+  setDownload(f,f.name);curKind=(f.name.split('.').pop()||'').toLowerCase();overlays=[];selIdx=-1;pending=null;pageRot={};pdfBytes=null;
   const ext=(f.name.split('.').pop()||'').toLowerCase();
   show('Membuka '+f.name+' ('+fmtSize(f.size)+')…',true);
   try{
-    if(ext==='pdf')await renderPdf(await f.arrayBuffer());
+    if(ext==='pdf'){pdfBytes=new Uint8Array(await f.arrayBuffer());await renderPdf(pdfBytes.slice().buffer)}
     else if(ext==='docx')await renderDocx(await f.arrayBuffer());
     else if(['xls','xlsx','csv'].includes(ext))await renderSheet(await f.arrayBuffer());
     else if(['jpg','jpeg','png','webp'].includes(ext)){viewer.innerHTML='<img alt="">';viewer.querySelector('img').src=URL.createObjectURL(f);viewer.style.display='block';show(f.name);reveal()}
     else if(ext==='txt'){viewer.innerHTML='<pre></pre>';viewer.querySelector('pre').textContent=await f.text();viewer.style.display='block';show(f.name);reveal()}
     else show(f.name+'\nFormat .'+ext+' dari HP belum bisa ditampilkan lokal di browser. File aslinya bisa diunduh dengan tombol di bawah, atau tempel link publik file ini di kolom link untuk dibuka lewat penampil Microsoft.');
   }catch(err){show('Tidak bisa membuka '+f.name+': '+err.message+'\nFile asli tetap bisa diunduh di bawah.')}
+  updateTools();
 }
 async function openFromUrl(u){
   if(!u)return show('Tempel link file dulu.');
@@ -286,15 +390,15 @@ async function openFromUrl(u){
   if(['doc','docx','xls','xlsx','ppt','pptx'].includes(ext)){
     viewer.innerHTML='<iframe title="Penampil dokumen"></iframe>';
     viewer.querySelector('iframe').src='https://view.officeapps.live.com/op/view.aspx?src='+encodeURIComponent(u);
-    viewer.style.display='block';show(name);reveal();return;
+    viewer.style.display='block';show(name);reveal();curKind=ext;currentBlob=null;updateTools();return;
   }
   try{const r=await fetch(u);if(!r.ok)throw new Error('link menolak ('+r.status+')');const b=await r.blob();await openFile(new File([b],name))}
   catch(err){show('Tidak bisa mengambil file dari link: '+err.message+'\nCoba tombol unduh di bawah.')}
 }
-async function renderPdf(buf){
+async function renderPdf(buf,keepPage){
   if(!window.pdfjsLib){await loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js');
     pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';}
-  pdfDoc=await pdfjsLib.getDocument({data:buf}).promise;pdfPage=1;
+  pdfDoc=await pdfjsLib.getDocument({data:buf}).promise;if(!keepPage)pdfPage=1;pdfPage=Math.min(pdfPage,pdfDoc.numPages);
   $('prev').style.display=$('next').style.display='flex';
   await drawPdf();reveal();
 }
@@ -302,11 +406,13 @@ async function drawPdf(){
   const page=await pdfDoc.getPage(pdfPage);
   const scale=Math.min(2.2,Math.max(1.4,(viewer.clientWidth||720)/page.getViewport({scale:1}).width*1.6));
   const vp=page.getViewport({scale:scale});
-  viewer.innerHTML='<canvas></canvas>';viewer.style.display='block';
+  viewer.innerHTML='<div class="pdfwrap"><canvas></canvas></div>';viewer.style.display='block';
+  const wrap=viewer.querySelector('.pdfwrap');
+  wrap.style.width=Math.min(vp.width,viewer.clientWidth-32)+'px';
   const c=viewer.querySelector('canvas');c.width=vp.width;c.height=vp.height;
   await page.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
   $('prev').disabled=pdfPage<=1;$('next').disabled=pdfPage>=pdfDoc.numPages;
-  show(currentName+' — halaman '+pdfPage+' dari '+pdfDoc.numPages);
+  show(currentName+' — halaman '+pdfPage+' dari '+pdfDoc.numPages);paintOverlays();
 }
 $('prev').onclick=()=>{if(pdfDoc&&pdfPage>1){pdfPage--;drawPdf()}};
 $('next').onclick=()=>{if(pdfDoc&&pdfPage<pdfDoc.numPages){pdfPage++;drawPdf()}};
@@ -322,6 +428,265 @@ async function renderSheet(buf){
     const d=document.createElement('div');d.innerHTML=XLSX.utils.sheet_to_html(wb.Sheets[n]);viewer.appendChild(d)});
   show(currentName+' — '+wb.SheetNames.length+' sheet');reveal();
 }
+/* ================= ALAT: tanda tangan, edit, convert, print ================= */
+const PDFLIB='https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js';
+async function needPdfLib(){if(!window.PDFLib)await loadScript(PDFLIB);return window.PDFLib}
+function baseName(){return currentName.replace(/\.[^.]+$/,'')||'file'}
+function downloadBlob(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}
+function updateTools(){
+  const isPdf=curKind==='pdf'&&pdfBytes;
+  $('toolsCard').style.display=currentName?'block':'none';
+  ['btnSign','btnText','btnRotate','btnDelPage','btnSavePdf'].forEach(id=>{$(id).style.display=isPdf?'flex':'none'});
+  const opts=[];
+  if(isPdf){opts.push(['pdf-jpg-page','JPG — halaman ini saja'],['pdf-jpg-all','JPG — semua halaman'],['pdf-txt','Teks (.txt) — isi tulisan PDF'])}
+  if(['jpg','jpeg','png','webp'].includes(curKind))opts.push(['img-pdf','PDF — dari gambar ini']);
+  if(curKind==='txt')opts.push(['txt-pdf','PDF — dari teks ini']);
+  if(['docx','xls','xlsx','csv'].includes(curKind)&&currentBlob)opts.push(['view-pdf','PDF — dari tampilan dokumen ini']);
+  $('convSel').innerHTML=opts.map(o=>'<option value="'+o[0]+'">'+o[1]+'</option>').join('')||'<option value="">(tidak ada konversi untuk format ini)</option>';
+  $('btnConvert').disabled=!opts.length;$('btnConvert').style.opacity=opts.length?1:.4;
+  $('toolsSub').textContent=isPdf
+    ?'Tanda tangan & teks: buat dulu, lalu ketuk tepat di tempatnya pada halaman. Bisa digeser sebelum disimpan. Semua di HP ini, tidak diunggah.'
+    :'Convert & print tersedia untuk file ini. Tanda tangan/edit hanya untuk PDF. Semua di HP ini, tidak diunggah.';
+}
+/* ---- overlay di halaman PDF ---- */
+function paintOverlays(){
+  const wrap=viewer.querySelector('.pdfwrap');if(!wrap)return;
+  wrap.querySelectorAll('.ovl').forEach(e=>e.remove());
+  const W=wrap.clientWidth,H=wrap.clientHeight;
+  overlays.forEach((o,i)=>{
+    if(o.page!==pdfPage)return;
+    const d=document.createElement('div');d.className='ovl'+(o.type==='text'?' txt':'')+(i===selIdx?' sel':'');
+    d.style.left=(o.x*W)+'px';d.style.top=(o.y*H)+'px';
+    if(o.type==='sig'){d.style.width=(o.w*W)+'px';d.innerHTML='<img alt="tanda tangan">';d.querySelector('img').src=o.png}
+    else{d.textContent=o.text;d.style.fontSize=(o.size*W)+'px';d.style.color=o.color;d.style.fontWeight='700'}
+    d.addEventListener('pointerdown',ev=>startDrag(ev,i));
+    wrap.appendChild(d);
+  });
+  $('selBar').style.display=selIdx>=0?'block':'none';
+  if(selIdx>=0){const o=overlays[selIdx];$('selTitle').textContent=o.type==='sig'?'Tanda tangan terpilih — geser untuk memindah':'Teks terpilih — geser untuk memindah';
+    $('selSize').value=Math.round((o.type==='sig'?o.w/0.32:o.size/0.045)*100)}
+}
+function startDrag(ev,i){
+  ev.preventDefault();ev.stopPropagation();selIdx=i;paintOverlays();
+  const wrap=viewer.querySelector('.pdfwrap'),o=overlays[i];
+  const sx=ev.clientX,sy=ev.clientY,ox=o.x,oy=o.y,W=wrap.clientWidth,H=wrap.clientHeight;
+  function mv(e){o.x=Math.min(.97,Math.max(0,ox+(e.clientX-sx)/W));o.y=Math.min(.97,Math.max(0,oy+(e.clientY-sy)/H));paintOverlays()}
+  function up(){removeEventListener('pointermove',mv);removeEventListener('pointerup',up)}
+  addEventListener('pointermove',mv);addEventListener('pointerup',up);
+}
+viewer.addEventListener('click',e=>{
+  if(!pending)return;
+  const wrap=viewer.querySelector('.pdfwrap');if(!wrap||!wrap.contains(e.target))return;
+  const r=wrap.getBoundingClientRect();
+  const fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height;
+  const o=Object.assign({},pending,{page:pdfPage});
+  if(o.type==='sig'){o.w=0.32;o.x=Math.min(.95,Math.max(0,fx-o.w/2));o.y=Math.min(.95,Math.max(0,fy-0.04))}
+  else{o.size=0.045;o.x=Math.min(.95,Math.max(0,fx));o.y=Math.min(.95,Math.max(0,fy-0.02))}
+  overlays.push(o);selIdx=overlays.length-1;pending=null;
+  document.body.classList.remove('placing');$('placeBanner').style.display='none';
+  paintOverlays();show('Terpasang di halaman '+pdfPage+'. Geser untuk memindah, atur ukuran di kartu Alat, lalu SIMPAN PDF HASIL EDIT.');
+});
+function armPlace(item,msg){
+  pending=item;document.body.classList.add('placing');
+  const b=$('placeBanner');b.style.display='block';b.textContent='👆 '+msg;
+  viewer.scrollIntoView({behavior:'smooth',block:'start'});
+}
+$('selSize').addEventListener('input',e=>{
+  if(selIdx<0)return;const o=overlays[selIdx],v=e.target.value/100;
+  if(o.type==='sig')o.w=0.32*v;else o.size=0.045*v;paintOverlays();
+});
+$('selDel').onclick=()=>{if(selIdx>=0){overlays.splice(selIdx,1);selIdx=-1;paintOverlays()}};
+$('selDone').onclick=()=>{selIdx=-1;paintOverlays()};
+/* ---- pad tanda tangan ---- */
+let ink='#111111',sigDrawn=false;
+const pad=$('sigPad'),pctx=pad.getContext('2d');
+function padReset(){pctx.clearRect(0,0,pad.width,pad.height);sigDrawn=false}
+$('btnSign').onclick=()=>{padReset();$('sigModal').classList.add('open')};
+$('sigCancel').onclick=()=>$('sigModal').classList.remove('open');
+$('sigClear').onclick=padReset;
+$('inkBlack').onclick=()=>{ink='#111111';$('inkBlack').classList.add('on');$('inkBlue').classList.remove('on')};
+$('inkBlue').onclick=()=>{ink='#1a3fae';$('inkBlue').classList.add('on');$('inkBlack').classList.remove('on')};
+(function(){
+  let drawing=false,last=null;
+  function pos(e){const r=pad.getBoundingClientRect();return{x:(e.clientX-r.left)*pad.width/r.width,y:(e.clientY-r.top)*pad.height/r.height}}
+  pad.addEventListener('pointerdown',e=>{e.preventDefault();pad.setPointerCapture(e.pointerId);drawing=true;last=pos(e)});
+  pad.addEventListener('pointermove',e=>{
+    if(!drawing)return;const p=pos(e);
+    pctx.strokeStyle=ink;pctx.lineWidth=$('sigThick').value*2.2;pctx.lineCap='round';pctx.lineJoin='round';
+    pctx.beginPath();pctx.moveTo(last.x,last.y);pctx.lineTo(p.x,p.y);pctx.stroke();
+    last=p;sigDrawn=true;
+  });
+  ['pointerup','pointercancel'].forEach(ev=>pad.addEventListener(ev,()=>drawing=false));
+})();
+$('sigAdd').onclick=()=>{
+  if(!sigDrawn){alert('Gambar tanda tangannya dulu di kotak putih.');return}
+  // potong ruang kosong supaya posisi klik akurat
+  const img=pctx.getImageData(0,0,pad.width,pad.height),d=img.data;
+  let x0=pad.width,y0=pad.height,x1=0,y1=0;
+  for(let y=0;y<pad.height;y++)for(let x=0;x<pad.width;x++){
+    if(d[(y*pad.width+x)*4+3]>10){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+  }
+  const padPx=14;x0=Math.max(0,x0-padPx);y0=Math.max(0,y0-padPx);x1=Math.min(pad.width,x1+padPx);y1=Math.min(pad.height,y1+padPx);
+  const c=document.createElement('canvas');c.width=x1-x0;c.height=y1-y0;
+  c.getContext('2d').drawImage(pad,x0,y0,c.width,c.height,0,0,c.width,c.height);
+  $('sigModal').classList.remove('open');
+  armPlace({type:'sig',png:c.toDataURL('image/png'),aspect:c.height/c.width},
+    'Ketuk tepat di tempat tanda tangan mau ditaruh pada halaman '+pdfPage+'.');
+};
+/* ---- tambah teks ---- */
+$('btnText').onclick=()=>{
+  const t=prompt('Tulis teks yang mau ditambahkan:','');
+  if(!t)return;
+  const blue=confirm('Warna teks BIRU? Ketuk Batal untuk warna HITAM.');
+  armPlace({type:'text',text:t,color:blue?'#1a3fae':'#111111'},
+    'Ketuk tepat di tempat teks mau ditaruh pada halaman '+pdfPage+'.');
+};
+/* ---- simpan PDF hasil edit ---- */
+function hexRgb(h){const n=parseInt(h.slice(1),16);return{r:((n>>16)&255)/255,g:((n>>8)&255)/255,b:(n&255)/255}}
+$('btnSavePdf').onclick=async()=>{
+  try{
+    show('Menyimpan PDF hasil edit…',true);
+    const {PDFDocument,StandardFonts,rgb}=await needPdfLib();
+    const doc=await PDFDocument.load(pdfBytes.slice());
+    const font=await doc.embedFont(StandardFonts.HelveticaBold);
+    for(const o of overlays){
+      const page=doc.getPage(o.page-1),pw=page.getWidth(),ph=page.getHeight();
+      if(o.type==='sig'){
+        const png=await doc.embedPng(o.png),w=o.w*pw,h=w*o.aspect;
+        page.drawImage(png,{x:o.x*pw,y:ph-o.y*ph-h,width:w,height:h});
+      }else{
+        const size=o.size*pw,c=hexRgb(o.color);
+        o.text.split('\n').forEach((line,i)=>{
+          page.drawText(line,{x:o.x*pw,y:ph-o.y*ph-size*(1+i*1.25),size,font,color:rgb(c.r,c.g,c.b)});
+        });
+      }
+    }
+    const out=await doc.save();
+    downloadBlob(new Blob([out],{type:'application/pdf'}),baseName()+'_edit.pdf');
+    show('PDF hasil edit terunduh: '+baseName()+'_edit.pdf ('+overlays.length+' item tertanam permanen).');
+  }catch(err){show('Gagal menyimpan: '+err.message)}
+};
+/* ---- putar / hapus halaman ---- */
+async function mutatePdf(fn,msg){
+  try{
+    show(msg,true);
+    const {PDFDocument,degrees}=await needPdfLib();
+    const doc=await PDFDocument.load(pdfBytes.slice());
+    fn(doc,degrees);
+    pdfBytes=await doc.save();
+    await renderPdf(pdfBytes.slice().buffer,true);
+    show(msg+' selesai. Jangan lupa SIMPAN PDF HASIL EDIT untuk mengunduhnya.');
+  }catch(err){show('Gagal: '+err.message)}
+}
+$('btnRotate').onclick=()=>mutatePdf((doc,degrees)=>{
+  const pg=doc.getPage(pdfPage-1);pg.setRotation(degrees((pg.getRotation().angle+90)%360));
+  overlays=overlays.filter(o=>o.page!==pdfPage);selIdx=-1;
+},'Memutar halaman '+pdfPage);
+$('btnDelPage').onclick=()=>{
+  if(pdfDoc.numPages<=1){alert('PDF hanya 1 halaman, tidak bisa dihapus.');return}
+  if(!confirm('Hapus halaman '+pdfPage+' dari PDF ini?'))return;
+  const del=pdfPage;
+  mutatePdf(doc=>{doc.removePage(del-1);
+    overlays=overlays.filter(o=>o.page!==del).map(o=>o.page>del?Object.assign(o,{page:o.page-1}):o);selIdx=-1;
+    if(pdfPage>1)pdfPage--;
+  },'Menghapus halaman '+del);
+};
+/* ---- convert ---- */
+async function pageToJpg(n){
+  const page=await pdfDoc.getPage(n),vp=page.getViewport({scale:2});
+  const c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;
+  await page.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
+  return new Promise(res=>c.toBlob(res,'image/jpeg',0.92));
+}
+$('btnConvert').onclick=async()=>{
+  const mode=$('convSel').value;if(!mode)return;
+  try{
+    show('Mengonversi…',true);
+    const {PDFDocument,StandardFonts,rgb}=await needPdfLib();
+    if(mode==='pdf-jpg-page'){
+      downloadBlob(await pageToJpg(pdfPage),baseName()+'_hal'+pdfPage+'.jpg');
+      show('JPG halaman '+pdfPage+' terunduh.');
+    }else if(mode==='pdf-jpg-all'){
+      for(let i=1;i<=pdfDoc.numPages;i++){downloadBlob(await pageToJpg(i),baseName()+'_hal'+i+'.jpg');await new Promise(r=>setTimeout(r,600))}
+      show(pdfDoc.numPages+' JPG terunduh (satu per halaman). Bila browser bertanya, izinkan unduh banyak file.');
+    }else if(mode==='pdf-txt'){
+      let out='';
+      for(let i=1;i<=pdfDoc.numPages;i++){
+        const tc=await (await pdfDoc.getPage(i)).getTextContent();
+        out+='\n--- Halaman '+i+' ---\n'+tc.items.map(it=>it.str).join(' ');
+      }
+      downloadBlob(new Blob([out],{type:'text/plain'}),baseName()+'.txt');
+      show('Teks PDF terunduh. Catatan: PDF hasil scan gambar tidak punya teks.');
+    }else if(mode==='img-pdf'||mode==='txt-pdf'){
+      const doc=await PDFDocument.create();
+      if(mode==='img-pdf'){
+        const buf=new Uint8Array(await currentBlob.arrayBuffer());
+        let img;
+        if(curKind==='png')img=await doc.embedPng(buf);
+        else if(curKind==='webp'){
+          const bmp=await createImageBitmap(currentBlob),c=document.createElement('canvas');
+          c.width=bmp.width;c.height=bmp.height;c.getContext('2d').drawImage(bmp,0,0);
+          img=await doc.embedPng(c.toDataURL('image/png'));
+        }else img=await doc.embedJpg(buf);
+        const maxW=595,maxH=842,sc=Math.min(maxW/img.width,maxH/img.height,1);
+        const pg=doc.addPage([img.width*sc,img.height*sc]);
+        pg.drawImage(img,{x:0,y:0,width:img.width*sc,height:img.height*sc});
+      }else{
+        const font=await doc.embedFont(StandardFonts.Helvetica),size=11;
+        const text=await currentBlob.text();let pg=doc.addPage([595,842]),y=800;
+        const wrapLine=line=>{
+          const words=line.split(' ');let cur='',lines=[];
+          words.forEach(w=>{if(font.widthOfTextAtSize(cur+' '+w,size)>515&&cur){lines.push(cur);cur=w}else cur=cur?cur+' '+w:w});
+          if(cur)lines.push(cur);return lines.length?lines:[''];
+        };
+        text.split('\n').forEach(raw=>wrapLine(raw.replace(/[^\x20-\x7E]/g,' ')).forEach(line=>{
+          if(y<50){pg=doc.addPage([595,842]);y=800}
+          pg.drawText(line,{x:40,y,size,font,color:rgb(0,0,0)});y-=15;
+        }));
+      }
+      downloadBlob(new Blob([await doc.save()],{type:'application/pdf'}),baseName()+'.pdf');
+      show('PDF terunduh: '+baseName()+'.pdf');
+    }else if(mode==='view-pdf'){
+      if(!window.html2canvas)await loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
+      if(!window.jspdf)await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+      const oldMH=viewer.style.maxHeight,oldOv=viewer.style.overflow;viewer.style.maxHeight='none';viewer.style.overflow='visible';
+      const canvas=await html2canvas(viewer,{scale:1.6,backgroundColor:'#ffffff'});
+      viewer.style.maxHeight=oldMH;viewer.style.overflow=oldOv;
+      const pdf=new jspdf.jsPDF({unit:'mm',format:'a4'});
+      const w=190,h=canvas.height*w/canvas.width;let left=h,pos=10;
+      const img=canvas.toDataURL('image/jpeg',0.92);
+      pdf.addImage(img,'JPEG',10,pos,w,h);left-=277;
+      while(left>0){pos=10-(h-left);pdf.addPage();pdf.addImage(img,'JPEG',10,pos,w,h);left-=277}
+      pdf.save(baseName()+'.pdf');
+      show('PDF terunduh: '+baseName()+'.pdf (dari tampilan dokumen)');
+    }
+  }catch(err){show('Convert gagal: '+err.message)}
+};
+/* ---- print ---- */
+$('btnPrint').onclick=async()=>{
+  try{
+    show('Menyiapkan print…',true);
+    const paper=$('paperSel').value,area=$('printArea');area.innerHTML='';
+    const sizes={A4:'A4',F4:'215mm 330mm','58':'58mm auto','80':'80mm auto'};
+    let st=$('pageStyle');if(!st){st=document.createElement('style');st.id='pageStyle';document.head.appendChild(st)}
+    st.textContent='@page{size:'+sizes[paper]+';margin:'+(paper==='58'||paper==='80'?'2mm':'10mm')+'}';
+    document.body.classList.toggle('thermal',paper==='58'||paper==='80');
+    if(curKind==='pdf'&&pdfDoc){
+      for(let i=1;i<=pdfDoc.numPages;i++){
+        const img=document.createElement('img');
+        img.src=URL.createObjectURL(await pageToJpg(i));area.appendChild(img);
+      }
+    }else if(['jpg','jpeg','png','webp'].includes(curKind)){
+      const img=document.createElement('img');img.src=URL.createObjectURL(currentBlob);area.appendChild(img);
+    }else if(viewer.querySelector('iframe')){
+      show('Dokumen dari link Office belum bisa diprint dari sini. Unduh file aslinya, buka dari HP, lalu print.');return;
+    }else{
+      area.innerHTML=viewer.innerHTML;
+    }
+    show('Dialog print dibuka — pilih printer biasa/thermal yang terhubung ke HP.');
+    setTimeout(()=>window.print(),350);
+  }catch(err){show('Print gagal disiapkan: '+err.message)}
+};
 </script>
 </body>
 </html>
