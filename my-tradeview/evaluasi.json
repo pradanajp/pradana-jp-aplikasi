@@ -1,5 +1,5 @@
 {
-  "generated_at_wib": "2026-12-27 18:43 WIB",
+  "generated_at_wib": "2027-01-01 07:25 WIB",
   "strategi_aktif": {
     "versi": "v1",
     "nama": "Dapur TradeView",
@@ -75,27 +75,27 @@
     {
       "periode": "2026-12-01 s/d 2026-12-31",
       "jenis": "bulanan",
-      "tanggal_evaluasi": "2026-12-23",
+      "tanggal_evaluasi": "2027-01-01",
       "hasil": {
-        "trade": 7,
-        "tp": 5,
-        "sl": 2,
+        "trade": 21,
+        "tp": 16,
+        "sl": 5,
         "kedaluwarsa": 0,
-        "no_trade": 5,
-        "profit_poin": 15000,
-        "profit_tp_poin": 25000,
-        "profit_sl_poin": -10000,
+        "no_trade": 34,
+        "profit_poin": 37000,
+        "profit_tp_poin": 48500,
+        "profit_sl_poin": -11500,
         "profit_kedaluwarsa_poin": 0,
-        "winrate_pct": 71.4
+        "winrate_pct": 76.2
       },
       "per_pair": [
         {
           "pair": "XAUUSD",
-          "tp": 5,
+          "tp": 9,
           "sl": 2,
           "kedaluwarsa": 0,
-          "profit_poin": 15000,
-          "profit_tp_poin": 25000,
+          "profit_poin": 35000,
+          "profit_tp_poin": 45000,
           "profit_sl_poin": -10000,
           "profit_kedaluwarsa_poin": 0,
           "no_trade": 0
@@ -109,7 +109,7 @@
           "profit_tp_poin": 0,
           "profit_sl_poin": 0,
           "profit_kedaluwarsa_poin": 0,
-          "no_trade": 0
+          "no_trade": 5
         },
         {
           "pair": "GBPUSD",
@@ -120,16 +120,16 @@
           "profit_tp_poin": 0,
           "profit_sl_poin": 0,
           "profit_kedaluwarsa_poin": 0,
-          "no_trade": 1
+          "no_trade": 5
         },
         {
           "pair": "USDJPY",
-          "tp": 0,
-          "sl": 0,
+          "tp": 3,
+          "sl": 2,
           "kedaluwarsa": 0,
-          "profit_poin": 0,
-          "profit_tp_poin": 0,
-          "profit_sl_poin": 0,
+          "profit_poin": 500,
+          "profit_tp_poin": 1500,
+          "profit_sl_poin": -1000,
           "profit_kedaluwarsa_poin": 0,
           "no_trade": 1
         },
@@ -142,16 +142,16 @@
           "profit_tp_poin": 0,
           "profit_sl_poin": 0,
           "profit_kedaluwarsa_poin": 0,
-          "no_trade": 0
+          "no_trade": 5
         },
         {
           "pair": "USDCAD",
-          "tp": 0,
-          "sl": 0,
+          "tp": 4,
+          "sl": 1,
           "kedaluwarsa": 0,
-          "profit_poin": 0,
-          "profit_tp_poin": 0,
-          "profit_sl_poin": 0,
+          "profit_poin": 1500,
+          "profit_tp_poin": 2000,
+          "profit_sl_poin": -500,
           "profit_kedaluwarsa_poin": 0,
           "no_trade": 1
         },
@@ -164,7 +164,7 @@
           "profit_tp_poin": 0,
           "profit_sl_poin": 0,
           "profit_kedaluwarsa_poin": 0,
-          "no_trade": 1
+          "no_trade": 6
         },
         {
           "pair": "USDCHF",
@@ -175,7 +175,7 @@
           "profit_tp_poin": 0,
           "profit_sl_poin": 0,
           "profit_kedaluwarsa_poin": 0,
-          "no_trade": 0
+          "no_trade": 5
         },
         {
           "pair": "BTCUSD",
@@ -186,11 +186,11 @@
           "profit_tp_poin": 0,
           "profit_sl_poin": 0,
           "profit_kedaluwarsa_poin": 0,
-          "no_trade": 1
+          "no_trade": 6
         }
       ],
-      "catatan": "Sampel jurnal periode ini masih kecil (7 trade selesai); angka winrate/profit belum kokoh untuk menyimpulkan strategi. Entri belum selesai/tidak tertentukan: terbuka 3, tidak_tertentukan 4 (tidak dihitung profit). Profit XAUUSD periode ini +15000 point; tidak ada usulan pembalikan.",
-      "keputusan_strategi": "Tetap v1 (dapur TradeView + probabilitas historis kondisi serupa): kandidat terbaik dapur TradeView winrate 55.3% (n=483, profit +234390 point) vs aktif dapur TradeView winrate 50.5% (n=830, profit +267100 point); selisih winrate +4.8 poin persen (syarat >= +5), profit kandidat tidak lebih tinggi (syarat lebih tinggi), n kandidat 483 (syarat >= 200). Syarat ganti tidak terpenuhi semua, strategi tidak diubah. Varian arah dibalik hanya bahan usulan, bukan kandidat otomatis.",
+      "catatan": "Entri belum selesai/tidak tertentukan: terbuka 5, tidak_tertentukan 3 (tidak dihitung profit). Profit XAUUSD periode ini +35000 point; tidak ada usulan pembalikan.",
+      "keputusan_strategi": "Tetap v1 (dapur TradeView + probabilitas historis kondisi mirip): kandidat terbaik dapur TradeView winrate 67.3% (n=614, profit +600100 point) vs aktif dapur TradeView winrate 60.6% (n=893, profit +631280 point); selisih winrate +6.7 poin persen (syarat >= +5), profit kandidat tidak lebih tinggi (syarat lebih tinggi), n kandidat 614 (syarat >= 200). Syarat ganti tidak terpenuhi semua, strategi tidak diubah. Varian arah dibalik hanya bahan usulan, bukan kandidat otomatis.",
       "usulan_dibalik_xauusd": false
     },
     {
@@ -346,71 +346,92 @@
       "catatan": "Sampel jurnal periode ini masih kecil (5 trade selesai); angka winrate/profit belum kokoh untuk menyimpulkan strategi. Entri belum selesai/tidak tertentukan: terbuka 3, tidak_tertentukan 3 (tidak dihitung profit).",
       "keputusan_strategi": "Tetap v1 (dapur TradeView + probabilitas historis kondisi mirip): kandidat terbaik dapur TradeView winrate 65.4% (n=647, profit +580100 point) vs aktif dapur TradeView winrate 60.0% (n=867, profit +609780 point); selisih winrate +5.4 poin persen (syarat >= +5), profit kandidat tidak lebih tinggi (syarat lebih tinggi), n kandidat 647 (syarat >= 200). Syarat ganti tidak terpenuhi semua, strategi tidak diubah. Varian arah dibalik hanya bahan usulan, bukan kandidat otomatis.",
       "usulan_dibalik_xauusd": false
+    },
+    {
+      "periode": "2027-01-01 s/d 2027-01-31",
+      "jenis": "bulanan",
+      "tanggal_evaluasi": "2027-01-01",
+      "hasil": {
+        "trade": 0,
+        "tp": 0,
+        "sl": 0,
+        "kedaluwarsa": 0,
+        "no_trade": 0,
+        "profit_poin": 0,
+        "profit_tp_poin": 0,
+        "profit_sl_poin": 0,
+        "profit_kedaluwarsa_poin": 0,
+        "winrate_pct": null
+      },
+      "per_pair": [],
+      "catatan": "Belum ada entri jurnal pada periode ini. Sampel jurnal periode ini masih kecil (0 trade selesai); angka winrate/profit belum kokoh untuk menyimpulkan strategi. Profit XAUUSD periode ini +0 point; tidak ada usulan pembalikan.",
+      "keputusan_strategi": "Tetap v1 (dapur TradeView + probabilitas historis kondisi mirip): kandidat terbaik dapur TradeView winrate 67.3% (n=614, profit +600100 point) vs aktif dapur TradeView winrate 60.6% (n=893, profit +631280 point); selisih winrate +6.7 poin persen (syarat >= +5), profit kandidat tidak lebih tinggi (syarat lebih tinggi), n kandidat 614 (syarat >= 200). Syarat ganti tidak terpenuhi semua, strategi tidak diubah. Varian arah dibalik hanya bahan usulan, bukan kandidat otomatis.",
+      "usulan_dibalik_xauusd": false
     }
   ],
   "backtest_terakhir": {
-    "tanggal": "2026-12-27",
+    "tanggal": "2027-01-01",
     "metode": "Uji historis varian dapur TradeView pada data masa lalu; hanya hasil akhirnya yang ditampilkan. Detail metodenya dapur TradeView.",
     "varian": [
       {
         "nama": "dapur TradeView",
         "aktif": true,
         "kandidat_otomatis": true,
-        "n": 867,
-        "tp": 520,
-        "sl": 347,
-        "winrate_pct": 60.0,
-        "profit_poin": 609780,
+        "n": 893,
+        "tp": 541,
+        "sl": 352,
+        "winrate_pct": 60.6,
+        "profit_poin": 631280,
         "kedaluwarsa": 10,
         "profit_kedaluwarsa_poin": 2280,
         "per_pair": [
           {
             "pair": "XAUUSD",
-            "n": 430,
-            "tp": 329,
+            "n": 433,
+            "tp": 332,
             "sl": 101,
-            "winrate_pct": 76.5,
-            "profit_poin": 637600,
+            "winrate_pct": 76.7,
+            "profit_poin": 652600,
             "kedaluwarsa": 9,
             "profit_kedaluwarsa_poin": 2600
           },
           {
             "pair": "USDJPY",
-            "n": 244,
-            "tp": 121,
-            "sl": 123,
-            "winrate_pct": 49.6,
-            "profit_poin": -1000,
+            "n": 237,
+            "tp": 119,
+            "sl": 118,
+            "winrate_pct": 50.2,
+            "profit_poin": 500,
             "kedaluwarsa": 0,
             "profit_kedaluwarsa_poin": 0
           },
           {
             "pair": "USDCAD",
-            "n": 191,
-            "tp": 70,
-            "sl": 121,
-            "winrate_pct": 36.6,
-            "profit_poin": -25820,
+            "n": 217,
+            "tp": 89,
+            "sl": 128,
+            "winrate_pct": 41.0,
+            "profit_poin": -19820,
             "kedaluwarsa": 1,
             "profit_kedaluwarsa_poin": -320
           },
           {
             "pair": "BTCUSD",
-            "n": 2,
-            "tp": 0,
-            "sl": 2,
-            "winrate_pct": 0.0,
-            "profit_poin": -1000,
+            "n": 6,
+            "tp": 1,
+            "sl": 5,
+            "winrate_pct": 16.7,
+            "profit_poin": -2000,
             "kedaluwarsa": 0,
             "profit_kedaluwarsa_poin": 0
           }
         ],
         "tanpa_gerbang": {
-          "n": 1599,
-          "tp": 865,
-          "sl": 734,
-          "winrate_pct": 54.1,
-          "profit_poin": 588780,
+          "n": 1603,
+          "tp": 872,
+          "sl": 731,
+          "winrate_pct": 54.4,
+          "profit_poin": 607280,
           "kedaluwarsa": 10,
           "profit_kedaluwarsa_poin": 2280
         }
@@ -419,41 +440,41 @@
         "nama": "dapur TradeView",
         "aktif": false,
         "kandidat_otomatis": true,
-        "n": 983,
-        "tp": 595,
-        "sl": 388,
-        "winrate_pct": 60.5,
-        "profit_poin": 619760,
-        "kedaluwarsa": 15,
-        "profit_kedaluwarsa_poin": -1740,
+        "n": 1021,
+        "tp": 616,
+        "sl": 405,
+        "winrate_pct": 60.3,
+        "profit_poin": 645720,
+        "kedaluwarsa": 13,
+        "profit_kedaluwarsa_poin": -280,
         "per_pair": [
           {
             "pair": "XAUUSD",
-            "n": 448,
-            "tp": 341,
+            "n": 453,
+            "tp": 346,
             "sl": 107,
-            "winrate_pct": 76.1,
-            "profit_poin": 633580,
-            "kedaluwarsa": 14,
-            "profit_kedaluwarsa_poin": -1420
+            "winrate_pct": 76.4,
+            "profit_poin": 660040,
+            "kedaluwarsa": 12,
+            "profit_kedaluwarsa_poin": 40
           },
           {
             "pair": "USDJPY",
-            "n": 211,
-            "tp": 106,
-            "sl": 105,
-            "winrate_pct": 50.2,
-            "profit_poin": 500,
+            "n": 233,
+            "tp": 118,
+            "sl": 115,
+            "winrate_pct": 50.6,
+            "profit_poin": 1500,
             "kedaluwarsa": 0,
             "profit_kedaluwarsa_poin": 0
           },
           {
             "pair": "USDCAD",
-            "n": 314,
-            "tp": 145,
-            "sl": 169,
-            "winrate_pct": 46.2,
-            "profit_poin": -12320,
+            "n": 325,
+            "tp": 149,
+            "sl": 176,
+            "winrate_pct": 45.8,
+            "profit_poin": -13820,
             "kedaluwarsa": 1,
             "profit_kedaluwarsa_poin": -320
           },
@@ -469,74 +490,74 @@
           }
         ],
         "tanpa_gerbang": {
-          "n": 1656,
-          "tp": 912,
-          "sl": 744,
-          "winrate_pct": 55.1,
-          "profit_poin": 600260,
-          "kedaluwarsa": 15,
-          "profit_kedaluwarsa_poin": -1740
+          "n": 1661,
+          "tp": 923,
+          "sl": 738,
+          "winrate_pct": 55.6,
+          "profit_poin": 632720,
+          "kedaluwarsa": 13,
+          "profit_kedaluwarsa_poin": -280
         }
       },
       {
         "nama": "dapur TradeView",
         "aktif": false,
         "kandidat_otomatis": true,
-        "n": 647,
-        "tp": 423,
-        "sl": 224,
-        "winrate_pct": 65.4,
-        "profit_poin": 580100,
+        "n": 614,
+        "tp": 413,
+        "sl": 201,
+        "winrate_pct": 67.3,
+        "profit_poin": 600100,
         "kedaluwarsa": 9,
         "profit_kedaluwarsa_poin": 2600,
         "per_pair": [
           {
             "pair": "XAUUSD",
-            "n": 380,
-            "tp": 292,
+            "n": 383,
+            "tp": 295,
             "sl": 88,
-            "winrate_pct": 76.8,
-            "profit_poin": 582600,
+            "winrate_pct": 77.0,
+            "profit_poin": 597600,
             "kedaluwarsa": 9,
             "profit_kedaluwarsa_poin": 2600
           },
           {
             "pair": "USDJPY",
-            "n": 182,
-            "tp": 95,
-            "sl": 87,
-            "winrate_pct": 52.2,
-            "profit_poin": 4000,
+            "n": 164,
+            "tp": 89,
+            "sl": 75,
+            "winrate_pct": 54.3,
+            "profit_poin": 7000,
             "kedaluwarsa": 0,
             "profit_kedaluwarsa_poin": 0
           },
           {
             "pair": "USDCAD",
-            "n": 43,
-            "tp": 18,
-            "sl": 25,
-            "winrate_pct": 41.9,
-            "profit_poin": -3500,
+            "n": 32,
+            "tp": 13,
+            "sl": 19,
+            "winrate_pct": 40.6,
+            "profit_poin": -3000,
             "kedaluwarsa": 0,
             "profit_kedaluwarsa_poin": 0
           },
           {
             "pair": "BTCUSD",
-            "n": 42,
-            "tp": 18,
-            "sl": 24,
-            "winrate_pct": 42.9,
-            "profit_poin": -3000,
+            "n": 35,
+            "tp": 16,
+            "sl": 19,
+            "winrate_pct": 45.7,
+            "profit_poin": -1500,
             "kedaluwarsa": 0,
             "profit_kedaluwarsa_poin": 0
           }
         ],
         "tanpa_gerbang": {
-          "n": 1421,
+          "n": 1423,
           "tp": 755,
-          "sl": 666,
+          "sl": 668,
           "winrate_pct": 53.1,
-          "profit_poin": 524780,
+          "profit_poin": 537280,
           "kedaluwarsa": 10,
           "profit_kedaluwarsa_poin": 2280
         }
@@ -545,61 +566,61 @@
         "nama": "dapur TradeView arah dibalik (usulan saja)",
         "aktif": false,
         "kandidat_otomatis": false,
-        "n": 907,
-        "tp": 459,
-        "sl": 448,
-        "winrate_pct": 50.6,
-        "profit_poin": -955140,
+        "n": 901,
+        "tp": 454,
+        "sl": 447,
+        "winrate_pct": 50.4,
+        "profit_poin": -995140,
         "kedaluwarsa": 7,
         "profit_kedaluwarsa_poin": -34140,
         "per_pair": [
           {
             "pair": "XAUUSD",
-            "n": 435,
+            "n": 439,
             "tp": 229,
-            "sl": 206,
-            "winrate_pct": 52.6,
-            "profit_poin": -949140,
+            "sl": 210,
+            "winrate_pct": 52.2,
+            "profit_poin": -989140,
             "kedaluwarsa": 7,
             "profit_kedaluwarsa_poin": -34140
           },
           {
             "pair": "USDJPY",
-            "n": 220,
-            "tp": 103,
-            "sl": 117,
-            "winrate_pct": 46.8,
-            "profit_poin": -7000,
+            "n": 231,
+            "tp": 110,
+            "sl": 121,
+            "winrate_pct": 47.6,
+            "profit_poin": -5500,
             "kedaluwarsa": 0,
             "profit_kedaluwarsa_poin": 0
           },
           {
             "pair": "USDCAD",
-            "n": 228,
-            "tp": 118,
-            "sl": 110,
-            "winrate_pct": 51.8,
-            "profit_poin": 4000,
+            "n": 206,
+            "tp": 106,
+            "sl": 100,
+            "winrate_pct": 51.5,
+            "profit_poin": 3000,
             "kedaluwarsa": 0,
             "profit_kedaluwarsa_poin": 0
           },
           {
             "pair": "BTCUSD",
-            "n": 24,
+            "n": 25,
             "tp": 9,
-            "sl": 15,
-            "winrate_pct": 37.5,
-            "profit_poin": -3000,
+            "sl": 16,
+            "winrate_pct": 36.0,
+            "profit_poin": -3500,
             "kedaluwarsa": 0,
             "profit_kedaluwarsa_poin": 0
           }
         ],
         "tanpa_gerbang": {
-          "n": 1605,
-          "tp": 802,
-          "sl": 803,
-          "winrate_pct": 50.0,
-          "profit_poin": -960820,
+          "n": 1609,
+          "tp": 799,
+          "sl": 810,
+          "winrate_pct": 49.7,
+          "profit_poin": -1003820,
           "kedaluwarsa": 8,
           "profit_kedaluwarsa_poin": -33820
         }
